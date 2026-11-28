@@ -25,6 +25,9 @@ los ajustes de cada página (rotación, división, inclinación, corrección del
 Idiomas (siguen el idioma del sistema; se cambian en el menú): Română, English, Français, Italiano,
 Español, Português, Deutsch, Magyar.
 
+
+`legatorocr-gui --reuse CARPETA` pasa la carpeta a la ventana ya abierta (y abre una si no hay): así [PORUMBEL](https://github.com/chiuta/PORUMBEL) lleva las sesiones de fotos terminadas a una sola ventana.
+
 **Recorrido en vídeo de la ventana** — 11 clips sin sonido (unos 14 minutos en total, subtítulos en ocho idiomas) que recorren cada función de la interfaz gráfica: [docs/video/gui/](docs/video/gui/), o la sección *Recorrido por la ventana* de la [página del proyecto](https://legatorocr.chiuta.ro/). Grabados en Linux con escaneos de ejemplo generados y la interfaz en inglés; arrastrar archivos a la ventana solo se describe, no se muestra.
 
 **CLI**

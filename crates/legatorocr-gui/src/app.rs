@@ -971,6 +971,17 @@ impl App {
             let msg = format!("{} {}", n, self.tr("status.added"));
             self.say(msg, false);
         }
+        // folders handed over by another program (PORUMBEL) for this already open window
+        ctx.request_repaint_after(std::time::Duration::from_millis(700));
+        let handed = crate::handoff::take();
+        if !handed.is_empty() {
+            let files = collect_images(&handed);
+            let n = files.len();
+            self.add_files(&files);
+            let msg = format!("{} {}", n, self.tr("status.added"));
+            self.say(msg, false);
+            ctx.send_viewport_cmd(egui::ViewportCommand::Focus);
+        }
         // OCR engine info
         if let Some(rx) = &self.langs_rx {
             if let Ok(r) = rx.try_recv() {

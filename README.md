@@ -25,6 +25,9 @@ per-page adjustments (rotation, split, skew, content-box correction) in a plain-
 Languages (follow the system language; switch in the menu): Română, English, Français, Italiano,
 Español, Português, Deutsch, Magyar.
 
+
+`legatorocr-gui --reuse FOLDER` hands the folder to the window that is already open (and starts one if there is none): this is how [PORUMBEL](https://github.com/chiuta/PORUMBEL) feeds finished photo sessions into one window.
+
 **Video tour of the window** — 11 silent clips (about 14 minutes in all, subtitles in eight languages) that go through every function of the GUI: [docs/video/gui/](docs/video/gui/), or the *Window tour* section of the [project page](https://legatorocr.chiuta.ro/). Filmed on Linux with generated sample scans and the English interface; drag-and-drop into the window is only described, not shown.
 
 **CLI**

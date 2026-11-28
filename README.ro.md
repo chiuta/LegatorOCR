@@ -25,6 +25,9 @@ ajustările fiecărei pagini (rotire, împărțire, înclinare, corecția casete
 Limbi (urmează limba sistemului; se schimbă din meniu): Română, English, Français, Italiano,
 Español, Português, Deutsch, Magyar.
 
+
+`legatorocr-gui --reuse DOSAR` trimite dosarul ferestrei deja deschise (și pornește una dacă nu există): așa îi dă [PORUMBEL](https://github.com/chiuta/PORUMBEL) sesiunile de fotografii încheiate într-o singură fereastră.
+
 **Tur video al ferestrei** — 11 clipuri fără sunet (circa 14 minute în total, cu subtitrări în opt limbi) care parcurg fiecare funcție a interfeței grafice: [docs/video/gui/](docs/video/gui/), sau secțiunea *Tur al ferestrei* de pe [pagina proiectului](https://legatorocr.chiuta.ro/). Filmate pe Linux, cu scanări de probă generate și interfața în engleză; tragerea fișierelor în fereastră este doar descrisă, nu arătată.
 
 **CLI**

@@ -6,6 +6,7 @@ mod app;
 mod bounded;
 mod collections;
 mod find;
+mod handoff;
 mod i18n;
 mod proof;
 mod settings;
@@ -16,7 +17,18 @@ use std::path::PathBuf;
 
 fn main() -> eframe::Result {
     // Optional command-line files/folders to preload: `legatorocr-gui scan1.png scans/`
-    let files: Vec<PathBuf> = std::env::args_os().skip(1).map(PathBuf::from).collect();
+    // `--reuse` first: hand the files to a window that is already open (see handoff.rs);
+    // if there is none, start as usual and become the window that later calls feed.
+    let mut args: Vec<std::ffi::OsString> = std::env::args_os().skip(1).collect();
+    let reuse = args.first().is_some_and(|a| a == "--reuse");
+    if reuse {
+        args.remove(0);
+    }
+    let files: Vec<PathBuf> = args.into_iter().map(PathBuf::from).collect();
+    if reuse && handoff::forward(&files) {
+        return Ok(());
+    }
+    handoff::start_heartbeat();
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_title("LegatorOCR")

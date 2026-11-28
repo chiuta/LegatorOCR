@@ -25,6 +25,9 @@ les ajustements par page (rotation, découpage, inclinaison, correction de la zo
 Langues (suivent la langue du système ; changement dans le menu) : Română, English, Français, Italiano,
 Español, Português, Deutsch, Magyar.
 
+
+`legatorocr-gui --reuse DOSSIER` passe le dossier à la fenêtre déjà ouverte (et en démarre une s'il n'y en a pas) : c'est ainsi que [PORUMBEL](https://github.com/chiuta/PORUMBEL) envoie les sessions de photos terminées dans une seule fenêtre.
+
 **Visite vidéo de la fenêtre** — 11 clips muets (environ 14 minutes au total, sous-titres en huit langues) qui passent en revue chaque fonction de l’interface graphique : [docs/video/gui/](docs/video/gui/), ou la section *Visite de la fenêtre* de la [page du projet](https://legatorocr.chiuta.ro/). Filmés sous Linux avec des scans d’exemple générés et l’interface en anglais ; le glisser-déposer dans la fenêtre est seulement décrit, pas montré.
 
 **Ligne de commande**

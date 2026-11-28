@@ -25,6 +25,9 @@ le regolazioni per pagina (rotazione, divisione, inclinazione, correzione del ri
 Lingue (seguono la lingua di sistema; si cambiano dal menu): Română, English, Français, Italiano,
 Español, Português, Deutsch, Magyar.
 
+
+`legatorocr-gui --reuse CARTELLA` passa la cartella alla finestra già aperta (e ne avvia una se non c'è): così [PORUMBEL](https://github.com/chiuta/PORUMBEL) porta le sessioni di foto concluse in un'unica finestra.
+
 **Tour video della finestra** — 11 clip senza audio (circa 14 minuti in tutto, sottotitoli in otto lingue) che passano in rassegna ogni funzione dell’interfaccia grafica: [docs/video/gui/](docs/video/gui/), oppure la sezione *Tour della finestra* della [pagina del progetto](https://legatorocr.chiuta.ro/). Girati su Linux con scansioni di prova generate e l’interfaccia in inglese; il trascinamento dei file nella finestra è solo descritto, non mostrato.
 
 **CLI**

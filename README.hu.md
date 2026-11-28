@@ -25,6 +25,9 @@ az oldalankénti módosításokkal (forgatás, felezés, ferdeség, tartalomdobo
 Nyelvek (követik a rendszernyelvet; a menüben váltható): Română, English, Français, Italiano,
 Español, Português, Deutsch, Magyar.
 
+
+`legatorocr-gui --reuse MAPPA` átadja a mappát a már megnyitott ablaknak (és indít egyet, ha nincs): így viszi a [PORUMBEL](https://github.com/chiuta/PORUMBEL) a lezárt fotómunkameneteket egyetlen ablakba.
+
 **Videós körséta az ablakban** — 11 hang nélküli klip (összesen kb. 14 perc, feliratok nyolc nyelven), amelyek a grafikus felület minden funkcióját bemutatják: [docs/video/gui/](docs/video/gui/), vagy az *Ablakkörút* szakasz a [projektoldalon](https://legatorocr.chiuta.ro/). Linuxon, generált mintaszkennelésekkel és angol felülettel vették fel; a fájlok ablakba húzását csak leírja, nem mutatja.
 
 **CLI**

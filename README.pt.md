@@ -25,6 +25,9 @@ os ajustes de cada página (rotação, divisão, inclinação, correção da cai
 Idiomas (seguem o idioma do sistema; mudam-se no menu): Română, English, Français, Italiano,
 Español, Português, Deutsch, Magyar.
 
+
+`legatorocr-gui --reuse PASTA` passa a pasta à janela já aberta (e abre uma se não houver): é assim que o [PORUMBEL](https://github.com/chiuta/PORUMBEL) leva as sessões de fotos concluídas para uma única janela.
+
 **Visita em vídeo à janela** — 11 clipes sem som (cerca de 14 minutos no total, legendas em oito idiomas) que percorrem cada função da interface gráfica: [docs/video/gui/](docs/video/gui/), ou a secção *Visita à janela* da [página do projeto](https://legatorocr.chiuta.ro/). Gravados em Linux com digitalizações de exemplo geradas e a interface em inglês; arrastar ficheiros para a janela é apenas descrito, não mostrado.
 
 **CLI**
