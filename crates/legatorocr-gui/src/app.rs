@@ -4,7 +4,7 @@ use crate::settings::{ModeChoice, PageSizeChoice, SheetAdjust, SplitChoice, UiSe
 use crate::worker::{self, PreviewRequest, PreviewResult};
 use eframe::egui::{self, Color32, RichText, TextureHandle, TextureOptions, Vec2};
 use legatorocr_engine::{check_ocr, run_export, write_atomic, ExportJob, PdfExport, SheetInput};
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{mpsc, Arc, Mutex};
@@ -700,17 +700,24 @@ impl App {
         let Some(root) = self.pick(|| rfd::FileDialog::new().pick_folder()) else {
             return;
         };
-        let index = index_folder(&root);
+        // only the names that are missing are looked for, so the walk stops as soon as all are found
+        let wanted: HashSet<String> = self
+            .sheets
+            .iter()
+            .filter_map(|sh| missing_file(&sh.path).map(|(f, _)| f.to_lowercase()))
+            .collect();
+        let index = index_folder(&root, &wanted);
         let (mut fixed, mut missing) = (0usize, 0usize);
         for sh in &mut self.sheets {
             let Some((file, frame)) = missing_file(&sh.path) else {
                 continue;
             };
             missing += 1;
-            let Some(found) = index.get(&file.to_lowercase()) else {
+            let Some(cands) = index.get(&file.to_lowercase()) else {
                 continue;
             };
-            let mut p = found.clone();
+            let found = best_match(cands, &sh.path);
+            let mut p = found;
             if let Some(n) = frame {
                 let mut name = p.file_name().map(|x| x.to_os_string()).unwrap_or_default();
                 name.push(format!("#{n}"));
@@ -6267,9 +6274,12 @@ fn missing_file(path: &Path) -> Option<(String, Option<u32>)> {
     Some((name, None))
 }
 
-/// Lower-case file name -> path for the files in a folder and below it (nearest wins; bounded).
-fn index_folder(root: &Path) -> HashMap<String, PathBuf> {
-    let mut out: HashMap<String, PathBuf> = HashMap::new();
+/// Lower-case file name -> the files of that name in a folder and below it, for the `wanted` names only.
+/// Folders are read level by level in name order (so the result does not depend on the disk), at most 8
+/// levels and 200,000 entries; symbolic links to files count, links to folders are not followed. The walk
+/// stops at the end of the first level where every wanted name has been found.
+fn index_folder(root: &Path, wanted: &HashSet<String>) -> HashMap<String, Vec<PathBuf>> {
+    let mut out: HashMap<String, Vec<PathBuf>> = HashMap::new();
     let mut level = vec![root.to_path_buf()];
     let mut seen = 0usize;
     for _depth in 0..8 {
@@ -6278,26 +6288,76 @@ fn index_folder(root: &Path) -> HashMap<String, PathBuf> {
             let Ok(rd) = std::fs::read_dir(&d) else {
                 continue;
             };
-            for e in rd.flatten() {
+            let mut entries: Vec<_> = rd.flatten().collect();
+            entries.sort_by_key(|e| e.file_name());
+            for e in entries {
                 seen += 1;
                 if seen > 200_000 {
                     return out;
                 }
                 let p = e.path();
-                match e.file_type() {
-                    Ok(t) if t.is_dir() => next.push(p),
-                    Ok(t) if t.is_file() => {
-                        if let Some(n) = p.file_name() {
-                            out.entry(n.to_string_lossy().to_lowercase()).or_insert(p);
+                let Ok(t) = e.file_type() else {
+                    continue;
+                };
+                let is_file = t.is_file() || (t.is_symlink() && p.is_file());
+                if t.is_dir() {
+                    next.push(p);
+                } else if is_file {
+                    let key = p
+                        .file_name()
+                        .map(|n| n.to_string_lossy().to_lowercase())
+                        .unwrap_or_default();
+                    if wanted.contains(&key) {
+                        let v = out.entry(key).or_default();
+                        if v.len() < 16 {
+                            v.push(p);
                         }
                     }
-                    _ => {}
                 }
             }
+        }
+        if wanted.iter().all(|w| out.contains_key(w)) {
+            break;
         }
         level = next;
     }
     out
+}
+
+/// Of several files with the same name, the one whose folders look most like the folders the page came
+/// from (the same trailing folder names), then the one with the very same letter case, the shallowest,
+/// the first in alphabetical order.
+fn best_match(cands: &[PathBuf], original: &Path) -> PathBuf {
+    let tail = |p: &Path| -> Vec<String> {
+        p.parent()
+            .map(|d| {
+                d.components()
+                    .rev()
+                    .map(|c| c.as_os_str().to_string_lossy().to_lowercase())
+                    .collect()
+            })
+            .unwrap_or_default()
+    };
+    let want = tail(original);
+    let exact = original
+        .file_name()
+        .map(|n| n.to_string_lossy().into_owned());
+    let score = |c: &PathBuf| {
+        let t = tail(c);
+        let same = want.iter().zip(&t).take_while(|(a, b)| a == b).count();
+        let case = c.file_name().map(|n| n.to_string_lossy().into_owned()) == exact;
+        (
+            std::cmp::Reverse(same),
+            std::cmp::Reverse(case),
+            c.components().count(),
+            c.clone(),
+        )
+    };
+    cands
+        .iter()
+        .min_by_key(|c| score(c))
+        .cloned()
+        .unwrap_or_default()
 }
 
 #[cfg(test)]
@@ -6310,8 +6370,9 @@ mod repair_tests {
         let sub = d.join("a").join("b");
         std::fs::create_dir_all(&sub).unwrap();
         std::fs::write(sub.join("IMG_1.JPG"), b"x").unwrap();
-        let idx = index_folder(&d);
-        assert_eq!(idx.get("img_1.jpg"), Some(&sub.join("IMG_1.JPG")));
+        let wanted: HashSet<String> = ["img_1.jpg".to_string()].into();
+        let idx = index_folder(&d, &wanted);
+        assert_eq!(idx.get("img_1.jpg"), Some(&vec![sub.join("IMG_1.JPG")]));
         // a page that is there is not "missing"; a gone one gives its name and frame
         assert!(missing_file(&sub.join("IMG_1.JPG")).is_none());
         assert_eq!(
@@ -6324,9 +6385,39 @@ mod repair_tests {
         );
         let _ = std::fs::remove_dir_all(&d);
     }
+
+    #[test]
+    fn the_same_name_in_two_folders_is_told_apart_by_the_folders_it_came_from() {
+        let d = std::env::temp_dir().join(format!("lgr-repair2-{}", std::process::id()));
+        for b in ["book1", "book2"] {
+            std::fs::create_dir_all(d.join(b)).unwrap();
+            std::fs::write(d.join(b).join("IMG_1.jpg"), b.as_bytes()).unwrap();
+        }
+        let wanted: HashSet<String> = ["img_1.jpg".to_string()].into();
+        let idx = index_folder(&d, &wanted);
+        let c = idx.get("img_1.jpg").unwrap();
+        assert_eq!(c.len(), 2);
+        assert_eq!(
+            best_match(c, Path::new("/old/scans/book2/IMG_1.jpg")),
+            d.join("book2").join("IMG_1.jpg")
+        );
+        assert_eq!(
+            best_match(c, Path::new("/old/scans/book1/IMG_1.jpg")),
+            d.join("book1").join("IMG_1.jpg")
+        );
+        // nothing to tell them apart: the same answer every time (alphabetical)
+        assert_eq!(
+            best_match(c, Path::new("/elsewhere/IMG_1.jpg")),
+            d.join("book1").join("IMG_1.jpg")
+        );
+        // names nobody asked for are not collected
+        assert!(index_folder(&d, &HashSet::from(["nope.jpg".to_string()])).is_empty());
+        let _ = std::fs::remove_dir_all(&d);
+    }
 }
 
-/// A name that is safe as a file or folder name on every system (anything else becomes `_`).
+/// A name that is safe as a file or folder name on every system (anything else becomes `_`): at most
+/// 120 characters and 200 bytes, no trailing dot or space, and not a name Windows keeps for devices.
 fn safe_name(s: &str) -> String {
     let n: String = s
         .trim()
@@ -6339,10 +6430,23 @@ fn safe_name(s: &str) -> String {
             }
         })
         .collect();
-    let n = n.trim_matches(|c| c == '.' || c == ' ').to_string();
-    let n: String = n.chars().take(120).collect();
+    let mut cut = String::new();
+    for c in n.chars().take(120) {
+        if cut.len() + c.len_utf8() > 200 {
+            break;
+        }
+        cut.push(c);
+    }
+    let n = cut.trim_matches(|c| c == '.' || c == ' ').to_string();
+    let stem = n.split('.').next().unwrap_or("").trim().to_uppercase();
+    let reserved = matches!(stem.as_str(), "CON" | "PRN" | "AUX" | "NUL")
+        || ((stem.starts_with("COM") || stem.starts_with("LPT"))
+            && stem.len() == 4
+            && stem.ends_with(|c: char| ('1'..='9').contains(&c)));
     if n.is_empty() {
         "LegatorOCR".to_string()
+    } else if reserved {
+        format!("_{n}")
     } else {
         n
     }
@@ -6361,5 +6465,20 @@ mod safe_name_tests {
         assert_eq!(safe_name("..."), "LegatorOCR");
         assert_eq!(safe_name("   "), "LegatorOCR");
         assert_eq!(safe_name(&"x".repeat(500)).chars().count(), 120);
+        // long names of wide letters stay under the 255-byte limit of most file systems
+        assert!(safe_name(&"ă".repeat(500)).len() <= 200);
+        assert!(safe_name(&"字".repeat(500)).len() <= 200);
+        // device names of Windows, with or without an extension, are not used as they are
+        assert_eq!(safe_name("CON"), "_CON");
+        assert_eq!(safe_name("nul.txt"), "_nul.txt");
+        assert_eq!(safe_name("com1"), "_com1");
+        assert_eq!(safe_name("Console"), "Console");
+        // the cut never leaves a dot or space at the end
+        assert_eq!(
+            safe_name(&format!("{}. ", "a".repeat(119))),
+            "a".repeat(119)
+        );
+        // direction-changing and invisible characters do not survive
+        assert_eq!(safe_name("a\u{202E}b\u{200B}c"), "a_b_c");
     }
 }

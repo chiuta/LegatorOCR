@@ -87,8 +87,8 @@ impl OptDef {
         let h = self.help.to_ascii_lowercase();
         let pathy = [
             "FILE", "PATH", "PDF", "TXT", "HOCR", "JSON", "DOCX", "EPUB", "TEI", "ALTO", "CA",
-            "XML", "REPORT", "TIFF", "HTML", "DJVU", "KEY", "P12", "XLSX", "CSV", "LIST", "MARKDOWN", "CBZ",
-            "PEM",
+            "XML", "REPORT", "TIFF", "HTML", "DJVU", "KEY", "P12", "XLSX", "CSV", "LIST",
+            "MARKDOWN", "CBZ", "PEM",
         ]
         .iter()
         .any(|p| v.contains(p));
