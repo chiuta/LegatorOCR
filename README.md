@@ -274,6 +274,18 @@ Tested: unit tests (name guess including the year-month-number patterns, relativ
 
 A project opened after the images were moved (or on another computer) shows pages with a red dot and "cannot find the path". **File → Repair file paths…** (also a button in the page list) asks for the folder with the original images and links every missing page to the file of the same name found there or below it. Pages that are still missing are counted in the status line; the adjustments of every page are kept.
 
+## From phone photos: the PORUMBEL to LegatorOCR flow
+
+[PORUMBEL](https://github.com/chiuta/PORUMBEL) (a separate small program, no account, nothing leaves your network) collects the photos you shoot with Open Camera on your phone and hands each finished shooting session to LegatorOCR.
+
+1. **Install both** and keep `legatorocr-gui` next to `porumbel`, or on the `PATH` (otherwise set `launch =` in PORUMBEL's settings file).
+2. **Start PORUMBEL** (`porumbel`). Move the photos by one of its three ways: Wi-Fi (`porumbel qr`, scan the code, or a WebDAV sync app), ADB (`porumbel --adb`), or a synced folder (`porumbel --watch FOLDER`). The step-by-step guide with the Open Camera settings is [docs/SETUP.md](https://github.com/chiuta/PORUMBEL/blob/main/docs/SETUP.md) in the PORUMBEL repository.
+3. **Photograph the pages in order.** Photos taken less than `session_gap` seconds apart (default 90) belong to one session, stored in its own folder under `~/PORUMBEL` named after the first photo's time stamp. Page order is file order, which is shooting order.
+4. **When you stop shooting**, the session is closed and PORUMBEL runs `legatorocr-gui FOLDER`: the window opens with every image of the folder already in the page list. With `launch_mode = reuse` in PORUMBEL's settings it runs `legatorocr-gui --reuse FOLDER` instead, so each new session is added to the window that is already open (see `crates/legatorocr-gui/src/handoff.rs`: a heartbeat file and a request file, no sockets). With `open = manual` nothing opens until you press the button in PORUMBEL's panel or run `porumbel open-last`.
+5. **In LegatorOCR** the usual steps follow: split spreads, deskew, crop, check *Side by side / Processed*, adjust single pages, then **Export PDF…** (with OCR if you ask for it).
+
+What is and is not verified: the two programs' hand-off (`legatorocr-gui FOLDER`, `--reuse`) is covered by tests in each repository (PORUMBEL against a stand-in `legatorocr-gui`; LegatorOCR for the hand-off files). The whole chain with a real phone has not been tried (PORUMBEL's own README says so).
+
 ## Opened from CartaColibri
 
 When the window is opened from [CartaColibri](https://github.com/chiuta/CartaColibri) (its "Open LegatorOCR" button), the environment variable `CARTACOLIBRI_INBOX` names a folder that belongs to the CartaColibri library. The **File** menu then shows **Save PDF to the CartaColibri library**: the PDF is exported there without a file dialog (an existing name gets `-2`, `-3`, … so nothing is replaced) and joins the library at its next index. Without the variable the item is not shown. **Save project to the CartaColibri library** saves `project.lgr` and copies of the scans as a `project-<name>` folder there.
