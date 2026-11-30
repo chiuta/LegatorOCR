@@ -12,7 +12,7 @@ docs = sorted(glob.glob("docs/tasks/*.md"))
 
 if "--coverage" in sys.argv:
     base = [d for d in docs if re.search(r"/[^./]+\.md$", d) and not d.endswith("README.md")]
-    langs = sorted({m.group(1) for d in docs if (m := re.search(r"\.([a-z]{2})\.md$", d))})
+    langs = sorted({m.group(1) for d in docs if (m := re.search(r"\.([a-z]{2,3})\.md$", d))})
     print(f"{len(base)} English recipes")
     for l in langs:
         done = [b for b in base if os.path.exists(b[:-3] + f".{l}.md")]

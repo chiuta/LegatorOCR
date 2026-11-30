@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.366
+Körüniş üstündeki çubuq yalıñız saylanğan sayfanı ayarlay. Evvel, yan yatqan skan.
+
+00:00:05.466 --> 00:00:11.327
+O baş aşağı çıqtı: bir Rotate left 90° onı doğru qoya.
+
+00:00:11.427 --> 00:00:22.251
+Rotate right 90° tersine aylandıra.
+
+00:00:22.351 --> 00:00:34.639
+Şimdi eğri çift yaprağı: -45° ve +45° 45° diagonal eğilmeni qoya (bucaqtan çekilgen sayfalar içün)…
+
+00:00:34.739 --> 00:00:38.606
+…ve Manual skew avtomatik açı yerine tamam açını özüñiz qoymağa imkân bere.
+
+00:00:38.706 --> 00:00:42.066
+Split this sheet: bu yaprağınıñ nasıl kesilgenini yalıñız onıñ içün qarar berip.
+
+00:00:42.166 --> 00:00:45.165
+Avtomatik, ortasında yaki asla.
+
+00:00:45.265 --> 00:00:49.715
+Output of this page: bir sayfağa qalğanlarından başqa renk rejimini berip.
+
+00:00:49.815 --> 00:01:02.905
+Content box (mm): kesimniñ er bir yanını taşqarığa (+) yaki içkeriye (−) sürüñiz.
+
+00:01:03.005 --> 00:01:14.806
+Undo ve Redo bu sayfadaki deñişikliklerniñ içinde keçe; Reset sayfanı avtomatik neticege keri qaytara.

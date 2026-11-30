@@ -1,6 +1,6 @@
 # LegatorOCR
 
-[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · **Magyar**
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · **Magyar** · [Български](README.bg.md) · [Qırımtatarca](README.crh.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Esperanto](README.eo.md) · [Hrvatski](README.hr.md) · [Հայերեն](README.hy.md) · [Latina](README.la.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Romani](README.rmy.md) · [Русский](README.ru.md) · [Русиньскый](README.rue.md) · [Slovenčina](README.sk.md) · [Shqip](README.sq.md) · [Српски](README.sr.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [ייִדיש](README.yi.md)
 
 Verzió: 0.2.0-pre.80 · Utolsó frissítés: 2026-11-28
 
@@ -23,12 +23,12 @@ előnézetet, igazítsd az egyes oldalakat (forgatás, oldalfelezés, kézi ferd
 **Export images…**. A beállítások munkamenetek között megmaradnak; a **File → Save project…** egy egyszerű szöveges `.lgr` fájlban őrzi meg az oldallistát
 az oldalankénti módosításokkal (forgatás, felezés, ferdeség, tartalomdoboz-korrekció).
 Nyelvek (követik a rendszernyelvet; a menüben váltható): Română, English, Français, Italiano,
-Español, Português, Deutsch, Magyar.
+Español, Português, Deutsch, Magyar. A dokumentáció 27 nyelven érhető el; a 19 újabb fordítás gépi fordítás, amelyet anyanyelvi beszélők még nem ellenőriztek (lásd [docs/TRANSLATIONS.md](docs/TRANSLATIONS.md)).
 
 
 `legatorocr-gui --reuse MAPPA` átadja a mappát a már megnyitott ablaknak (és indít egyet, ha nincs): így viszi a [PORUMBEL](https://github.com/chiuta/PORUMBEL) a lezárt fotómunkameneteket egyetlen ablakba.
 
-**Videós körséta az ablakban** — 11 hang nélküli klip (összesen kb. 14 perc, feliratok nyolc nyelven), amelyek a grafikus felület minden funkcióját bemutatják: [docs/video/gui/](docs/video/gui/), vagy az *Ablakkörút* szakasz a [projektoldalon](https://legatorocr.chiuta.ro/). Linuxon, generált mintaszkennelésekkel és angol felülettel vették fel; a fájlok ablakba húzását csak leírja, nem mutatja.
+**Videós körséta az ablakban** — 11 hang nélküli klip (összesen kb. 14 perc, feliratok 27 nyelven), amelyek a grafikus felület minden funkcióját bemutatják: [docs/video/gui/](docs/video/gui/), vagy az *Ablakkörút* szakasz a [projektoldalon](https://legatorocr.chiuta.ro/). Linuxon, generált mintaszkennelésekkel és angol felülettel vették fel; a fájlok ablakba húzását csak leírja, nem mutatja.
 
 **CLI**
 

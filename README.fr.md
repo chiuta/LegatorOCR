@@ -1,6 +1,6 @@
 # LegatorOCR
 
-[English](README.md) · [Română](README.ro.md) · **Français** · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
+[English](README.md) · [Română](README.ro.md) · **Français** · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Qırımtatarca](README.crh.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Esperanto](README.eo.md) · [Hrvatski](README.hr.md) · [Հայերեն](README.hy.md) · [Latina](README.la.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Romani](README.rmy.md) · [Русский](README.ru.md) · [Русиньскый](README.rue.md) · [Slovenčina](README.sk.md) · [Shqip](README.sq.md) · [Српски](README.sr.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [ייִדיש](README.yi.md)
 
 Version : 0.2.0-pre.80 · Dernière mise à jour : 2026-11-28
 
@@ -23,12 +23,12 @@ ajustez les pages une à une (rotation, découpage de page, inclinaison manuelle
 **Exporter les images…**. Les réglages sont conservés d’une session à l’autre ; **Fichier → Enregistrer le projet…** conserve la liste des pages avec
 les ajustements par page (rotation, découpage, inclinaison, correction de la zone de contenu) dans un fichier texte brut `.lgr`.
 Langues (suivent la langue du système ; changement dans le menu) : Română, English, Français, Italiano,
-Español, Português, Deutsch, Magyar.
+Español, Português, Deutsch, Magyar. La documentation existe en 27 langues ; les 19 traductions les plus récentes sont des traductions automatiques, pas encore relues par des locuteurs natifs (voir [docs/TRANSLATIONS.md](docs/TRANSLATIONS.md)).
 
 
 `legatorocr-gui --reuse DOSSIER` passe le dossier à la fenêtre déjà ouverte (et en démarre une s'il n'y en a pas) : c'est ainsi que [PORUMBEL](https://github.com/chiuta/PORUMBEL) envoie les sessions de photos terminées dans une seule fenêtre.
 
-**Visite vidéo de la fenêtre** — 11 clips muets (environ 14 minutes au total, sous-titres en huit langues) qui passent en revue chaque fonction de l’interface graphique : [docs/video/gui/](docs/video/gui/), ou la section *Visite de la fenêtre* de la [page du projet](https://legatorocr.chiuta.ro/). Filmés sous Linux avec des scans d’exemple générés et l’interface en anglais ; le glisser-déposer dans la fenêtre est seulement décrit, pas montré.
+**Visite vidéo de la fenêtre** — 11 clips muets (environ 14 minutes au total, sous-titres en 27 langues) qui passent en revue chaque fonction de l’interface graphique : [docs/video/gui/](docs/video/gui/), ou la section *Visite de la fenêtre* de la [page du projet](https://legatorocr.chiuta.ro/). Filmés sous Linux avec des scans d’exemple générés et l’interface en anglais ; le glisser-déposer dans la fenêtre est seulement décrit, pas montré.
 
 **Ligne de commande**
 

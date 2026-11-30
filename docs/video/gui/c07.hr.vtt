@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.811
+PDF opcije. Prva tri odjeljka su sklopljena da bude mjesta.
+
+00:00:05.911 --> 00:00:13.938
+JPEG quality: koliko se jako komprimiraju stranice u boji i sivim tonovima (0 = bez gubitaka). Output dpi snižava razlučivost radi smanjenja datoteke.
+
+00:00:14.038 --> 00:00:21.866
+Skip blank pages izostavlja prazne stranice iz PDF-a; Same size for all pages svakoj stranici daje istu veličinu.
+
+00:00:21.966 --> 00:00:26.328
+Skip consecutive duplicate pages izostavlja stranicu identičnu prethodnoj.
+
+00:00:26.428 --> 00:00:33.250
+Split PDF at blank pages i na listovima-separatorima s crtičnim kodom (Code 128) od jedne serije prave više PDF-ova.
+
+00:00:33.350 --> 00:00:40.672
+Bookmarks dodaje jednu knjižnu oznaku po izvornoj datoteci; PDF/A-2b piše arhivski PDF s ugrađenim fontom i profilom boja.
+
+00:00:40.772 --> 00:00:50.472
+Front-matter pages numerira prve stranice rimskim brojevima; Target PDF size cilja veličinu datoteke u megabajtima.
+
+00:00:50.572 --> 00:00:55.775
+PDF author i zaporka za otvaranje zaštićenih ulaznih PDF-ova.
+
+00:00:55.875 --> 00:01:00.235
+OCR: uključite „Searchable text (OCR) in PDF” za dodavanje nevidljivog tekstnog sloja; odaberite jezike prepoznavanja.
+
+00:01:00.335 --> 00:01:15.004
+Also save text (.txt) i Also save hOCR zapisuju prepoznati tekst pored PDF-a.
+
+00:01:15.104 --> 00:01:21.466
+Segmentation mode govori prepoznavaču kako je stranica raspoređena (stupci, jedan blok, jedan redak…).

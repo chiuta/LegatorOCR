@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:12.500
+Rozpoznaný text jako Markdown a stránky jako archiv CBZ, v jednom průchodu.
+
+00:00:13.500 --> 00:00:25.500
+Nadpisy se změní na ##, každá stránka má svou značku; text se nikdy nepřemění ve strukturu Markdownu.
+
+00:00:26.500 --> 00:00:32.500
+S --burst: skutečný rytmus 10 s a 2 smazané snímky, nalezené podle mezer 20 s.
+
+00:00:33.000 --> 00:00:38.600
+Navržený časovač stoupne na 13 s, protože přes 10 % intervalů bylo zmarněno.

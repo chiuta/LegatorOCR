@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.900
+Panel Settings vpravo platí pre všetky strany. Najprv Input.
+
+00:00:03.000 --> 00:00:16.165
+Resolution (dpi): rozlíšenie skenov; podľa neho sa čítajú rozmery v milimetroch.
+
+00:00:16.265 --> 00:00:26.533
+Detect sideways pages otočí stranu naskenovanú naležato; Orientation via OCR využíva rozpoznávanie textu na určenie hora/dole.
+
+00:00:26.633 --> 00:00:31.091
+Page split: Automatic nájde stredovú medzeru, At the middle rozreže na polovicu, Off nechá list celý.
+
+00:00:31.191 --> 00:00:42.230
+Geometry: Auto-deskew vyrovná stranu; Max skew obmedzuje uhol, ktorý smie opraviť.
+
+00:00:42.330 --> 00:00:47.468
+Margins: papier ponechaný okolo obsahu, v milimetroch.
+
+00:00:47.568 --> 00:00:52.025
+Page size: Free, štandardná veľkosť alebo vlastná (obsah sa na ňu vystredí).
+
+00:00:52.125 --> 00:00:57.487
+Output: farebný režim výsledku. Gray…
+
+00:00:57.587 --> 00:01:02.950
+…Black & white (s voľbami prahu)…
+
+00:01:03.050 --> 00:01:16.335
+…Mixed ponechá obrázky farebné a text čiernobiely; Hybrid ponechá farebnú vrstvu pozadia.
+
+00:01:16.435 --> 00:01:31.196
+Even out lighting vyrovná nerovnomerné svetlo a tiene; Straighten curved lines vyrovná prehnutú stranu.
+
+00:01:31.296 --> 00:01:40.500
+Undo a Redo v hornej časti panela prechádzajú zmeny nastavení.

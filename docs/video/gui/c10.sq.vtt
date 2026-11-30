@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.361
+All options hap një dritare me çdo opsion të vijës së komandës, në kontrolle të thjeshta, të grupuara sipas temës.
+
+00:00:04.461 --> 00:00:12.284
+Klikoni një temë për ta hapur: këtu opsionet për rendin e faqeve.
+
+00:00:12.384 --> 00:00:17.494
+Kutia e kërkimit gjen një opsion sipas emrit ose një fjale të përshkrimit të tij.
+
+00:00:17.594 --> 00:00:21.461
+Shënoni një opsion dhe vija e komandës ekuivalente shfaqet në fund.
+
+00:00:21.561 --> 00:00:28.844
+Only chosen tregon vetëm ç'keni shënuar; Copy command e vendos vijën e komandës në clipboard.
+
+00:00:28.944 --> 00:00:36.318
+Run e nis komandën; dalja e saj shfaqet këtu. --dry-run vetëm liston ç'do të bëhej.
+
+00:00:36.418 --> 00:00:44.202
+Clear choices heq shenjat nga gjithçka; kryqi e mbyll dritaren.

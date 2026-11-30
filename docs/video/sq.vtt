@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:07.700
+LegatorOCR i kthen skanimet e papërpunuara të librave në PDF të kërkueshme.
+
+00:00:08.400 --> 00:00:16.700
+Ndan, drejton, pret, pastron, binarizon,
+pastaj eksporton me shtresë teksti OCR.
+
+00:00:17.400 --> 00:00:25.700
+Mat pjerrësinë e rreshtave të tekstit
+dhe e rrotullon faqen mbrapsht.
+
+00:00:26.400 --> 00:00:34.700
+Mënyrat mixed dhe hybrid e ruajnë tekstin të mprehtë
+dhe i ngushtojnë faqet me ngjyra në rreth 60–100 KB.
+
+00:00:35.400 --> 00:00:43.700
+Lexon vetë PDF-të e skanuara: JPEG 2000,
+JBIG2, CCITT dhe skedarë të koduar.
+
+00:00:44.400 --> 00:00:52.700
+Kontrolluar kundrejt OpenJPEG, poppler dhe qpdf,
+dhe provuar me fuzzing me hyrje armiqësore.
+
+00:00:53.400 --> 00:01:01.700
+Një komandë në terminal,
+ose ndërfaqja grafike në 8 gjuhë.
+
+00:01:02.400 --> 00:01:09.700
+Falas, lokal, pa llogari. Licencë MIT.
+Kodi në GitHub.

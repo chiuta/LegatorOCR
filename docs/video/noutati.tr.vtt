@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:12.500
+Tanınan metin Markdown olarak, sayfalar CBZ arşivi olarak, tek geçişte.
+
+00:00:13.500 --> 00:00:25.500
+Başlıklar ## olur, her sayfanın bir işareti vardır; metin hiçbir zaman Markdown yapısına dönüşmez.
+
+00:00:26.500 --> 00:00:32.500
+--burst ile: gerçek 10 sn'lik ritim ve 20 sn'lik boşluklardan bulunan 2 silinmiş çekim.
+
+00:00:33.000 --> 00:00:38.600
+Önerilen zamanlayıcı 13 sn'ye çıkar, çünkü aralıkların %10'undan fazlası boşa gitmiştir.

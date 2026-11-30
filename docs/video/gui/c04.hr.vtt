@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.821
+Draw zones: označite područja na originalnoj slici povlačenjem. Uključite „Draw zones”, zatim odaberite vrstu.
+
+00:00:06.921 --> 00:00:13.833
+Erase: sve unutar pravokutnika boji se bojom papira (mrlja, pečat).
+
+00:00:13.933 --> 00:00:20.952
+Picture: pravokutnik koji ostaje u boji i detaljima, dok ostatak može postati crno-bijel.
+
+00:00:21.052 --> 00:00:27.968
+No picture: pravokutnik u kojem se automatski pronađene slike ponovno uklanjaju.
+
+00:00:28.068 --> 00:00:39.835
+Desni klik na pravokutnik uklanja ga; Undo i Redo prolaze kroz zone; Clear zones uklanja sve.
+
+00:00:39.935 --> 00:00:46.850
+Guide line: povucite duž savijenog retka teksta; „Straighten curved lines” zatim izravnava stranicu duž njega.
+
+00:00:46.950 --> 00:00:53.889
+Work area: sve izvan pravokutnika boji se bojom papira (sjene, susjedna stranica).
+
+00:00:53.989 --> 00:01:02.792
+Cut line: kliknite ili povucite na originalu: dvostruki list se reže ondje umjesto na automatskom mjestu.
+
+00:01:02.892 --> 00:01:18.649
+Content box: uključite ga za uređivanje obreza. Povucite zelene rubove na obrađenoj stranici.

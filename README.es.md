@@ -1,6 +1,6 @@
 # LegatorOCR
 
-[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · **Español** · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · **Español** · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Qırımtatarca](README.crh.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Esperanto](README.eo.md) · [Hrvatski](README.hr.md) · [Հայերեն](README.hy.md) · [Latina](README.la.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Romani](README.rmy.md) · [Русский](README.ru.md) · [Русиньскый](README.rue.md) · [Slovenčina](README.sk.md) · [Shqip](README.sq.md) · [Српски](README.sr.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [ייִדיש](README.yi.md)
 
 Versión: 0.2.0-pre.80 · Última actualización: 2026-11-28
 
@@ -23,12 +23,12 @@ ajuste páginas individuales (girar, división de página, inclinación manual) 
 **Export images…**. Los ajustes persisten entre sesiones; **File → Save project…** guarda la lista de páginas con
 los ajustes de cada página (rotación, división, inclinación, corrección del cuadro de contenido) en un archivo de texto plano `.lgr`.
 Idiomas (siguen el idioma del sistema; se cambian en el menú): Română, English, Français, Italiano,
-Español, Português, Deutsch, Magyar.
+Español, Português, Deutsch, Magyar. La documentación existe en 27 idiomas; las 19 traducciones más recientes son traducciones automáticas aún no revisadas por hablantes nativos (véase [docs/TRANSLATIONS.md](docs/TRANSLATIONS.md)).
 
 
 `legatorocr-gui --reuse CARPETA` pasa la carpeta a la ventana ya abierta (y abre una si no hay): así [PORUMBEL](https://github.com/chiuta/PORUMBEL) lleva las sesiones de fotos terminadas a una sola ventana.
 
-**Recorrido en vídeo de la ventana** — 11 clips sin sonido (unos 14 minutos en total, subtítulos en ocho idiomas) que recorren cada función de la interfaz gráfica: [docs/video/gui/](docs/video/gui/), o la sección *Recorrido por la ventana* de la [página del proyecto](https://legatorocr.chiuta.ro/). Grabados en Linux con escaneos de ejemplo generados y la interfaz en inglés; arrastrar archivos a la ventana solo se describe, no se muestra.
+**Recorrido en vídeo de la ventana** — 11 clips sin sonido (unos 14 minutos en total, subtítulos en 27 idiomas) que recorren cada función de la interfaz gráfica: [docs/video/gui/](docs/video/gui/), o la sección *Recorrido por la ventana* de la [página del proyecto](https://legatorocr.chiuta.ro/). Grabados en Linux con escaneos de ejemplo generados y la interfaz en inglés; arrastrar archivos a la ventana solo se describe, no se muestra.
 
 **CLI**
 

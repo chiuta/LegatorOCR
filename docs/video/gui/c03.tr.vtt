@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.366
+Önizlemenin üstündeki çubuk yalnızca seçili sayfayı ayarlar. Önce yan yatmış tarama.
+
+00:00:05.466 --> 00:00:11.327
+Baş aşağı çıktı: bir kez Rotate left 90° onu doğrultur.
+
+00:00:11.427 --> 00:00:22.251
+Rotate right 90° diğer yöne çevirir.
+
+00:00:22.351 --> 00:00:34.639
+Şimdi eğri çift yaprak: -45° ve +45°, 45°'lik çapraz bir eğiklik ayarlar (açılı fotoğraflanmış sayfalar için)…
+
+00:00:34.739 --> 00:00:38.606
+…ve Manual skew, otomatik açı yerine tam açıyı kendiniz ayarlamanıza izin verir.
+
+00:00:38.706 --> 00:00:42.066
+Split this sheet: yalnızca bu yaprak için nasıl kesileceğine siz karar verin.
+
+00:00:42.166 --> 00:00:45.165
+Otomatik, ortadan veya hiç değil.
+
+00:00:45.265 --> 00:00:49.715
+Output of this page: bir sayfaya diğerlerinden farklı bir renk kipi verin.
+
+00:00:49.815 --> 00:01:02.905
+Content box (mm): kırpmanın her kenarını dışa (+) veya içe (−) kaydırın.
+
+00:01:03.005 --> 00:01:14.806
+Undo ve Redo bu sayfadaki değişikliklerinizde gezinir; Reset sayfayı otomatik sonuca geri getirir.

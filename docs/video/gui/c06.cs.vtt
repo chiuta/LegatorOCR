@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.869
+Možnosti čištění. Aby bylo místo, ostatní sekce jsou sbalené: kliknutím na nadpis sekci sbalíte nebo rozbalíte.
+
+00:00:07.969 --> 00:00:15.799
+Invert negative scans: bílý text na černém (mikrofilm) se změní na běžný.
+
+00:00:15.899 --> 00:00:23.238
+Auto contrast (levels) roztáhne matné skeny na plný rozsah.
+
+00:00:23.338 --> 00:00:35.092
+Remove show-through smaže tisk prosvítající z druhé strany tenkého papíru; Smooth halftone (descreen) odstraní rastrové body tištěných obrázků.
+
+00:00:35.192 --> 00:00:46.488
+Dvě volby pro druhou stránku: nejprve díry po děrovači. Vyberte stránku s dírami a zaškrtněte Remove punch holes.
+
+00:00:46.588 --> 00:01:02.875
+Fotografie z telefonu: vyberte fotografii, pak Fix perspective stránku narovná a Wipe the background odstraní stůl kolem ní.
+
+00:01:02.975 --> 00:01:09.337
+Remove fingers at the edge zamaluje palec držící stránku, aniž by sáhl na tisk.
+
+00:01:09.437 --> 00:01:18.100
+Drop colour odstraní před převodem na černobílou jednu barvu inkoustu; Sharpen zostří text.
+
+00:01:18.200 --> 00:01:28.911
+Erase zones přijímá obdélníky v milimetrech (x,y,w,h) jako text, stejné jako ty, které lze kreslit myší.

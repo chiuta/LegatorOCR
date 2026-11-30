@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.869
+Opsionet e pastrimit. Për të bërë vend, seksionet e tjera janë palosur: klikoni titullin e një seksioni për ta palosur ose hapur.
+
+00:00:07.969 --> 00:00:15.799
+Invert negative scans: teksti i bardhë mbi të zezë (mikrofilm) bëhet normal.
+
+00:00:15.899 --> 00:00:23.238
+Auto contrast (levels) i shtrin skanimet e zbehta në gamën e plotë.
+
+00:00:23.338 --> 00:00:35.092
+Remove show-through fshin shtypin që duket nga ana tjetër e letrës së hollë; Smooth halftone (descreen) heq pikat e rrjetës së imazheve të shtypura.
+
+00:00:35.192 --> 00:00:46.488
+Dy opsionet te faqja 2: së pari vrimat shpuese. Zgjidhni faqen me vrima dhe shënoni Remove punch holes.
+
+00:00:46.588 --> 00:01:02.875
+Foto telefoni: zgjidhni fotografinë, pastaj Fix perspective e drejton faqen, dhe Wipe the background e heq tavolinën rreth saj.
+
+00:01:02.975 --> 00:01:09.337
+Remove fingers at the edge e pastron gishtin që mban faqen, pa prekur shtypin.
+
+00:01:09.437 --> 00:01:18.100
+Drop colour heq një ngjyrë boje para konvertimit bardhezi; Sharpen e bën tekstin më të mprehtë.
+
+00:01:18.200 --> 00:01:28.911
+Erase zones merr drejtkëndësha në milimetra (x,y,w,h) si tekst, të njëjtët që mund t'i vizatoni me maus.

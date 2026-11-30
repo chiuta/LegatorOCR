@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.900
+Paneli Settings në të djathtë vlen për të gjitha faqet. Fillon me Input.
+
+00:00:03.000 --> 00:00:16.165
+Resolution (dpi): rezolucioni i skanimeve; ai vendos si lexohen madhësitë në milimetra.
+
+00:00:16.265 --> 00:00:26.533
+Detect sideways pages e rrotullon një faqe të skanuar anash; Orientation via OCR përdor njohjen e tekstit për të dalluar lart nga poshtë.
+
+00:00:26.633 --> 00:00:31.091
+Page split: Automatic e gjen shtyllën, At the middle pret në mes, Off e mban fletën të tërë.
+
+00:00:31.191 --> 00:00:42.230
+Geometry: Auto-deskew e drejton faqen; Max skew kufizon këndin që mund të korrigjojë.
+
+00:00:42.330 --> 00:00:47.468
+Margins: letra e lënë rreth përmbajtjes, në milimetra.
+
+00:00:47.568 --> 00:00:52.025
+Page size: Free, një madhësi standarde, ose një e personalizuar (përmbajtja qendërzohet mbi të).
+
+00:00:52.125 --> 00:00:57.487
+Output: mënyra e ngjyrave e rezultatit. Gray…
+
+00:00:57.587 --> 00:01:02.950
+…Black & white (me opsione pragu)…
+
+00:01:03.050 --> 00:01:16.335
+…Mixed i mban imazhet me ngjyra dhe tekstin bardhezi; Hybrid mban një shtresë sfondi me ngjyra.
+
+00:01:16.435 --> 00:01:31.196
+Even out lighting rrafshon dritën dhe hijen e pabarabartë; Straighten curved lines rrafshon një faqe të përkulur.
+
+00:01:31.296 --> 00:01:40.500
+Undo dhe Redo në krye të panelit kalojnë nëpër ndryshimet e cilësimeve.

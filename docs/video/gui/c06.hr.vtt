@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.869
+Opcije čišćenja. Da bi bilo mjesta, ostali su odjeljci sklopljeni: kliknite naslov odjeljka za sklapanje ili rasklapanje.
+
+00:00:07.969 --> 00:00:15.799
+Invert negative scans: bijeli tekst na crnom (mikrofilm) postaje normalan.
+
+00:00:15.899 --> 00:00:23.238
+Auto contrast (levels) razvlači tamne skenove na puni raspon.
+
+00:00:23.338 --> 00:00:35.092
+Remove show-through briše tisak vidljiv s druge strane tankog papira; Smooth halftone (descreen) uklanja točke rastera tiskanih slika.
+
+00:00:35.192 --> 00:00:46.488
+Dvije opcije za stranicu 2: najprije rupe od bušenja. Odaberite stranicu s rupama i uključite Remove punch holes.
+
+00:00:46.588 --> 00:01:02.875
+Fotografije s mobitela: odaberite fotografiju, zatim Fix perspective ispravlja stranicu, a Wipe the background uklanja stol oko nje.
+
+00:01:02.975 --> 00:01:09.337
+Remove fingers at the edge zatvara bojom palac koji drži stranicu, bez dodirivanja tiska.
+
+00:01:09.437 --> 00:01:18.100
+Drop colour uklanja jednu boju tinte prije pretvorbe u crno-bijelo; Sharpen čini tekst oštrijim.
+
+00:01:18.200 --> 00:01:28.911
+Erase zones prima pravokutnike u milimetrima (x,y,w,h) kao tekst, iste koje možete crtati mišem.

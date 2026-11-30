@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.821
+Draw zones: özgün görüntüde alanları sürükleyerek işaretleyin. “Draw zones” kutusunu işaretleyin, sonra bir tür seçin.
+
+00:00:06.921 --> 00:00:13.833
+Erase: dikdörtgenin içindeki her şey kâğıt rengiyle boyanır (bir leke, bir damga).
+
+00:00:13.933 --> 00:00:20.952
+Picture: geri kalan siyah-beyaz olabilirken renkli ve ayrıntılı kalan bir dikdörtgen.
+
+00:00:21.052 --> 00:00:27.968
+No picture: otomatik bulunan resimlerin yeniden çıkarıldığı bir dikdörtgen.
+
+00:00:28.068 --> 00:00:39.835
+Bir dikdörtgeni kaldırmak için sağ tıklayın; Undo ve Redo bölgelerde gezinir; Clear zones hepsini kaldırır.
+
+00:00:39.935 --> 00:00:46.850
+Guide line: eğri bir metin satırı boyunca sürükleyin; “Straighten curved lines” sonra sayfayı onun boyunca düzleştirir.
+
+00:00:46.950 --> 00:00:53.889
+Work area: dikdörtgenin dışındaki her şey kâğıt rengiyle boyanır (gölgeler, komşu bir sayfa).
+
+00:00:53.989 --> 00:01:02.792
+Cut line: özgün görüntüde tıklayın veya sürükleyin: çift yaprak otomatik yer yerine orada kesilir.
+
+00:01:02.892 --> 00:01:18.649
+Content box: kırpmayı düzenlemek için işaretleyin. İşlenmiş sayfada yeşil kenarları sürükleyin.

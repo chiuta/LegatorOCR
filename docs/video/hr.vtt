@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:07.700
+LegatorOCR pretvara sirove skenove knjiga u PDF s mogućnošću pretraživanja.
+
+00:00:08.400 --> 00:00:16.700
+Podjela, ispravljanje nagiba, obrezivanje, čišćenje, binarizacija,
+zatim izvoz sa slojem OCR teksta.
+
+00:00:17.400 --> 00:00:25.700
+Mjeri nagib tekstnih redaka
+i zakreće stranicu natrag.
+
+00:00:26.400 --> 00:00:34.700
+Mješoviti i hibridni način čuvaju oštar tekst
+i smanjuju stranice u boji na oko 60–100 KB.
+
+00:00:35.400 --> 00:00:43.700
+Sam čita skenirane PDF-ove: JPEG 2000,
+JBIG2, CCITT i šifrirane datoteke.
+
+00:00:44.400 --> 00:00:52.700
+Provjereno s OpenJPEG-om, popplerom i qpdf-om
+i testirano fuzzingom s neprijateljskim ulazima.
+
+00:00:53.400 --> 00:01:01.700
+Jedna naredba u terminalu
+ili grafičko sučelje na 8 jezika.
+
+00:01:02.400 --> 00:01:09.700
+Besplatno, lokalno, bez računa. MIT licencija.
+Kôd na GitHubu.

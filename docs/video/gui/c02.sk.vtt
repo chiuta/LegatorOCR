@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.372
+Je načítaných sedem rôznych skenov. Kliknutím na stranu v zozname zobrazíte jej náhľad.
+
+00:00:06.472 --> 00:00:09.373
+Side by side ukazuje originál a výsledok; tu sa dvojlist mení na dve strany.
+
+00:00:09.473 --> 00:00:17.297
+Original ukazuje iba sken, Processed iba výsledok.
+
+00:00:17.397 --> 00:00:26.355
+Slider ich prekryje: ťahaním deliacej čiary porovnáte stav pred a po.
+
+00:00:26.455 --> 00:00:35.240
+Fit prispôsobí náhľad oknu; po vypnutí uvidíte skutočné pixely.
+
+00:00:35.340 --> 00:00:52.104
+Vyberte iné druhy strán: jednu stranu s dierami po dierovači, prázdnu stranu, negatív…
+
+00:00:52.204 --> 00:00:57.566
+…stranu naležato (otočí sa automaticky, no môže skončiť hore nohami: opraví to tlačidlá Rotate, pozri ďalší klip) a fotografiu z telefónu.
+
+00:00:57.666 --> 00:01:07.965
+Ovládať sa dá aj klávesnicou: šípky a Page Up/Down presúvajú medzi stranami, Home a End skočia na prvú a poslednú.
+
+00:01:08.065 --> 00:01:19.245
+Ctrl+K otvorí paletu príkazov: napíšte pár písmen a stlačte Enter.
+
+00:01:19.345 --> 00:01:25.419
+Strany, ktoré treba skontrolovať, sú označené: lišta ukazuje ich počet, „Next“ skočí na ďalšiu (kláves N).
+
+00:01:25.519 --> 00:01:37.978
+Paleta príkazov vie v zozname zobraziť aj len označené strany.

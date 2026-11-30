@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.900
+Tabula Settings dextra omnibus paginis applicatur. Input primum est.
+
+00:00:03.000 --> 00:00:16.165
+Resolution (dpi): resolutio scansionum; decernit quomodo magnitudines in millimetris legantur.
+
+00:00:16.265 --> 00:00:26.533
+Detect sideways pages paginam in latus scansam vertit; Orientation via OCR recognitione textus utitur ad sursum a deorsum distinguendum.
+
+00:00:26.633 --> 00:00:31.091
+Page split: Automatic canalem invenit, At the middle in dimidio scindit, Off schedam integram servat.
+
+00:00:31.191 --> 00:00:42.230
+Geometry: Auto-deskew paginam rectificat; Max skew angulum quem corrigere potest limitat.
+
+00:00:42.330 --> 00:00:47.468
+Margins: charta circa contentum relicta, in millimetris.
+
+00:00:47.568 --> 00:00:52.025
+Page size: Free, magnitudo normalis, vel propria (contentum in ea centratur).
+
+00:00:52.125 --> 00:00:57.487
+Output: modus coloris eventus. Gray…
+
+00:00:57.587 --> 00:01:02.950
+…Black & white (cum optionibus limitis)…
+
+00:01:03.050 --> 00:01:16.335
+…Mixed imagines in colore et textum albo et nigro servat; Hybrid stratum fundi colorati servat.
+
+00:01:16.435 --> 00:01:31.196
+Even out lighting lucem et umbram inaequales complanat; Straighten curved lines paginam flexam complanat.
+
+00:01:31.296 --> 00:01:40.500
+Undo et Redo in summa tabula per mutationes optionum gradiuntur.

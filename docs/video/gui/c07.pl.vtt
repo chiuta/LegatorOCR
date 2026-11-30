@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.811
+Opcje PDF. Pierwsze trzy sekcje są zwinięte, aby zrobić miejsce.
+
+00:00:05.911 --> 00:00:13.938
+JPEG quality: jak mocno kompresowane są strony kolorowe i szare (0 = bez strat). Output dpi obniża rozdzielczość, aby zmniejszyć plik.
+
+00:00:14.038 --> 00:00:21.866
+Skip blank pages pomija puste strony w PDF; Same size for all pages nadaje każdej stronie ten sam rozmiar.
+
+00:00:21.966 --> 00:00:26.328
+Skip consecutive duplicate pages usuwa stronę identyczną z poprzednią.
+
+00:00:26.428 --> 00:00:33.250
+Split PDF at blank pages oraz at bar-code separator sheets (Code 128) tworzą kilka plików PDF z jednej partii.
+
+00:00:33.350 --> 00:00:40.672
+Bookmarks dodaje jedną zakładkę na każdy plik źródłowy; PDF/A-2b zapisuje archiwalny PDF z osadzoną czcionką i profilem kolorów.
+
+00:00:40.772 --> 00:00:50.472
+Front-matter pages numeruje pierwsze strony cyframi rzymskimi; Target PDF size dąży do zadanego rozmiaru pliku w megabajtach.
+
+00:00:50.572 --> 00:00:55.775
+PDF author oraz hasło do otwierania chronionych wejściowych plików PDF.
+
+00:00:55.875 --> 00:01:00.235
+OCR: zaznacz „Searchable text (OCR) in PDF”, aby dodać niewidoczną warstwę tekstu; wybierz języki rozpoznawania.
+
+00:01:00.335 --> 00:01:15.004
+Also save text (.txt) i Also save hOCR zapisują rozpoznany tekst obok pliku PDF.
+
+00:01:15.104 --> 00:01:21.466
+Segmentation mode mówi rozpoznawaczowi, jak jest zorganizowana strona (kolumny, pojedynczy blok, pojedynczy wiersz…).

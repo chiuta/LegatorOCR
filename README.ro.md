@@ -1,12 +1,12 @@
 # LegatorOCR
 
-[English](README.md) · **Română** · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
+[English](README.md) · **Română** · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Qırımtatarca](README.crh.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Esperanto](README.eo.md) · [Hrvatski](README.hr.md) · [Հայերեն](README.hy.md) · [Latina](README.la.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Romani](README.rmy.md) · [Русский](README.ru.md) · [Русиньскый](README.rue.md) · [Slovenčina](README.sk.md) · [Shqip](README.sq.md) · [Српски](README.sr.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [ייִדיש](README.yi.md)
 
 Versiune: 0.2.0-pre.80 · Ultima actualizare: 2026-11-28
 
 Tutoriale video de Alexandru Dumbravă (ASFAN): [studiu de caz detaliat, 54 min](https://drive.proton.me/urls/TY10AYCB1G#lis9oybHW8I7) · [tutorial video 2](https://drive.proton.me/urls/VRZCCZSMTW#dxmgAsJqIMtL) (Proton Drive).
 
-Tutorial hardware în imagini și clipuri (masa de digitizare cu telefonul, după A.I.D.M.I.A. de Alexandru Dumbravă): [carte PDF](docs/Tutorial-hardware-LegatorOCR.pdf) · clipuri în [`docs/video/hardware`](docs/video/hardware) (subtitrări în 8 limbi).
+Tutorial hardware în imagini și clipuri (masa de digitizare cu telefonul, după A.I.D.M.I.A. de Alexandru Dumbravă): [carte PDF](docs/Tutorial-hardware-LegatorOCR.pdf) · clipuri în [`docs/video/hardware`](docs/video/hardware) (subtitrări în 27 de limbi).
 
 Site de prezentare: <https://legatorocr.chiuta.ro> (sursa în `docs/`).
 
@@ -23,12 +23,12 @@ ajustați paginile individual (rotire, împărțirea paginii, înclinare manual�
 **Export images…**. Setările se păstrează între sesiuni; **File → Save project…** păstrează lista de pagini cu
 ajustările fiecărei pagini (rotire, împărțire, înclinare, corecția casetei de conținut) într-un fișier text simplu `.lgr`.
 Limbi (urmează limba sistemului; se schimbă din meniu): Română, English, Français, Italiano,
-Español, Português, Deutsch, Magyar.
+Español, Português, Deutsch, Magyar. Documentația există în 27 de limbi; cele 19 traduceri mai noi sunt traduceri automate, încă nerevizuite de vorbitori nativi (vezi [docs/TRANSLATIONS.md](docs/TRANSLATIONS.md)).
 
 
 `legatorocr-gui --reuse DOSAR` trimite dosarul ferestrei deja deschise (și pornește una dacă nu există): așa îi dă [PORUMBEL](https://github.com/chiuta/PORUMBEL) sesiunile de fotografii încheiate într-o singură fereastră.
 
-**Tur video al ferestrei** — 11 clipuri fără sunet (circa 14 minute în total, cu subtitrări în opt limbi) care parcurg fiecare funcție a interfeței grafice: [docs/video/gui/](docs/video/gui/), sau secțiunea *Tur al ferestrei* de pe [pagina proiectului](https://legatorocr.chiuta.ro/). Filmate pe Linux, cu scanări de probă generate și interfața în engleză; tragerea fișierelor în fereastră este doar descrisă, nu arătată.
+**Tur video al ferestrei** — 11 clipuri fără sunet (circa 14 minute în total, cu subtitrări în 27 de limbi) care parcurg fiecare funcție a interfeței grafice: [docs/video/gui/](docs/video/gui/), sau secțiunea *Tur al ferestrei* de pe [pagina proiectului](https://legatorocr.chiuta.ro/). Filmate pe Linux, cu scanări de probă generate și interfața în engleză; tragerea fișierelor în fereastră este doar descrisă, nu arătată.
 
 **CLI**
 

@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.366
+Pasek nad podglądem dotyczy tylko zaznaczonej strony. Najpierw skan leżący bokiem.
+
+00:00:05.466 --> 00:00:11.327
+Wyszedł do góry nogami: jedno kliknięcie Rotate left 90° ustawia go prawidłowo.
+
+00:00:11.427 --> 00:00:22.251
+Rotate right 90° obraca w drugą stronę.
+
+00:00:22.351 --> 00:00:34.639
+Teraz krzywo zeskanowany rozkładany arkusz: -45° i +45° ustawiają ukośne pochylenie o 45° (dla stron fotografowanych pod kątem)…
+
+00:00:34.739 --> 00:00:38.606
+…a Manual skew pozwala samemu ustawić dokładny kąt zamiast automatycznego.
+
+00:00:38.706 --> 00:00:42.066
+Split this sheet: zdecyduj, jak ma być cięty wyłącznie ten arkusz.
+
+00:00:42.166 --> 00:00:45.165
+Automatycznie, pośrodku albo wcale.
+
+00:00:45.265 --> 00:00:49.715
+Output of this page: nadaj jednej stronie inny tryb kolorów niż pozostałym.
+
+00:00:49.815 --> 00:01:02.905
+Content box (mm): przesuń każdy bok kadru na zewnątrz (+) lub do wewnątrz (−).
+
+00:01:03.005 --> 00:01:14.806
+Undo i Redo cofają i ponawiają Twoje zmiany na tej stronie; Reset przywraca stronę do wyniku automatycznego.

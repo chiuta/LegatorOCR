@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.366
+Traka iznad pregleda podešava samo odabranu stranicu. Najprije bočni sken.
+
+00:00:05.466 --> 00:00:11.327
+Ispao je naopako: jedan Rotate left 90° ispravlja ga.
+
+00:00:11.427 --> 00:00:22.251
+Rotate right 90° okreće na drugu stranu.
+
+00:00:22.351 --> 00:00:34.639
+Sada iskrivljeni dvostruki list: -45° i +45° postavljaju dijagonalni nagib od 45° (za stranice fotografirane pod kutom)…
+
+00:00:34.739 --> 00:00:38.606
+…a Manual skew omogućuje da sami postavite točan kut umjesto automatskog.
+
+00:00:38.706 --> 00:00:42.066
+Split this sheet: za ovaj list posebno odlučite kako se reže.
+
+00:00:42.166 --> 00:00:45.165
+Automatski, na sredini ili nikako.
+
+00:00:45.265 --> 00:00:49.715
+Output of this page: jednoj stranici dajte drugi način boje nego ostalima.
+
+00:00:49.815 --> 00:01:02.905
+Content box (mm): pomaknite svaku stranu obreza prema van (+) ili prema unutra (−).
+
+00:01:03.005 --> 00:01:14.806
+Undo i Redo prolaze kroz vaše promjene na ovoj stranici; Reset vraća stranicu na automatski rezultat.

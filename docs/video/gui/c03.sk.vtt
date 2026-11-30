@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.366
+Lišta nad náhľadom upravuje iba vybranú stranu. Najprv sken naležato.
+
+00:00:05.466 --> 00:00:11.327
+Vyšiel hore nohami: jedno Rotate left 90° ho postaví správne.
+
+00:00:11.427 --> 00:00:22.251
+Rotate right 90° otáča na opačnú stranu.
+
+00:00:22.351 --> 00:00:34.639
+Teraz nakrivo naskenovaný dvojlist: -45° a +45° nastavia diagonálny sklon 45° (pre strany odfotené šikmo)…
+
+00:00:34.739 --> 00:00:38.606
+…a Manual skew umožní nastaviť presný uhol sám namiesto automatického.
+
+00:00:38.706 --> 00:00:42.066
+Split this sheet: rozhodnite len pre tento list, ako sa rozreže.
+
+00:00:42.166 --> 00:00:45.165
+Automaticky, v strede, alebo vôbec.
+
+00:00:45.265 --> 00:00:49.715
+Output of this page: jednej strane dáte iný farebný režim než ostatným.
+
+00:00:49.815 --> 00:01:02.905
+Content box (mm): posuňte každú stranu orezu von (+) alebo dovnútra (−).
+
+00:01:03.005 --> 00:01:14.806
+Undo a Redo prechádzajú vaše zmeny na tejto strane; Reset vráti stranu na automatický výsledok.

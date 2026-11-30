@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:07.700
+LegatorOCR transformas krudajn libroskanojn en traserĉeblan PDF-dosieron.
+
+00:00:08.400 --> 00:00:16.700
+Dividi, rektigi, tondi, purigi, binarigi,
+poste eksporti kun OCR-teksta tavolo.
+
+00:00:17.400 --> 00:00:25.700
+Ĝi mezuras la klinon de la tekstoliniaj
+kaj turnas la paĝon reen.
+
+00:00:26.400 --> 00:00:34.700
+La reĝimoj miksita kaj hibrida konservas akran tekston
+kaj malgrandigas kolorajn paĝojn al ĉirkaŭ 60–100 KB.
+
+00:00:35.400 --> 00:00:43.700
+Ĝi mem legas skanitajn PDF-ojn: JPEG 2000,
+JBIG2, CCITT kaj ĉifritajn dosierojn.
+
+00:00:44.400 --> 00:00:52.700
+Kontrolita kontraŭ OpenJPEG, poppler kaj qpdf,
+kaj testita per fuzzing kun malamikaj enigoj.
+
+00:00:53.400 --> 00:01:01.700
+Unu komando en la terminalo,
+aŭ la grafika interfaco en 8 lingvoj.
+
+00:01:02.400 --> 00:01:09.700
+Libera, loka, sen kontoj. Permesilo MIT.
+Kodo en GitHub.

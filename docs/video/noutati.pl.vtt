@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:12.500
+Rozpoznany tekst jako Markdown, a strony jako archiwum CBZ – jednym przebiegiem.
+
+00:00:13.500 --> 00:00:25.500
+Nagłówki zamieniają się w ##, każda strona ma swój znacznik; tekst nigdy nie staje się strukturą Markdown.
+
+00:00:26.500 --> 00:00:32.500
+Z --burst: prawdziwy rytm 10 s i 2 usunięte ujęcia, wykryte po przerwach 20 s.
+
+00:00:33.000 --> 00:00:38.600
+Sugerowany czasomierz rośnie do 13 s, bo ponad 10 % przedziałów zmarnowano.

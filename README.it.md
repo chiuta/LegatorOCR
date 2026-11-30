@@ -1,6 +1,6 @@
 # LegatorOCR
 
-[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · **Italiano** · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · **Italiano** · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Qırımtatarca](README.crh.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Esperanto](README.eo.md) · [Hrvatski](README.hr.md) · [Հայերեն](README.hy.md) · [Latina](README.la.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Romani](README.rmy.md) · [Русский](README.ru.md) · [Русиньскый](README.rue.md) · [Slovenčina](README.sk.md) · [Shqip](README.sq.md) · [Српски](README.sr.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [ייִדיש](README.yi.md)
 
 Versione: 0.2.0-pre.80 · Ultimo aggiornamento: 2026-11-28
 
@@ -23,12 +23,12 @@ regolate le singole pagine (rotazione, divisione della pagina, inclinazione manu
 **Export images…**. Le impostazioni persistono tra una sessione e l'altra; **File → Save project…** conserva l'elenco delle pagine con
 le regolazioni per pagina (rotazione, divisione, inclinazione, correzione del riquadro del contenuto) in un file di testo semplice `.lgr`.
 Lingue (seguono la lingua di sistema; si cambiano dal menu): Română, English, Français, Italiano,
-Español, Português, Deutsch, Magyar.
+Español, Português, Deutsch, Magyar. La documentazione esiste in 27 lingue; le 19 traduzioni più recenti sono traduzioni automatiche non ancora riviste da madrelingua (vedi [docs/TRANSLATIONS.md](docs/TRANSLATIONS.md)).
 
 
 `legatorocr-gui --reuse CARTELLA` passa la cartella alla finestra già aperta (e ne avvia una se non c'è): così [PORUMBEL](https://github.com/chiuta/PORUMBEL) porta le sessioni di foto concluse in un'unica finestra.
 
-**Tour video della finestra** — 11 clip senza audio (circa 14 minuti in tutto, sottotitoli in otto lingue) che passano in rassegna ogni funzione dell’interfaccia grafica: [docs/video/gui/](docs/video/gui/), oppure la sezione *Tour della finestra* della [pagina del progetto](https://legatorocr.chiuta.ro/). Girati su Linux con scansioni di prova generate e l’interfaccia in inglese; il trascinamento dei file nella finestra è solo descritto, non mostrato.
+**Tour video della finestra** — 11 clip senza audio (circa 14 minuti in tutto, sottotitoli in 27 lingue) che passano in rassegna ogni funzione dell’interfaccia grafica: [docs/video/gui/](docs/video/gui/), oppure la sezione *Tour della finestra* della [pagina del progetto](https://legatorocr.chiuta.ro/). Girati su Linux con scansioni di prova generate e l’interfaccia in inglese; il trascinamento dei file nella finestra è solo descritto, non mostrato.
 
 **CLI**
 

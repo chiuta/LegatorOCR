@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.372
+Učitano je sedam različitih skenova. Kliknite stranicu na popisu za pregled.
+
+00:00:06.472 --> 00:00:09.373
+Side by side prikazuje original i rezultat; ovdje se dvostruki list pretvara u dvije stranice.
+
+00:00:09.473 --> 00:00:17.297
+Original prikazuje samo sken, Processed samo rezultat.
+
+00:00:17.397 --> 00:00:26.355
+Slider ih preklapa: povucite razdjelnik za usporedbu prije i poslije.
+
+00:00:26.455 --> 00:00:35.240
+Fit prilagođava pregled prozoru; isključite ga za prikaz stvarnih piksela.
+
+00:00:35.340 --> 00:00:52.104
+Odaberite druge vrste stranica: jednu stranicu s rupama od bušenja, praznu stranicu, negativ…
+
+00:00:52.204 --> 00:00:57.566
+…bočno okrenutu stranicu (okreće se automatski, ali može završiti naopako: gumbi Rotate to ispravljaju, vidi sljedeći isječak) i fotografiju s mobitela.
+
+00:00:57.666 --> 00:01:07.965
+Radi i tipkovnica: strelice i Page Up/Down prelaze među stranicama, Home i End skaču na prvu i posljednju.
+
+00:01:08.065 --> 00:01:19.245
+Ctrl+K otvara paletu naredbi: upišite nekoliko slova i pritisnite Enter.
+
+00:01:19.345 --> 00:01:25.419
+Stranice koje treba pogledati su označene: traka pokazuje koliko ih je, „Next” skače na sljedeću (tipka N).
+
+00:01:25.519 --> 00:01:37.978
+Paleta naredbi može na popisu prikazati i samo označene stranice.

@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.361
+All options otwiera okno ze wszystkimi opcjami wiersza poleceń, w zwykłych kontrolkach, pogrupowanymi tematycznie.
+
+00:00:04.461 --> 00:00:12.284
+Kliknij temat, aby go rozwinąć: tu opcje kolejności stron.
+
+00:00:12.384 --> 00:00:17.494
+Pole wyszukiwania znajduje opcję po nazwie lub po słowie z jej opisu.
+
+00:00:17.594 --> 00:00:21.461
+Zaznacz opcję, a na dole pojawi się odpowiadające jej polecenie.
+
+00:00:21.561 --> 00:00:28.844
+Only chosen pokazuje tylko to, co zaznaczono; Copy command kopiuje wiersz poleceń do schowka.
+
+00:00:28.944 --> 00:00:36.318
+Run uruchamia polecenie; jego wynik pojawia się tutaj. --dry-run tylko wypisuje, co zostałoby zrobione.
+
+00:00:36.418 --> 00:00:44.202
+Clear choices odznacza wszystko; krzyżyk zamyka okno.

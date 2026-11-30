@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.366
+La breto super la antaŭrigardo ĝustigas nur la elektitan paĝon. Unue, la flanke kuŝanta skanaĵo.
+
+00:00:05.466 --> 00:00:11.327
+Ĝi aperis renversita: unu Rotate left 90° ĝustigas ĝin.
+
+00:00:11.427 --> 00:00:22.251
+Rotate right 90° turnas en la alia direkto.
+
+00:00:22.351 --> 00:00:34.639
+Nun la kurba duobla folio: -45° kaj +45° starigas oblikvan klinon de 45° (por paĝoj fotitaj oblikve)…
+
+00:00:34.739 --> 00:00:38.606
+…kaj Manual skew lasas vin mem starigi la ĝustan angulon anstataŭ la aŭtomata.
+
+00:00:38.706 --> 00:00:42.066
+Split this sheet: decidu nur por ĉi tiu folio kiel ĝi estas tranĉita.
+
+00:00:42.166 --> 00:00:45.165
+Aŭtomate, ĉe la mezo, aŭ tute ne.
+
+00:00:45.265 --> 00:00:49.715
+Output of this page: donu al unu paĝo alian kolorreĝimon ol al la aliaj.
+
+00:00:49.815 --> 00:01:02.905
+Content box (mm): movu ĉiun flankon de la tondo eksteren (+) aŭ enen (−).
+
+00:01:03.005 --> 00:01:14.806
+Undo kaj Redo ŝrite trairas viajn ŝanĝojn sur ĉi tiu paĝo; Reset revenigas la paĝon al la aŭtomata rezulto.

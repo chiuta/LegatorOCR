@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:07.700
+LegatorOCR, ham kitap taramalarını aranabilir bir PDF'e dönüştürür.
+
+00:00:08.400 --> 00:00:16.700
+Böl, düzelt, kırp, temizle, ikilileştir,
+sonra OCR metin katmanıyla dışa aktar.
+
+00:00:17.400 --> 00:00:25.700
+Metin satırlarının eğikliğini ölçer
+ve sayfayı geri döndürür.
+
+00:00:26.400 --> 00:00:34.700
+Mixed ve hybrid kipler keskin metni korur
+ve renkli sayfaları yaklaşık 60–100 KB'a küçültür.
+
+00:00:35.400 --> 00:00:43.700
+Taranmış PDF'leri kendisi okur: JPEG 2000,
+JBIG2, CCITT ve şifreli dosyalar.
+
+00:00:44.400 --> 00:00:52.700
+OpenJPEG, poppler ve qpdf'e karşı denetlendi,
+ve düşmanca girdilerle fuzz testine tabi tutuldu.
+
+00:00:53.400 --> 00:01:01.700
+Terminalde tek bir komut,
+veya 8 dilde grafik arayüz.
+
+00:01:02.400 --> 00:01:09.700
+Özgür, yerel, hesap yok. MIT lisansı.
+Kod GitHub'da.

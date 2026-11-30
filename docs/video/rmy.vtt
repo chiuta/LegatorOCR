@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:07.700
+LegatorOCR kerel katar e skanuri le lilengere ek PDF ande savo șaj rodes.
+
+00:00:08.400 --> 00:00:16.700
+Ciinel e paginen, drițarel, ciinel o kenaro, curățil, binarizil,
+pașal eksportil le OCR lekhipnaqo nivelosa.
+
+00:00:17.400 --> 00:00:25.700
+Merel o kriviba le rindengo le lekhipnaqo
+pașal ghelo-palal irinel i pagina.
+
+00:00:26.400 --> 00:00:34.700
+E moduri mixed thaj hybrid ustaren o lekhipe cikno-ciinde
+thaj cinavel e rangeskere paginen paș 60–100 KB.
+
+00:00:35.400 --> 00:00:43.700
+Sam citil e skanime PDF-ures: JPEG 2000,
+JBIG2, CCITT thaj e fișiere sigurime.
+
+00:00:44.400 --> 00:00:52.700
+Kontrolime save OpenJPEG, poppler thaj qpdf,
+thaj fuzzime le dușmane datenca.
+
+00:00:53.400 --> 00:01:01.700
+Jek komanda ando terminal,
+jafe i grafikano interfața ande 8 ciiba.
+
+00:01:02.400 --> 00:01:09.700
+Bi love, local, bi konturi. Licența MIT.
+Kodo pe GitHub.

@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.900
+Panel Settings po prawej dotyczy wszystkich stron. Na początku Input.
+
+00:00:03.000 --> 00:00:16.165
+Resolution (dpi): rozdzielczość skanów; od niej zależy, jak odczytywane są rozmiary w milimetrach.
+
+00:00:16.265 --> 00:00:26.533
+Detect sideways pages obraca stronę zeskanowaną na boku; Orientation via OCR używa rozpoznawania tekstu, aby odróżnić górę od dołu.
+
+00:00:26.633 --> 00:00:31.091
+Page split: Automatic znajduje rynienkę, At the middle tnie na pół, Off zostawia arkusz w całości.
+
+00:00:31.191 --> 00:00:42.230
+Geometry: Auto-deskew prostuje stronę; Max skew ogranicza kąt, który wolno skorygować.
+
+00:00:42.330 --> 00:00:47.468
+Margins: papier pozostawiony wokół zawartości, w milimetrach.
+
+00:00:47.568 --> 00:00:52.025
+Page size: Free, rozmiar standardowy lub własny (zawartość jest na nim wyśrodkowana).
+
+00:00:52.125 --> 00:00:57.487
+Output: tryb kolorów wyniku. Gray…
+
+00:00:57.587 --> 00:01:02.950
+…Black & white (z opcjami progu)…
+
+00:01:03.050 --> 00:01:16.335
+…Mixed zachowuje obrazy w kolorze, a tekst czarno-biały; Hybrid zachowuje kolorową warstwę tła.
+
+00:01:16.435 --> 00:01:31.196
+Even out lighting wyrównuje nierówne światło i cień; Straighten curved lines spłaszcza zagiętą stronę.
+
+00:01:31.296 --> 00:01:40.500
+Undo i Redo u góry panelu cofają i ponawiają zmiany ustawień.

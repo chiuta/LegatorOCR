@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.325
+Gdy strony wyglądają dobrze, eksportuj. File ▸ Export PDF… (albo przycisk na dole ustawień).
+
+00:00:06.425 --> 00:00:23.625
+Wpisz nazwę i potwierdź; strony są przetwarzane i powstaje plik PDF.
+
+00:00:23.725 --> 00:00:26.625
+Pasek stanu podaje wynik: zapisane strony.
+
+00:00:26.725 --> 00:00:33.055
+File ▸ Export images… zapisuje przetworzone strony jako pliki obrazów.
+
+00:00:33.155 --> 00:00:50.947
+Wybierz folder, do którego mają trafić.
+
+00:00:51.047 --> 00:01:02.667
+File ▸ Save project… zachowuje strony i wszystkie ustawienia w jednym pliku, aby kontynuować później.
+
+00:01:02.767 --> 00:01:19.980
+File ▸ Save project to folder… kopiuje też obrazy stron do folderu.
+
+00:01:20.080 --> 00:01:40.847
+File ▸ Open project… wczytuje zapisany projekt: strony, ustawienia i korekty poszczególnych stron.

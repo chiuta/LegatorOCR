@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.869
+Purigaj opcioj. Por fari lokon, la aliaj sekcioj estas faldigitaj: klaku sekcian titolon por faldi aŭ malfaldi.
+
+00:00:07.969 --> 00:00:15.799
+Invert negative scans: blanka teksto sur nigro (mikrofilmo) fariĝas normala.
+
+00:00:15.899 --> 00:00:23.238
+Auto contrast (levels) etendas palajn skanaĵojn al la plena gamo.
+
+00:00:23.338 --> 00:00:35.092
+Remove show-through forviŝas presaĵon vidatan de la alia flanko de maldika papero; Smooth halftone (descreen) forigas la rastrajn punktojn de presitaj bildoj.
+
+00:00:35.192 --> 00:00:46.488
+La du opcioj de paĝo 2: unue la truoj de truilo. Elektu la paĝon kun truoj kaj ŝaltu Remove punch holes.
+
+00:00:46.588 --> 00:01:02.875
+Telefonaj fotoj: elektu la foton, poste Fix perspective rektigas la paĝon, kaj Wipe the background forigas la tablon ĉirkaŭ ĝi.
+
+00:01:02.975 --> 00:01:09.337
+Remove fingers at the edge forpentras dikfingron tenantan la paĝon, sen tuŝi la presaĵon.
+
+00:01:09.437 --> 00:01:18.100
+Drop colour forigas unu inkokoloron antaŭ la konverto al nigra-blanka; Sharpen igas la tekston pli akra.
+
+00:01:18.200 --> 00:01:28.911
+Erase zones prenas ortangulojn en milimetroj (x,y,w,h) kiel tekston, la samajn, kiujn vi povas desegni per la muso.

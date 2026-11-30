@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.825
+Language: interfejs mówi w ośmiu językach. Otwórz menu Language.
+
+00:00:07.925 --> 00:00:17.758
+Całe okno zmienia się od razu; wybór jest zapamiętywany.
+
+00:00:17.858 --> 00:00:28.654
+Help ▸ About pokazuje wersję i autorów.
+
+00:00:28.754 --> 00:00:39.548
+File ▸ Optional modules… sprawdza, które dodatkowe narzędzia są zainstalowane; żadne nie jest wymagane, silnik OCR jest wbudowany.
+
+00:00:39.648 --> 00:00:50.377
+Undo i Redo działają także z klawiatury: Ctrl+Z i Ctrl+Y.
+
+00:00:50.477 --> 00:00:55.315
+Pliki można też upuścić w oknie z menedżera plików, a program można uruchomić z plikami w wierszu poleceń.

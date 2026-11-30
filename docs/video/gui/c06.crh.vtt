@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.869
+Temizlev saylavları. Yer açmaq içün qalğan bölümler yıyıldı: bölümniñ serlevhasına basıp yıyıñız yaki açıñız.
+
+00:00:07.969 --> 00:00:15.799
+Invert negative scans: qara üstünde aq metin (mikrofilm) adiy ola.
+
+00:00:15.899 --> 00:00:23.238
+Auto contrast (levels) soluq skanlerni tolu diapazonğa sozıp bere.
+
+00:00:23.338 --> 00:00:35.092
+Remove show-through ingiçke qağıtnıñ ekinci yüzünden körüngen basmanı sile; Smooth halftone (descreen) basılğan resimlerniñ ekran noqtalarını çıqara.
+
+00:00:35.192 --> 00:00:46.488
+Eki sayfa 2 saylavı: evvel deşikler. Deşikli sayfanı saylañız ve Remove punch holes'nı belgileñiz.
+
+00:00:46.588 --> 00:01:02.875
+Phone photos: fotoğrafnı saylañız, soñra Fix perspective sayfanı tüzete, Wipe the background etrafındaki stolnı sile.
+
+00:01:02.975 --> 00:01:09.337
+Remove fingers at the edge sayfanı tutqan barmaqnı basmağa tokunmadan boyap çıqara.
+
+00:01:09.437 --> 00:01:18.100
+Drop colour qara-aqqa çevirüvden evvel bir siya rengini çıqara; Sharpen metinni keskinleştire.
+
+00:01:18.200 --> 00:01:28.911
+Erase zones dörtbucaqlarnı milimetrle (x,y,w,h) metin olaraq qabul eter; olarnı sıçqan ile de çizmek mümkün.

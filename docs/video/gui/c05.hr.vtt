@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.900
+Ploča Settings desno vrijedi za sve stranice. Najprije dolazi Input.
+
+00:00:03.000 --> 00:00:16.165
+Resolution (dpi): razlučivost skenova; određuje kako se čitaju veličine u milimetrima.
+
+00:00:16.265 --> 00:00:26.533
+Detect sideways pages okreće stranicu skeniranu na boku; Orientation via OCR koristi prepoznavanje teksta da razlikuje gore od dolje.
+
+00:00:26.633 --> 00:00:31.091
+Page split: Automatic pronalazi hrbat, At the middle reže na pola, Off ostavlja list cijelim.
+
+00:00:31.191 --> 00:00:42.230
+Geometry: Auto-deskew ispravlja stranicu; Max skew ograničava kut koji smije ispraviti.
+
+00:00:42.330 --> 00:00:47.468
+Margins: papir ostavljen oko sadržaja, u milimetrima.
+
+00:00:47.568 --> 00:00:52.025
+Page size: Free, standardna veličina ili prilagođena (sadržaj se centrira na njoj).
+
+00:00:52.125 --> 00:00:57.487
+Output: način boje rezultata. Gray…
+
+00:00:57.587 --> 00:01:02.950
+…Black & white (s opcijama praga)…
+
+00:01:03.050 --> 00:01:16.335
+…Mixed zadržava slike u boji, a tekst crno-bijel; Hybrid zadržava pozadinski sloj u boji.
+
+00:01:16.435 --> 00:01:31.196
+Even out lighting izravnava neravnomjerno svjetlo i sjenu; Straighten curved lines izravnava savijenu stranicu.
+
+00:01:31.296 --> 00:01:40.500
+Undo i Redo na vrhu ploče prolaze kroz promjene postavki.

@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.900
+Sağdaki Settings paneli bütün sayfalarğa tesir eter. Evvel Input.
+
+00:00:03.000 --> 00:00:16.165
+Resolution (dpi): skanlerniñ çözünirligi; milimetrlerdeki ölçülerniñ nasıl oqulğanını bellep.
+
+00:00:16.265 --> 00:00:26.533
+Detect sideways pages yan yatıp skanlengen sayfanı aylandıra; Orientation via OCR yuqarını ve aşağını añlamaq içün metin tanıwından faydalana.
+
+00:00:26.633 --> 00:00:31.091
+Page split: Automatic ortaq oyuqnı tapa, At the middle yarı kese, Off yaprağını bütün saqlay.
+
+00:00:31.191 --> 00:00:42.230
+Geometry: Auto-deskew sayfanı tüzete; Max skew tüzetilebilgen açını sıñırlay.
+
+00:00:42.330 --> 00:00:47.468
+Margins: mündericeniñ etrafında qalğan qağıt, milimetrle.
+
+00:00:47.568 --> 00:00:52.025
+Page size: Free, standart ölçü yaki özüñiz saylağan ölçü (münderice onıñ ortasına qoyıla).
+
+00:00:52.125 --> 00:00:57.487
+Output: neticeniñ renk rejimi. Gray…
+
+00:00:57.587 --> 00:01:02.950
+…Black & white (eşik parametrleri ile)…
+
+00:01:03.050 --> 00:01:16.335
+…Mixed resimlerni renkli, metinni qara-aq saqlay; Hybrid renkli arqa fon qatlamını saqlay.
+
+00:01:16.435 --> 00:01:31.196
+Even out lighting tengsiz yaruq ve kölgeni tüzete; Straighten curved lines eğri sayfanı tüzete.
+
+00:01:31.296 --> 00:01:40.500
+Panelniñ üstündeki Undo ve Redo ayar deñişiklikleri içinde keçe.

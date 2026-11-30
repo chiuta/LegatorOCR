@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.869
+Opcje czyszczenia. Aby zrobić miejsce, pozostałe sekcje są zwinięte: kliknij tytuł sekcji, aby ją zwinąć lub rozwinąć.
+
+00:00:07.969 --> 00:00:15.799
+Invert negative scans: biały tekst na czarnym (mikrofilm) staje się normalny.
+
+00:00:15.899 --> 00:00:23.238
+Auto contrast (levels) rozciąga matowe skany na pełny zakres.
+
+00:00:23.338 --> 00:00:35.092
+Remove show-through usuwa druk widoczny z drugiej strony cienkiego papieru; Smooth halftone (descreen) usuwa punkty rastra z drukowanych obrazów.
+
+00:00:35.192 --> 00:00:46.488
+Dwie opcje strony 2: najpierw dziury po dziurkaczu. Wybierz stronę z dziurami i zaznacz Remove punch holes.
+
+00:00:46.588 --> 00:01:02.875
+Zdjęcia z telefonu: wybierz zdjęcie, potem Fix perspective prostuje stronę, a Wipe the background usuwa stół wokół niej.
+
+00:01:02.975 --> 00:01:09.337
+Remove fingers at the edge zamalowuje kciuk przytrzymujący stronę, nie ruszając druku.
+
+00:01:09.437 --> 00:01:18.100
+Drop colour usuwa jeden kolor tuszu przed konwersją na czarno-biały; Sharpen wyostrza tekst.
+
+00:01:18.200 --> 00:01:28.911
+Erase zones przyjmuje prostokąty w milimetrach (x,y,w,h) jako tekst – te same, które możesz narysować myszą.

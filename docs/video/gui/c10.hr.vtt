@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.361
+All options otvara prozor sa svim opcijama naredbenog retka, u običnim kontrolama, grupiranim po temama.
+
+00:00:04.461 --> 00:00:12.284
+Kliknite temu za rasklapanje: ovdje opcije za redoslijed stranica.
+
+00:00:12.384 --> 00:00:17.494
+Okvir za pretraživanje pronalazi opciju po nazivu ili riječi iz opisa.
+
+00:00:17.594 --> 00:00:21.461
+Označite opciju i na dnu se pojavljuje odgovarajuća naredba.
+
+00:00:21.561 --> 00:00:28.844
+Only chosen prikazuje samo ono što ste označili; Copy command stavlja naredbeni redak u međuspremnik.
+
+00:00:28.944 --> 00:00:36.318
+Run pokreće naredbu; njezin ispis pojavljuje se ovdje. --dry-run samo navodi što bi se učinilo.
+
+00:00:36.418 --> 00:00:44.202
+Clear choices poništava sve oznake; križić zatvara prozor.

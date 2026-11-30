@@ -1,6 +1,6 @@
 # LegatorOCR
 
-[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · **Deutsch** · [Magyar](README.hu.md)
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · **Deutsch** · [Magyar](README.hu.md) · [Български](README.bg.md) · [Qırımtatarca](README.crh.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Esperanto](README.eo.md) · [Hrvatski](README.hr.md) · [Հայերեն](README.hy.md) · [Latina](README.la.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Romani](README.rmy.md) · [Русский](README.ru.md) · [Русиньскый](README.rue.md) · [Slovenčina](README.sk.md) · [Shqip](README.sq.md) · [Српски](README.sr.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [ייִדיש](README.yi.md)
 
 Version: 0.2.0-pre.80 · Letzte Aktualisierung: 2026-11-28
 
@@ -23,12 +23,12 @@ prüfen, einzelne Seiten anpassen (drehen, Seite teilen, manuelle Schräglage) u
 **Export images…** wählen. Die Einstellungen bleiben zwischen den Sitzungen erhalten; **File → Save project…** speichert die Seitenliste samt
 Einzelseiten-Anpassungen (Drehung, Teilung, Schräglage, Korrektur des Inhaltsrahmens) in einer Klartext-Datei `.lgr`.
 Sprachen (folgen der Systemsprache; Umschaltung im Menü): Română, English, Français, Italiano,
-Español, Português, Deutsch, Magyar.
+Español, Português, Deutsch, Magyar. Die Dokumentation gibt es in 27 Sprachen; die 19 neueren Übersetzungen sind maschinelle Übersetzungen, die noch nicht von Muttersprachlern geprüft wurden (siehe [docs/TRANSLATIONS.md](docs/TRANSLATIONS.md)).
 
 
 `legatorocr-gui --reuse ORDNER` übergibt den Ordner an das bereits offene Fenster (und startet eines, falls keins da ist): So bringt [PORUMBEL](https://github.com/chiuta/PORUMBEL) abgeschlossene Foto-Sitzungen in ein einziges Fenster.
 
-**Videotour durch das Fenster** — 11 Clips ohne Ton (insgesamt etwa 14 Minuten, Untertitel in acht Sprachen), die jede Funktion der grafischen Oberfläche durchgehen: [docs/video/gui/](docs/video/gui/) oder der Abschnitt *Fenster-Rundgang* auf der [Projektseite](https://legatorocr.chiuta.ro/). Aufgenommen unter Linux mit erzeugten Beispielscans und englischer Oberfläche; das Ziehen von Dateien ins Fenster wird nur beschrieben, nicht gezeigt.
+**Videotour durch das Fenster** — 11 Clips ohne Ton (insgesamt etwa 14 Minuten, Untertitel in 27 Sprachen), die jede Funktion der grafischen Oberfläche durchgehen: [docs/video/gui/](docs/video/gui/) oder der Abschnitt *Fenster-Rundgang* auf der [Projektseite](https://legatorocr.chiuta.ro/). Aufgenommen unter Linux mit erzeugten Beispielscans und englischer Oberfläche; das Ziehen von Dateien ins Fenster wird nur beschrieben, nicht gezeigt.
 
 **CLI**
 

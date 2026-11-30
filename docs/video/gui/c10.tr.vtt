@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.361
+All options, her komut satırı seçeneğini düz denetimlerle, konulara göre gruplanmış olarak içeren bir pencere açar.
+
+00:00:04.461 --> 00:00:12.284
+Açmak için bir konuya tıklayın: burada sayfa sırası seçenekleri.
+
+00:00:12.384 --> 00:00:17.494
+Arama kutusu bir seçeneği adıyla veya açıklamasındaki bir sözcükle bulur.
+
+00:00:17.594 --> 00:00:21.461
+Bir seçeneği işaretleyin, eşdeğer komut satırı altta görünür.
+
+00:00:21.561 --> 00:00:28.844
+Only chosen yalnızca işaretlediklerinizi gösterir; Copy command komut satırını panoya koyar.
+
+00:00:28.944 --> 00:00:36.318
+Run komutu başlatır; çıktısı burada görünür. --dry-run yalnızca yapılacakları listeler.
+
+00:00:36.418 --> 00:00:44.202
+Clear choices her şeyin işaretini kaldırır; çarpı pencereyi kapatır.

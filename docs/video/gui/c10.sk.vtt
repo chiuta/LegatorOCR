@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.361
+All options otvorí okno so všetkými voľbami príkazového riadka v jednoduchých ovládacích prvkoch, zoskupenými podľa tém.
+
+00:00:04.461 --> 00:00:12.284
+Kliknutím na tému ju rozbalíte: tu sú voľby poradia strán.
+
+00:00:12.384 --> 00:00:17.494
+Vyhľadávacie pole nájde voľbu podľa názvu alebo podľa slova z jej popisu.
+
+00:00:17.594 --> 00:00:21.461
+Zaškrtnite voľbu a dole sa zobrazí zodpovedajúci príkazový riadok.
+
+00:00:21.561 --> 00:00:28.844
+Only chosen ukáže len to, čo ste zaškrtli; Copy command dá príkazový riadok do schránky.
+
+00:00:28.944 --> 00:00:36.318
+Run príkaz spustí; jeho výstup sa zobrazí tu. --dry-run iba vypíše, čo by sa vykonalo.
+
+00:00:36.418 --> 00:00:44.202
+Clear choices odškrtne všetko; krížik zavrie okno.

@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.869
+Temizlik seçenekleri. Yer açmak için diğer bölümler katlanmıştır: bir bölümü katlamak veya açmak için başlığına tıklayın.
+
+00:00:07.969 --> 00:00:15.799
+Invert negative scans: siyah üzerine beyaz metin (mikrofilm) normale döner.
+
+00:00:15.899 --> 00:00:23.238
+Auto contrast (levels) soluk taramaları tam aralığa gerer.
+
+00:00:23.338 --> 00:00:35.092
+Remove show-through ince kâğıdın öbür yüzünden görünen baskıyı siler; Smooth halftone (descreen) basılı resimlerin ekran noktalarını giderir.
+
+00:00:35.192 --> 00:00:46.488
+İki sayfa 2 seçeneği: önce delikler. Delikli sayfayı seçin ve Remove punch holes kutusunu işaretleyin.
+
+00:00:46.588 --> 00:01:02.875
+Telefon fotoğrafları: fotoğrafı seçin, sonra Fix perspective sayfayı düzeltir ve Wipe the background çevresindeki masayı siler.
+
+00:01:02.975 --> 00:01:09.337
+Remove fingers at the edge, sayfayı tutan bir başparmağı baskıya dokunmadan boyayarak siler.
+
+00:01:09.437 --> 00:01:18.100
+Drop colour siyah-beyaza dönüştürmeden önce bir mürekkep rengini kaldırır; Sharpen metni daha net yapar.
+
+00:01:18.200 --> 00:01:28.911
+Erase zones milimetre cinsinden dikdörtgenleri (x,y,w,h) metin olarak alır; fareyle çizebileceklerinizin aynısı.

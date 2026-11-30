@@ -1,6 +1,6 @@
 # LegatorOCR
 
-**English** · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
+**English** · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Qırımtatarca](README.crh.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Esperanto](README.eo.md) · [Hrvatski](README.hr.md) · [Հայերեն](README.hy.md) · [Latina](README.la.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Romani](README.rmy.md) · [Русский](README.ru.md) · [Русиньскый](README.rue.md) · [Slovenčina](README.sk.md) · [Shqip](README.sq.md) · [Српски](README.sr.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [ייִדיש](README.yi.md)
 
 Version: 0.2.0-pre.80 · Last updated: 2026-11-28
 
@@ -23,12 +23,12 @@ preview, adjust single pages (rotate, page split, manual skew), then **Export PD
 **Export images…**. Settings persist between sessions; **File → Save project…** keeps the page list with
 per-page adjustments (rotation, split, skew, content-box correction) in a plain-text `.lgr` file.
 Languages (follow the system language; switch in the menu): Română, English, Français, Italiano,
-Español, Português, Deutsch, Magyar.
+Español, Português, Deutsch, Magyar. The documentation exists in 27 languages; the 19 newer translations are machine translations not yet reviewed by native speakers (see [docs/TRANSLATIONS.md](docs/TRANSLATIONS.md)).
 
 
 `legatorocr-gui --reuse FOLDER` hands the folder to the window that is already open (and starts one if there is none): this is how [PORUMBEL](https://github.com/chiuta/PORUMBEL) feeds finished photo sessions into one window.
 
-**Video tour of the window** — 11 silent clips (about 14 minutes in all, subtitles in eight languages) that go through every function of the GUI: [docs/video/gui/](docs/video/gui/), or the *Window tour* section of the [project page](https://legatorocr.chiuta.ro/). Filmed on Linux with generated sample scans and the English interface; drag-and-drop into the window is only described, not shown.
+**Video tour of the window** — 11 silent clips (about 14 minutes in all, subtitles in 27 languages) that go through every function of the GUI: [docs/video/gui/](docs/video/gui/), or the *Window tour* section of the [project page](https://legatorocr.chiuta.ro/). Filmed on Linux with generated sample scans and the English interface; drag-and-drop into the window is only described, not shown.
 
 **CLI**
 
