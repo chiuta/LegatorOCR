@@ -352,6 +352,6 @@ zorgan kontrolon, inkluzive de serĉo de varmarko por la nomo.
 
 La enkonstruita OCR-modelo (`multi.lnm`) estis trejnita parte sur skanaĵoj de revuo kaj de manlibro de 1960, kies rajtoj ne estas dokumentitaj; vidu `docs/clean-room/PROVENANCE.md` antaŭ ol redistribui la modelon komerce.
 
-Licenco MIT. Dependaĵoj kaj enigitaj tiparoj: vidu `THIRD_PARTY_LICENSES.md`. La enkonstruita OCR-motoro liveras vortlistojn
+Licenco Apache-2.0. Dependaĵoj kaj enigitaj tiparoj: vidu `THIRD_PARTY_LICENSES.md`. La enkonstruita OCR-motoro liveras vortlistojn
 derivitajn el la datenoj de *wordfreq* (**CC BY-SA 4.0**, atribuo en `crates/legatorocr-nocr/lexicons/README.md` kaj en la eldonaj
 arkivoj kiel `LEXICONS-NOTICE.md`); konstruu per `--no-default-features` por ellasi ilin.

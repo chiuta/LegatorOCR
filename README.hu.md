@@ -335,6 +335,6 @@ funkciólistáit és kiadási jegyzeteit olvastuk el; egyetlen létező
 szkennelés-feldolgozó eszköz forráskódját sem tanulmányoztuk vagy másoltuk. Kereskedelmi kiadás előtt végezz saját
 átvilágítást, a névre vonatkozó védjegykeresést is beleértve.
 
-MIT-licenc alatt. Függőségek és beágyazott betűtípusok: lásd `THIRD_PARTY_LICENSES.md`. A beépített OCR-motor a *wordfreq* adatokból
+Apache-2.0-licenc alatt. Függőségek és beágyazott betűtípusok: lásd `THIRD_PARTY_LICENSES.md`. A beépített OCR-motor a *wordfreq* adatokból
 származtatott szólistákat szállít (**CC BY-SA 4.0**, az attribúció a `crates/legatorocr-nocr/lexicons/README.md` fájlban és a kiadási
 archívumokban `LEXICONS-NOTICE.md` néven); a `--no-default-features`-szel építve kihagyhatók.

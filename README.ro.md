@@ -340,6 +340,6 @@ prealabilă, inclusiv o căutare de marcă pentru nume.
 
 Modelul OCR încorporat (`multi.lnm`) a fost antrenat parțial pe scanări ale unei reviste și ale unui manual din 1960, ale căror drepturi nu sunt documentate; vezi `docs/clean-room/PROVENANCE.md` înainte de redistribuirea comercială a modelului.
 
-Licență MIT. Dependențe și fonturi încorporate: vedeți `THIRD_PARTY_LICENSES.md`. Motorul OCR încorporat livrează liste de cuvinte
+Licență Apache-2.0. Dependențe și fonturi încorporate: vedeți `THIRD_PARTY_LICENSES.md`. Motorul OCR încorporat livrează liste de cuvinte
 derivate din datele *wordfreq* (**CC BY-SA 4.0**, atribuire în `crates/legatorocr-nocr/lexicons/README.md` și în arhivele
 de release ca `LEXICONS-NOTICE.md`); compilați cu `--no-default-features` pentru a le omite.

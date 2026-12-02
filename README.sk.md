@@ -353,6 +353,6 @@ náležitú kontrolu vrátane vyhľadávania ochrannej známky pre názov.
 
 Vstavaný model OCR (`multi.lnm`) bol sčasti trénovaný na skenoch časopisu a príručky z roku 1960, ktorých práva nie sú zdokumentované; pred komerčným šírením modelu pozri `docs/clean-room/PROVENANCE.md`.
 
-Licencia MIT. Závislosti a vložené písma: pozri `THIRD_PARTY_LICENSES.md`. Vstavaný engine OCR dodáva zoznamy slov
+Licencia Apache-2.0. Závislosti a vložené písma: pozri `THIRD_PARTY_LICENSES.md`. Vstavaný engine OCR dodáva zoznamy slov
 odvodené z dát *wordfreq* (**CC BY-SA 4.0**, uvedenie v `crates/legatorocr-nocr/lexicons/README.md` a v archívoch
 vydania ako `LEXICONS-NOTICE.md`); zostavte s `--no-default-features`, aby sa vynechali.

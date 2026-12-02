@@ -64,7 +64,7 @@ and I could not run `cargo-audit` here (not installed, installing it needs crate
 | cc | 1.10.0 | 1.11.0 | MIT OR Apache-2.0 (same) |
 | crc32fast | 1.5.3 | 1.5.4 | MIT OR Apache-2.0 (same) |
 | toml_edit | 0.25.17 | 0.25.18 | MIT OR Apache-2.0 (same) |
-| unicode-properties | 0.1.4 | 0.1.5 | **changed**: `MIT/Apache-2.0` -> `(MIT OR Apache-2.0) AND Unicode-3.0` (Unicode data files added; permissive, notice in the crate's `LICENSE-UNICODE`) |
+| unicode-properties | 0.1.4 | 0.1.5 | **changed**: `Apache-2.0/Apache-2.0` -> `(Apache-2.0 OR Apache-2.0) AND Unicode-3.0` (Unicode data files added; permissive, notice in the crate's `LICENSE-UNICODE`) |
 
 No advisory-driven bump was needed (0 hits). Not done: every major/breaking step in section 1 (`getrandom` 0.3 -> 0.4
 is the only one in our own manifests; not needed for any advisory, not tried).

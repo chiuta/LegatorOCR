@@ -15,7 +15,7 @@ opt-level = 3
 version = "0.2.0-pre.80"
 edition = "2021"
 rust-version = "1.95"
-license = "MIT"
+license = "Apache-2.0"
 authors = ["Alexio <alexio@trom.tf>", "Alexandru Dumbravă"]
 repository = "https://github.com/chiuta/LegatorOCR"
 

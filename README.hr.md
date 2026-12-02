@@ -353,6 +353,6 @@ provjeru, uključujući pretragu žigova za naziv.
 
 Ugrađeni OCR model (`multi.lnm`) djelomično je treniran na skenovima časopisa i priručnika iz 1960. čija prava nisu dokumentirana; vidi `docs/clean-room/PROVENANCE.md` prije komercijalne redistribucije modela.
 
-Licenca MIT. Ovisnosti i ugrađeni fontovi: vidi `THIRD_PARTY_LICENSES.md`. Ugrađeni OCR motor isporučuje popise riječi
+Licenca Apache-2.0. Ovisnosti i ugrađeni fontovi: vidi `THIRD_PARTY_LICENSES.md`. Ugrađeni OCR motor isporučuje popise riječi
 izvedene iz podataka *wordfreq* (**CC BY-SA 4.0**, atribucija u `crates/legatorocr-nocr/lexicons/README.md` i u arhivama izdanja
 kao `LEXICONS-NOTICE.md`); izgradite s `--no-default-features` da ih izostavite.

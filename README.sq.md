@@ -353,6 +353,6 @@ përfshirë një kërkim markash tregtare për emrin.
 
 Modeli i brendshëm OCR (`multi.lnm`) u stërvit pjesërisht mbi skanime të një reviste dhe të një manuali të vitit 1960 të drejtat e të cilëve nuk janë të dokumentuara; shihni `docs/clean-room/PROVENANCE.md` para se ta rishpërndani modelin në mënyrë komerciale.
 
-Licencuar MIT. Varësitë dhe fontet e ngulitura: shihni `THIRD_PARTY_LICENSES.md`. Motori i brendshëm OCR dërgon lista fjalësh
+Licencuar Apache-2.0. Varësitë dhe fontet e ngulitura: shihni `THIRD_PARTY_LICENSES.md`. Motori i brendshëm OCR dërgon lista fjalësh
 të nxjerra nga të dhënat *wordfreq* (**CC BY-SA 4.0**, atribuimi në `crates/legatorocr-nocr/lexicons/README.md` dhe në arkivat e
 botimit si `LEXICONS-NOTICE.md`); ndërtoni me `--no-default-features` për t'i lënë jashtë.

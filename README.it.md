@@ -338,6 +338,6 @@ di funzionalità e le note di rilascio di altri strumenti; non è stato consulta
 strumento esistente di elaborazione delle scansioni. Prima di un rilascio commerciale, svolgete la vostra due
 diligence, compresa una ricerca di marchio per il nome.
 
-Licenza MIT. Dipendenze e caratteri incorporati: vedere `THIRD_PARTY_LICENSES.md`. Il motore OCR integrato include elenchi di parole
+Licenza Apache-2.0. Dipendenze e caratteri incorporati: vedere `THIRD_PARTY_LICENSES.md`. Il motore OCR integrato include elenchi di parole
 derivati dai dati *wordfreq* (**CC BY-SA 4.0**, attribuzione in `crates/legatorocr-nocr/lexicons/README.md` e negli archivi di rilascio
 come `LEXICONS-NOTICE.md`); compilate con `--no-default-features` per escluderli.

@@ -346,6 +346,6 @@ inclusa inquisitione notae mercatoriae pro nomine.
 
 Modelum OCR inclusum (`multi.lnm`) partim in scansionibus ephemeridis et manualis anni 1960 exercitatum est quorum iura non documentata sunt; vide `docs/clean-room/PROVENANCE.md` antequam modelum commercialiter redistribuis.
 
-Sub licentia MIT. Dependentiae et litterae insertae: vide `THIRD_PARTY_LICENSES.md`. Motor OCR inclusus indices verborum
+Sub licentia Apache-2.0. Dependentiae et litterae insertae: vide `THIRD_PARTY_LICENSES.md`. Motor OCR inclusus indices verborum
 ex datis *wordfreq* derivatos (**CC BY-SA 4.0**, attributio in `crates/legatorocr-nocr/lexicons/README.md` et in archivis editionis
 ut `LEXICONS-NOTICE.md`) fert; cum `--no-default-features` aedifica ut eos omittas.

@@ -338,6 +338,6 @@ listas públicas de funciones y las notas de versión de otras herramientas; no 
 de procesamiento de escaneos existente. Antes de una publicación comercial, haga su propia
 diligencia debida, incluida una búsqueda de marcas para el nombre.
 
-Licencia MIT. Dependencias y fuentes incrustadas: véase `THIRD_PARTY_LICENSES.md`. El motor de OCR integrado incluye listas de palabras
+Licencia Apache-2.0. Dependencias y fuentes incrustadas: véase `THIRD_PARTY_LICENSES.md`. El motor de OCR integrado incluye listas de palabras
 derivadas de los datos de *wordfreq* (**CC BY-SA 4.0**, atribución en `crates/legatorocr-nocr/lexicons/README.md` y en los archivos
 de las versiones como `LEXICONS-NOTICE.md`); compile con `--no-default-features` para omitirlas.

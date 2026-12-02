@@ -335,6 +335,6 @@ Funktionslisten und Release Notes anderer Werkzeuge gelesen; es wurde kein Quell
 Scan-Verarbeitungswerkzeugs konsultiert oder kopiert. Führen Sie vor einer kommerziellen Veröffentlichung Ihre eigene Sorgfaltsprüfung durch,
 einschließlich einer Markenrecherche für den Namen.
 
-MIT-lizenziert. Abhängigkeiten und eingebettete Schriften: siehe `THIRD_PARTY_LICENSES.md`. Die eingebaute OCR-Engine liefert Wortlisten mit,
+Apache-2.0-lizenziert. Abhängigkeiten und eingebettete Schriften: siehe `THIRD_PARTY_LICENSES.md`. Die eingebaute OCR-Engine liefert Wortlisten mit,
 abgeleitet aus den Daten von *wordfreq* (**CC BY-SA 4.0**, Namensnennung in `crates/legatorocr-nocr/lexicons/README.md` und in den Release-Archiven
 als `LEXICONS-NOTICE.md`); mit `--no-default-features` bauen, um sie wegzulassen.

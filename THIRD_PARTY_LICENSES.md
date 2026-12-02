@@ -1,6 +1,6 @@
 # Third-party software
 
-LegatorOCR itself is MIT-licensed (see `LICENSE`). It is built from the Rust crates below, each under
+LegatorOCR itself is Apache-2.0-licensed (see `LICENSE`). It is built from the Rust crates below, each under
 its own licence (the choice in an `OR` expression is yours).
 
 **Fonts in the graphical interface** (`epaint_default_fonts` 0.37, part of egui; crate licence expression

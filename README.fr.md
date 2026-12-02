@@ -338,6 +338,6 @@ publiques et les notes de version d’autres outils ont été lues ; aucun code 
 traitement de scans n’a été consulté ni copié. Avant une commercialisation, faites votre propre vérification
 préalable, y compris une recherche d’antériorité pour la marque du nom.
 
-Licence MIT. Dépendances et polices incorporées : voir `THIRD_PARTY_LICENSES.md`. Le moteur OCR intégré embarque des listes de mots
+Licence Apache-2.0. Dépendances et polices incorporées : voir `THIRD_PARTY_LICENSES.md`. Le moteur OCR intégré embarque des listes de mots
 dérivées des données *wordfreq* (**CC BY-SA 4.0**, attribution dans `crates/legatorocr-nocr/lexicons/README.md` et dans les archives de
 publication sous le nom `LEXICONS-NOTICE.md`) ; compilez avec `--no-default-features` pour les omettre.

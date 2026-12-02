@@ -337,6 +337,6 @@ de funcionalidades e notas de versão de outras ferramentas; não foi consultado
 existente de processamento de digitalizações. Antes do lançamento comercial, faça a sua própria diligência
 devida, incluindo uma pesquisa de marcas para o nome.
 
-Licença MIT. Dependências e tipos de letra embebidos: ver `THIRD_PARTY_LICENSES.md`. O motor de OCR incorporado traz listas de palavras
+Licença Apache-2.0. Dependências e tipos de letra embebidos: ver `THIRD_PARTY_LICENSES.md`. O motor de OCR incorporado traz listas de palavras
 derivadas dos dados *wordfreq* (**CC BY-SA 4.0**, atribuição em `crates/legatorocr-nocr/lexicons/README.md` e nos arquivos
 de release como `LEXICONS-NOTICE.md`); compile com `--no-default-features` para as deixar de fora.

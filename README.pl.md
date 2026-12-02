@@ -353,6 +353,6 @@ analizę due diligence, w tym wyszukiwanie znaku towarowego dla nazwy.
 
 Wbudowany model OCR (`multi.lnm`) został częściowo wytrenowany na skanach czasopisma i podręcznika z 1960 roku, których prawa nie są udokumentowane; zob. `docs/clean-room/PROVENANCE.md`, zanim zaczniesz komercyjnie redystrybuować model.
 
-Licencja MIT. Zależności i osadzone czcionki: zob. `THIRD_PARTY_LICENSES.md`. Wbudowany silnik OCR dostarcza listy słów
+Licencja Apache-2.0. Zależności i osadzone czcionki: zob. `THIRD_PARTY_LICENSES.md`. Wbudowany silnik OCR dostarcza listy słów
 pochodzące z danych *wordfreq* (**CC BY-SA 4.0**, atrybucja w `crates/legatorocr-nocr/lexicons/README.md` oraz w archiwach wydań
 jako `LEXICONS-NOTICE.md`); zbuduj z `--no-default-features`, aby je pominąć.

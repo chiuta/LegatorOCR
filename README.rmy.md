@@ -350,6 +350,6 @@ due diligence, vi jek marka rodipe vash o anav.
 
 O andre-kerdo OCR model (`multi.lnm`) sas merdo ande jek kotor pe skanuri katar jek revista thaj jek 1960 manualo so lengre drepturi ni si dokumentisarde; dik `docs/clean-room/PROVENANCE.md` angle te ciinaves o model komerciko.
 
-MIT licența. Dependenci thaj andre-thode fonturi: dik `THIRD_PARTY_LICENSES.md`. O andre-kerdo OCR motoros del lavengre listi
+Apache-2.0 licența. Dependenci thaj andre-thode fonturi: dik `THIRD_PARTY_LICENSES.md`. O andre-kerdo OCR motoros del lavengre listi
 kerde katar o *wordfreq* data (**CC BY-SA 4.0**, atribucia ande `crates/legatorocr-nocr/lexicons/README.md` thaj ande e release
 arhivi sar `LEXICONS-NOTICE.md`); ker le `--no-default-features` te mekes len avri.

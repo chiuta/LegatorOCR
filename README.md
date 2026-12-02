@@ -354,6 +354,6 @@ diligence, including a trademark search for the name.
 
 The built-in OCR model (`multi.lnm`) was trained in part on scans of a magazine and a 1960 manual whose rights are not documented; see `docs/clean-room/PROVENANCE.md` before redistributing the model commercially.
 
-MIT licensed. Dependencies and embedded fonts: see `THIRD_PARTY_LICENSES.md`. The built-in OCR engine ships word lists
+Apache-2.0 licensed. Dependencies and embedded fonts: see `THIRD_PARTY_LICENSES.md`. The built-in OCR engine ships word lists
 derived from the *wordfreq* data (**CC BY-SA 4.0**, attribution in `crates/legatorocr-nocr/lexicons/README.md` and in the release
 archives as `LEXICONS-NOTICE.md`); build with `--no-default-features` to leave them out.

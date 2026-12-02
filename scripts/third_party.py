@@ -6,7 +6,7 @@ ws = set(m["workspace_members"])
 rows = sorted({(p["name"], p["version"], p.get("license") or "see crate", p.get("repository") or "")
                for p in m["packages"] if p["id"] not in ws})
 out = ['# Third-party software\n',
-       'LegatorOCR itself is MIT-licensed (see `LICENSE`). It is built from the Rust crates below, each under',
+       'LegatorOCR itself is Apache-2.0-licensed (see `LICENSE`). It is built from the Rust crates below, each under',
        'its own licence (the choice in an `OR` expression is yours).\n',
        '**Fonts in the graphical interface** (`epaint_default_fonts` 0.37, part of egui; crate licence expression',
        '`(MIT OR Apache-2.0) AND OFL-1.1 AND Ubuntu-font-1.0`): Hack (MIT; contains DejaVu-derived parts in the public domain',

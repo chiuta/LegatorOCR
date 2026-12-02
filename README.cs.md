@@ -352,6 +352,6 @@ prověrku, včetně hledání ochranných známek pro název.
 
 Vestavěný model OCR (`multi.lnm`) byl zčásti natrénován na skenech časopisu a příručky z roku 1960, jejichž práva nejsou zdokumentována; před komerčním šířením modelu viz `docs/clean-room/PROVENANCE.md`.
 
-Licence MIT. Závislosti a vložená písma: viz `THIRD_PARTY_LICENSES.md`. Vestavěný OCR engine dodává seznamy slov
+Licence Apache-2.0. Závislosti a vložená písma: viz `THIRD_PARTY_LICENSES.md`. Vestavěný OCR engine dodává seznamy slov
 odvozené z dat *wordfreq* (**CC BY-SA 4.0**, uvedení původu v `crates/legatorocr-nocr/lexicons/README.md` a ve vydávaných
 archivech jako `LEXICONS-NOTICE.md`); sestavením s `--no-default-features` je lze vynechat.

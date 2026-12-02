@@ -352,6 +352,6 @@ gerekli özenizi gösterin; buna ad için bir ticari marka araştırması da dah
 
 Yerleşik OCR modeli (`multi.lnm`), kısmen hakları belgelenmemiş bir derginin ve 1960 tarihli bir kılavuzun taramalarıyla eğitildi; modeli ticari olarak yeniden dağıtmadan önce `docs/clean-room/PROVENANCE.md` dosyasına bakın.
 
-MIT lisanslı. Bağımlılıklar ve gömülü yazı tipleri: bkz. `THIRD_PARTY_LICENSES.md`. Yerleşik OCR motoru, *wordfreq* verilerinden
+Apache-2.0 lisanslı. Bağımlılıklar ve gömülü yazı tipleri: bkz. `THIRD_PARTY_LICENSES.md`. Yerleşik OCR motoru, *wordfreq* verilerinden
 türetilmiş sözcük listeleriyle gelir (**CC BY-SA 4.0**, atıf `crates/legatorocr-nocr/lexicons/README.md` içinde ve sürüm
 arşivlerinde `LEXICONS-NOTICE.md` olarak); onları dışarıda bırakmak için `--no-default-features` ile derleyin.
