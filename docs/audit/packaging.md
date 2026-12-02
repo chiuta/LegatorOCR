@@ -18,7 +18,7 @@ Sources: GitHub REST API `repos/chiuta/LegatorOCR/releases`, release downloads v
 | flatpak | runtime 24.08 | 24.08 EOL 2026-09-08; current 26.08 (25.08 also maintained). Flathub refuses EOL runtimes and "console software"; metainfo is mandatory; no network during build | runtime 26.08, header comment: CLI-only skeleton would be refused, GUI flatpak needed |
 | debian control/rules | `rustc (>= 1.95)` | matches `rust-version = "1.95"` | none |
 | build-deb.sh | - | `sh -n` and `shellcheck` clean; not attached to releases | none |
-| licence fields | Apache-2.0 everywhere | Cargo.toml and LICENSE are Apache-2.0 | none (not changed) |
+| licence fields | MIT everywhere | Cargo.toml and LICENSE are MIT | none (not changed) |
 | README install | Releases page, archive names, tesseract commands | archive types match the table; `UB-Mannheim.TesseractOCR` seen only in third-party winget indexes; brew `tesseract` and `tesseract-lang` formulae exist in homebrew-core (HTTP 200) | none |
 
 ## Syntax checks run

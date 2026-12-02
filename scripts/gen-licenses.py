@@ -63,7 +63,7 @@ def main():
                     if os.path.basename(f).upper().startswith(name):
                         return open(os.path.join(d, f), encoding="utf-8", errors="replace").read().strip()
             return None
-        apache, mit = first("LICENSE-APACHE"), first("LICENSE-Apache-2.0")
+        apache, mit = first("LICENSE-APACHE"), first("LICENSE-MIT")
         if missing and (apache or mit):
             o.write("\n" + "=" * 78 + "\nSTANDARD TEXTS for the packages above that ship no licence file\n" + "=" * 78 + "\n")
             if mit:

@@ -339,6 +339,6 @@ skan işleme aletiniñ kaynaq kodundan faydalanılğanı körünmey, ve eç biri
 
 Ğömülgen OCR modeli (`multi.lnm`) qısmen aqları hüjetlenmegen bir jurnal ve 1960 senesi bir qılavuz skanlerinde oqutıldı; modelni ticariy olaraq tekrar tarqatmazdan evvel `docs/clean-room/PROVENANCE.md`'ge baqıñız.
 
-Apache-2.0 icazetli. Bağımlılıqlar ve ğömülgen şriftler: `THIRD_PARTY_LICENSES.md`'ge baqıñız. Ğömülgen OCR motorı *wordfreq* malümatından
+MIT icazetli. Bağımlılıqlar ve ğömülgen şriftler: `THIRD_PARTY_LICENSES.md`'ge baqıñız. Ğömülgen OCR motorı *wordfreq* malümatından
 çıqarılğan söz cedvelleri ile kele (**CC BY-SA 4.0**, atıf `crates/legatorocr-nocr/lexicons/README.md`'de ve reliz
 arxivlerinde `LEXICONS-NOTICE.md` olaraq); olarnı çıqarmaq içün `--no-default-features` ile quruñız.
