@@ -1,0 +1,36 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/parsimonia/hook.mjs\""
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "deny": [
+      "Read(**/target/**)",
+      "Read(**/node_modules/**)",
+      "Read(**/Cargo.lock)",
+      "Read(**/package-lock.json)",
+      "Read(**/pnpm-lock.yaml)",
+      "Read(**/yarn.lock)",
+      "Read(**/*.min.js)"
+    ],
+    "allow": [
+      "Bash(set -o pipefail)",
+      "Bash(node *.claude/parsimonia/trim.mjs)"
+    ]
+  },
+  "env": {
+    "BASH_MAX_OUTPUT_LENGTH": "20000",
+    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "200000",
+    "CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION": "false",
+    "CLAUDE_CODE_ENABLE_AWAY_SUMMARY": "0"
+  }
+}
