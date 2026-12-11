@@ -183,7 +183,7 @@ pub fn run(cli: &Cli) -> Result<bool> {
     }
 
     if cli.verso_clean {
-        if cli.inputs.len() < 2 || cli.inputs.len() % 2 != 0 {
+        if cli.inputs.len() < 2 || !cli.inputs.len().is_multiple_of(2) {
             bail!("--verso-clean takes the pictures in pairs: recto verso [recto verso ...]");
         }
         let dir = out_dir(cli)?;

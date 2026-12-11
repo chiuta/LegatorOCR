@@ -145,6 +145,7 @@ pub fn clean_pair(recto: &RgbImage, verso: &RgbImage, max_shift: u32) -> Option<
     let f = (w / 300).max(1);
     let (a, b) = (downscale_gray(&gr, f), downscale_gray(&gvm, f));
     let (fa, ib) = maps(&a, &b, paper_r, paper_v);
+    let max_shift = max_shift.min(w.min(h) / 4);
     let r = (max_shift / f + 1) as i32;
     let (mut best, mut bx, mut by) = (f64::MIN, 0, 0);
     for dy in -r..=r {

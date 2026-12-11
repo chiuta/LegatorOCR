@@ -58,7 +58,10 @@ fn solve3(m: [[f64; 3]; 3], v: [f64; 3]) -> Option<[f64; 3]> {
 }
 
 /// Least-squares affine map through point pairs `(ax, ay) -> (bx, by)`.
-pub fn fit_affine(p: &[((f64, f64), (f64, f64))]) -> Option<Affine> {
+/// A pair of matching points: (in A, in B).
+pub type PointPair = ((f64, f64), (f64, f64));
+
+pub fn fit_affine(p: &[PointPair]) -> Option<Affine> {
     if p.len() < 3 {
         return None;
     }
@@ -111,6 +114,8 @@ pub fn register(a: &GrayImage, b: &GrayImage, max_shift: u32) -> Option<Registra
     if a.width() < 64 || a.height() < 64 || b.width() < 64 || b.height() < 64 {
         return None;
     }
+    // a shift larger than a quarter of the page makes no sense and only costs time
+    let max_shift = max_shift.min(a.width().min(a.height()) / 4);
     let f = (a.width() / 500).max(1);
     let (ra, rb) = (downscale_gray(a, f), downscale_gray(b, f));
     let (dx, dy, _) = crate::fusion::align(&ra, &rb, max_shift / f + 2)?;

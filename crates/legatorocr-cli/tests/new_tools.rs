@@ -281,3 +281,15 @@ fn reports_and_layers_are_written_by_a_real_run() {
     }
     let _ = std::fs::remove_dir_all(&d);
 }
+
+/// A huge `--pair-max-shift` used to run for minutes; it is now capped by the page size.
+#[test]
+fn huge_pair_max_shift_is_capped_and_finishes() {
+    let d = dir("huge_shift");
+    let p = d.join("a.png");
+    page(300, 400, 3).save(&p).unwrap();
+    let start = std::time::Instant::now();
+    let _ = run(&d, &["--fuse-copies", "o.png", "a.png", "a.png", "--pair-max-shift", "4294967295"]);
+    let _ = run(&d, &["--verso-clean", "a.png", "a.png", "-o", "vo", "--pair-max-shift", "4294967295"]);
+    assert!(start.elapsed().as_secs() < 60, "took {:?}", start.elapsed());
+}

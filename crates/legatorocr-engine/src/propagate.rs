@@ -72,8 +72,7 @@ mod tests {
     fn project(adj: &[[f32; 4]]) -> Project {
         let mut p = Project::default();
         for (i, a) in adj.iter().enumerate() {
-            let mut s = crate::project::SheetAdj::default();
-            s.content_adjust_mm = *a;
+            let s = crate::project::SheetAdj { content_adjust_mm: *a, ..Default::default() };
             p.sheets.push((std::path::PathBuf::from(format!("p{i:03}.png")), s));
         }
         p
