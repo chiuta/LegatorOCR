@@ -9,10 +9,12 @@ pub mod barcode;
 pub mod binarize;
 pub mod bitimage;
 pub mod cleanup;
+pub mod copies;
 pub mod content;
 pub mod deskew;
 pub mod dewarp;
 pub mod forms;
+pub mod inks;
 pub mod fusion;
 pub mod layers;
 pub mod orient;
@@ -20,10 +22,14 @@ pub mod perspective;
 pub mod pictures;
 pub mod pipeline;
 pub mod quality;
+pub mod register;
 pub mod sfr;
 pub mod split;
+pub mod tableprofile;
 pub mod text;
+pub mod thread;
 pub mod transform;
+pub mod verso;
 
 #[cfg(test)]
 mod gutter_tests;
