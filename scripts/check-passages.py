@@ -38,7 +38,7 @@ def main(argv):
     opts = {}
     it = iter(argv)
     for a in it:
-        if a in ("--txt", "--images"):
+        if a in ("--txt", "--images", "--crops"):
             opts[a] = next(it)
     path = argv[0]
     errs = []
@@ -59,8 +59,24 @@ def main(argv):
         if not isinstance(o, dict):
             bad(n, "not an object")
             continue
-        if set(o) != set(KEYS):
-            bad(n, f"keys differ: missing {sorted(set(KEYS) - set(o))}, extra {sorted(set(o) - set(KEYS))}")
+        opt = {"crop_file", "crop_sha256"} & set(o)
+        if opt and opt != {"crop_file", "crop_sha256"}:
+            bad(n, "crop_file and crop_sha256 must come together")
+            continue
+        if opt:
+            if not isinstance(o["crop_file"], str) or not isinstance(o["crop_sha256"], str) or not HEX64.match(o["crop_sha256"]):
+                bad(n, "crop_file/crop_sha256 wrong type or not 64 hex")
+                continue
+            cd = opts.get("--crops")
+            if cd:
+                try:
+                    h = hashlib.sha256(open(os.path.join(cd, o["crop_file"]), "rb").read()).hexdigest()
+                except OSError:
+                    h = None
+                if h != o["crop_sha256"]:
+                    bad(n, "crop file missing or SHA-256 differs")
+        if set(o) - opt != set(KEYS):
+            bad(n, f"keys differ: missing {sorted(set(KEYS) - set(o))}, extra {sorted(set(o) - set(KEYS) - opt)}")
             continue
         ok = True
         for k, t in KEYS.items():
