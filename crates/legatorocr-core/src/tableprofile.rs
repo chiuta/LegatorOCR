@@ -13,7 +13,6 @@
 //! barrel of phone main cameras, not for wide-angle lenses; the lighting map covers the sheet
 //! and is held constant beyond its edges.
 
-use crate::perspective::find_page_quad;
 use crate::transform::{estimate_background, gray_of};
 use image::{GrayImage, RgbImage};
 use rayon::prelude::*;
@@ -129,6 +128,87 @@ fn sample(g: &GrayImage, x: f64, y: f64) -> Option<f64> {
     Some(p(0, 0) * (1.0 - fx) * (1.0 - fy) + p(1, 0) * fx * (1.0 - fy) + p(0, 1) * (1.0 - fx) * fy + p(1, 1) * fx * fy)
 }
 
+/// Rough corners (TL, TR, BR, BL) of the largest bright area: the blank sheet on a darker table.
+/// Unlike `perspective::find_page_quad` it accepts a sheet that is already square to the frame
+/// and one that fills only a small part of it.
+fn sheet_quad(g: &GrayImage) -> Option<[(f64, f64); 4]> {
+    let (w, h) = g.dimensions();
+    if w < 64 || h < 64 {
+        return None;
+    }
+    let f = (w.max(h) / 480).max(1);
+    let small = crate::transform::downscale_gray(g, f);
+    let (sw, sh) = (small.width() as usize, small.height() as usize);
+    // Otsu threshold
+    let mut hist = [0f64; 256];
+    for v in small.as_raw() {
+        hist[*v as usize] += 1.0;
+    }
+    let total: f64 = hist.iter().sum();
+    let sum_all: f64 = hist.iter().enumerate().map(|(i, c)| i as f64 * c).sum();
+    let (mut wb, mut sb, mut best, mut thr) = (0.0, 0.0, -1.0, 127usize);
+    for (i, c) in hist.iter().enumerate() {
+        wb += c;
+        sb += i as f64 * c;
+        let wf = total - wb;
+        if wb == 0.0 || wf == 0.0 {
+            continue;
+        }
+        let between = wb * wf * (sb / wb - (sum_all - sb) / wf).powi(2);
+        if between > best {
+            (best, thr) = (between, i);
+        }
+    }
+    let raw = small.as_raw();
+    let mask: Vec<bool> = raw.iter().map(|v| *v as usize > thr).collect();
+    let mut seen = vec![false; mask.len()];
+    let mut biggest: Vec<usize> = Vec::new();
+    for s in 0..mask.len() {
+        if !mask[s] || seen[s] {
+            continue;
+        }
+        let (mut comp, mut stack) = (Vec::new(), vec![s]);
+        seen[s] = true;
+        while let Some(p) = stack.pop() {
+            comp.push(p);
+            let (x, y) = (p % sw, p / sw);
+            for (nx, ny) in [(x.wrapping_sub(1), y), (x + 1, y), (x, y.wrapping_sub(1)), (x, y + 1)] {
+                if nx < sw && ny < sh {
+                    let q = ny * sw + nx;
+                    if mask[q] && !seen[q] {
+                        seen[q] = true;
+                        stack.push(q);
+                    }
+                }
+            }
+        }
+        if comp.len() > biggest.len() {
+            biggest = comp;
+        }
+    }
+    if biggest.len() * 20 < sw * sh {
+        return None; // under 5 % of the frame: not a sheet
+    }
+    // the sheet must not touch the frame (its edges are what is measured)
+    let touches = biggest.iter().filter(|p| *p % sw == 0 || *p % sw == sw - 1 || *p / sw == 0 || *p / sw == sh - 1).count();
+    if touches * 50 > biggest.len().isqrt() * 4 * 50 / 10 {
+        return None;
+    }
+    let key = |p: &usize, sx: i64, sy: i64| (*p % sw) as i64 * sx + (*p / sw) as i64 * sy;
+    let pick = |sx: i64, sy: i64| biggest.iter().min_by_key(|p| key(p, sx, sy)).copied();
+    let (tl, tr, br, bl) = (pick(1, 1)?, pick(-1, 1)?, pick(-1, -1)?, pick(1, -1)?);
+    let pt = |p: usize| (p % sw) as f64;
+    let py = |p: usize| (p / sw) as f64;
+    let ff = f as f64;
+    let q = [(pt(tl) * ff, py(tl) * ff), ((pt(tr) + 1.0) * ff, py(tr) * ff), ((pt(br) + 1.0) * ff, (py(br) + 1.0) * ff), (pt(bl) * ff, (py(bl) + 1.0) * ff)];
+    let area = (0..4).map(|i| q[i].0 * q[(i + 1) % 4].1 - q[(i + 1) % 4].0 * q[i].1).sum::<f64>().abs() / 2.0;
+    // a clean quadrilateral: the bright area fills the quad through its corners
+    if (biggest.len() as f64) * ff * ff < 0.85 * area || area < 0.05 * (w as f64 * h as f64) {
+        return None;
+    }
+    Some(q)
+}
+
 /// Points on the sheet's four edges (top, right, bottom, left), located to a fraction of a pixel.
 fn edge_points(g: &GrayImage, q: [(f64, f64); 4]) -> [Vec<(f64, f64)>; 4] {
     let diag = ((g.width() as f64).powi(2) + (g.height() as f64).powi(2)).sqrt();
@@ -170,9 +250,8 @@ fn edge_points(g: &GrayImage, q: [(f64, f64); 4]) -> [Vec<(f64, f64)>; 4] {
 /// round) on the table. `None` when no sheet outline is found.
 pub fn make(target: &RgbImage, paper_mm: (f32, f32)) -> Option<TableProfile> {
     let (w, h) = target.dimensions();
-    let q = find_page_quad(target)?;
     let g = gray_of(target);
-    let qd = q.map(|p| (p.0 as f64, p.1 as f64));
+    let qd = sheet_quad(&g)?;
     let edges = edge_points(&g, qd);
     if edges.iter().any(|e| e.len() < 12) {
         return None;
@@ -472,6 +551,15 @@ mod tests {
     #[test]
     fn nonsense_is_refused() {
         assert!(make(&RgbImage::from_pixel(400, 400, Rgb([200, 200, 200])), (210.0, 297.0)).is_none());
+        // a sheet square to the frame and filling a quarter of it is fine
+        let mut small = RgbImage::from_pixel(800, 800, Rgb([40, 40, 40]));
+        for y in 250..547 {
+            for x in 300..510 {
+                small.put_pixel(x, y, Rgb([240, 240, 240]));
+            }
+        }
+        let sp = make(&small, (210.0, 297.0)).expect("small square sheet");
+        assert!((sp.dpi - 25.4).abs() < 0.6 && sp.k1 == 0.0, "{} {}", sp.dpi, sp.k1);
         assert!(TableProfile::parse("schema = other\n").is_none());
         assert!(TableProfile::parse("schema = legatorocr.table-profile/1\nimage = 10x10\n").is_none());
         let p = make(&shoot(&table(false), 0.0, 0.0), (297.0, 210.0)).expect("profile");

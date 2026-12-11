@@ -23,6 +23,7 @@ pub mod catalog;
 pub mod certify;
 pub mod checksums;
 pub mod classify;
+pub mod collation;
 pub mod collection;
 pub mod corrections;
 pub mod djvu;
@@ -53,6 +54,7 @@ pub mod merkle;
 pub mod mrz;
 pub mod naming;
 pub mod ocfl;
+pub mod occurrencevote;
 pub mod ocrcache;
 pub mod ocrzones;
 pub mod offline;
@@ -77,6 +79,7 @@ pub mod pdftools;
 pub mod plugin;
 pub mod profile;
 pub mod profiles;
+pub mod propagate;
 pub mod project;
 pub mod proofsheet;
 pub mod provenance;
@@ -85,6 +88,7 @@ pub mod redact;
 pub mod report;
 pub mod reprocess;
 pub mod rights;
+pub mod rocyr;
 pub mod ropost;
 pub mod scantailor;
 pub mod search;
@@ -98,6 +102,7 @@ pub mod tsa;
 pub mod vectorize;
 pub mod verifier;
 pub mod verifypack;
+pub mod viewlayers;
 pub mod watch;
 pub mod xmlmini;
 pub mod zipcrypt;
@@ -1277,6 +1282,12 @@ pub fn run_export(
                         w.set_next_structure(tagstruct::plan(&words, pg.image.height()));
                     }
                     w.set_next_figures(figures::for_page(w.page_count() + 1));
+                    if viewlayers::enabled() {
+                        w.set_next_view_layers(
+                            load_image(&chunk[i].path).ok().map(|im| im.to_rgb8()),
+                            viewlayers::doubt_boxes(&words, pg.dpi),
+                        );
+                    }
                     w.add_page(&pg, &words);
                 }
                 if djvu::enabled() {
@@ -1297,6 +1308,12 @@ pub fn run_export(
                             pagelang::for_page(base + i + 1).unwrap_or_else(|| o.lang.clone());
                         doubtful::record(base + i + 1, &lang, &words);
                     }
+                }
+                if collation::enabled() {
+                    collation::record(base + i + 1, &words, pg.image.height());
+                }
+                if occurrencevote::enabled() {
+                    occurrencevote::record(base + i + 1, &words);
                 }
                 if passages::enabled() {
                     let lang = pagelang::for_page(base + i + 1)

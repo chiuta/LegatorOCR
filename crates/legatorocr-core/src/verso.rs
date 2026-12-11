@@ -83,24 +83,28 @@ fn box3(g: &GrayImage) -> GrayImage {
     o
 }
 
-/// Strength with which `other` (already on this side's grid through `at`) shows in `side`.
+/// Strength with which `other` (blurred, on this side's grid through `at`) shows in `side`: the
+/// least-squares factor between the other side's darkness and this side's faint darkening, over
+/// the pixels that are not this side's own ink. Fitted to the same blurred map that `lift` adds
+/// back, so the correction is the best one for that map whatever the paper's real blur is.
 fn strength(side: &GrayImage, other: &GrayImage, paper_s: i32, paper_o: i32, at: impl Fn(u32, u32) -> Option<(u32, u32)>) -> f32 {
-    let mut r = Vec::new();
+    let (mut sxy, mut sxx, mut n) = (0f64, 0f64, 0u32);
     for y in (0..side.height()).step_by(2) {
         for x in (0..side.width()).step_by(2) {
             let Some((ox, oy)) = at(x, y) else { continue };
             let (ds, d_o) = (paper_s - side.get_pixel(x, y)[0] as i32, paper_o - other.get_pixel(ox, oy)[0] as i32);
-            if d_o > 80 && ds < 60 {
-                r.push(ds.max(0) as f32 / d_o as f32);
+            if d_o > 20 && ds < 60 {
+                sxy += ds.max(0) as f64 * d_o as f64;
+                sxx += d_o as f64 * d_o as f64;
+                n += 1;
             }
         }
     }
-    if r.len() < 500 {
+    if n < 500 || sxx <= 0.0 {
         return 0.0;
     }
-    r.sort_by(|a, b| a.total_cmp(b));
-    let m = r[r.len() / 2];
-    if m < 0.02 { 0.0 } else { m.min(0.6) }
+    let k = (sxy / sxx) as f32;
+    if k < 0.02 { 0.0 } else { k.min(0.6) }
 }
 
 fn lift(side: &RgbImage, other_blur: &GrayImage, paper_o: i32, k: f32, at: impl Fn(u32, u32) -> Option<(u32, u32)>) -> RgbImage {

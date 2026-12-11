@@ -10,7 +10,7 @@
 use crate::checksums::sha256_hex;
 use legatorocr_core::{Page, Word};
 use legatorocr_ocr::ParagraphBox;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 
 pub const SCHEMA: &str = "legatorocr.passage/1";
@@ -26,6 +26,8 @@ struct PageRec {
     image_file: Option<String>,
     image_basis: &'static str,
     paras: Vec<ParagraphBox>,
+    /// Per paragraph: (file name, SHA-256) of its picture written by `--passages-crops`.
+    crops: Vec<Option<(String, String)>>,
 }
 
 struct State {
@@ -34,6 +36,8 @@ struct State {
     /// Output stems of the sheets when page images are written; `None` when they are not.
     stems: Option<Vec<String>>,
     pages: Vec<PageRec>,
+    /// `--passages-crops DIR`: where the picture of each passage is written.
+    crops_dir: Option<PathBuf>,
 }
 
 static STATE: Mutex<Option<State>> = Mutex::new(None);
@@ -47,7 +51,36 @@ pub fn begin(ext: &str, jpeg_quality: u8, stems: Option<Vec<String>>) {
         jpeg_quality,
         stems,
         pages: Vec::new(),
+        crops_dir: None,
     });
+}
+
+/// `--passages-crops DIR` (after [`begin`]): also write the picture of every passage, cut from
+/// the output page with a small margin, as `DIR/<passage_id>.png`, and name it and its SHA-256 in
+/// the passage's line (`crop_file`, `crop_sha256`). A reader of a quotation can then be shown the
+/// very piece of the scan it came from, and check that the picture is the one that was cited.
+pub fn set_crops_dir(dir: &Path) {
+    if let Some(st) = STATE.lock().unwrap().as_mut() {
+        st.crops_dir = Some(dir.to_path_buf());
+    }
+}
+
+/// Margin around a passage's box in its picture, in pixels.
+pub const CROP_MARGIN: u32 = 6;
+
+fn write_crop(dir: &Path, pg: &Page, id: &str, b: [u32; 4]) -> Option<(String, String)> {
+    let (w, h) = (pg.image.width(), pg.image.height());
+    let (x0, y0) = (b[0].saturating_sub(CROP_MARGIN), b[1].saturating_sub(CROP_MARGIN));
+    let (x1, y1) = ((b[2] + CROP_MARGIN).min(w), (b[3] + CROP_MARGIN).min(h));
+    if x1 <= x0 || y1 <= y0 {
+        return None;
+    }
+    let crop = pg.image.to_dynamic().crop_imm(x0, y0, x1 - x0, y1 - y0);
+    let mut bytes = Vec::new();
+    crop.write_to(&mut std::io::Cursor::new(&mut bytes), image::ImageFormat::Png).ok()?;
+    let name = format!("{id}.png");
+    std::fs::write(dir.join(&name), &bytes).ok()?;
+    Some((name, sha256_hex(&bytes)))
 }
 
 pub fn enabled() -> bool {
@@ -86,6 +119,20 @@ pub fn record(sheet: usize, source: &Path, page: usize, pg: &Page, words: &[Word
     let printed = crate::pagenum::enabled()
         .then(|| legatorocr_core::quality::detect_page_number(words, pg.image.height()))
         .flatten();
+    let paras = legatorocr_ocr::paragraph_boxes(words);
+    let sha = sha256_hex(&bytes);
+    let (pw, ph) = (pg.image.width(), pg.image.height());
+    let crops = paras
+        .iter()
+        .map(|para| {
+            let dir = st.crops_dir.as_ref()?;
+            if para.text.trim().is_empty() {
+                return None;
+            }
+            let b = [para.x0.min(pw), para.y0.min(ph), para.x1.min(pw), para.y1.min(ph)];
+            write_crop(dir, pg, &passage_id(&sha, b), b)
+        })
+        .collect();
     st.pages.push(PageRec {
         source: name,
         page,
@@ -93,10 +140,11 @@ pub fn record(sheet: usize, source: &Path, page: usize, pg: &Page, words: &[Word
         lang: lang.to_string(),
         w: pg.image.width(),
         h: pg.image.height(),
-        image_sha256: sha256_hex(&bytes),
+        image_sha256: sha,
         image_file: file,
         image_basis: basis,
-        paras: legatorocr_ocr::paragraph_boxes(words),
+        paras,
+        crops,
     });
 }
 
@@ -118,6 +166,9 @@ pub struct Passage {
     pub page_image_sha256: String,
     pub page_image_file: Option<String>,
     pub page_image_basis: &'static str,
+    /// `--passages-crops`: the passage's picture (file name in that folder) and its SHA-256.
+    pub crop_file: Option<String>,
+    pub crop_sha256: Option<String>,
 }
 
 /// Stable id: first 16 hex digits of SHA-256 over `"<page image sha256>:x0,y0,x1,y1"`.
@@ -160,7 +211,7 @@ pub fn finish(clean: bool) -> Vec<Passage> {
     for (pi, p) in st.pages.iter().enumerate() {
         let (w, h) = (p.w.max(1), p.h.max(1));
         let mut idx = 0;
-        for para in &p.paras {
+        for (qi, para) in p.paras.iter().enumerate() {
             let text = if clean {
                 crate::ropost::postprocess(&para.text, &opts)
             } else {
@@ -196,6 +247,8 @@ pub fn finish(clean: bool) -> Vec<Passage> {
                 page_image_sha256: p.image_sha256.clone(),
                 page_image_file: p.image_file.clone(),
                 page_image_basis: p.image_basis,
+                crop_file: p.crops.get(qi).cloned().flatten().map(|c| c.0),
+                crop_sha256: p.crops.get(qi).cloned().flatten().map(|c| c.1),
             });
             idx += 1;
         }
@@ -244,12 +297,17 @@ pub fn to_jsonl(ps: &[Passage], title: Option<&str>) -> String {
         let px = p.bbox_px;
         let fr = p.bbox_frac;
         s.push_str(&format!(
-            "{{\"schema\":{},\"passage_id\":{},\"source_file\":{},\"page\":{},\"page_label\":{},\"paragraph_index\":{},\"text\":{},\"bbox_px\":[{},{},{},{}],\"bbox_frac\":[{},{},{},{}],\"page_width_px\":{},\"page_height_px\":{},\"language\":{},\"mean_confidence\":{},\"page_image_sha256\":{},\"page_image_file\":{},\"page_image_basis\":{},\"cite\":{}}}\n",
+            "{{\"schema\":{},\"passage_id\":{},\"source_file\":{},\"page\":{},\"page_label\":{},\"paragraph_index\":{},\"text\":{},\"bbox_px\":[{},{},{},{}],\"bbox_frac\":[{},{},{},{}],\"page_width_px\":{},\"page_height_px\":{},\"language\":{},\"mean_confidence\":{},\"page_image_sha256\":{},\"page_image_file\":{},\"page_image_basis\":{},{}\"cite\":{}}}\n",
             js(SCHEMA), js(&p.passage_id), js(&p.source_file), p.page, opt(&p.page_label), p.paragraph_index, js(&p.text),
             px[0], px[1], px[2], px[3], fr[0], fr[1], fr[2], fr[3],
             p.page_width_px, p.page_height_px, js(&p.language),
             p.mean_confidence.map_or("null".into(), |c| format!("{c}")),
-            js(&p.page_image_sha256), opt(&p.page_image_file), js(p.page_image_basis), js(&cite),
+            js(&p.page_image_sha256), opt(&p.page_image_file), js(p.page_image_basis),
+            match (&p.crop_file, &p.crop_sha256) {
+                (Some(f), Some(h)) => format!("\"crop_file\":{},\"crop_sha256\":{},", js(f), js(h)),
+                _ => String::new(),
+            },
+            js(&cite),
         ));
     }
     s

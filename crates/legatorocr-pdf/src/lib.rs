@@ -82,6 +82,12 @@ pub struct PdfWriter {
     next_figures: Vec<Figure>,
     /// Alternative texts of all figures written, by `StructKind::Figure` index.
     fig_alts: Vec<String>,
+    /// Viewer layers (optional content groups): [original scan, OCR doubts], made on first use.
+    ocg: Option<[u32; 2]>,
+    /// The source picture of the next page, for the "Original scan" layer.
+    next_original: Option<image::RgbImage>,
+    /// Boxes around the unsure words of the next page (x, y from the top, w, h in points).
+    next_doubts: Vec<[f32; 4]>,
 }
 
 /// A picture on a page that gets a `/Figure` structure element with alternative text. The box is
@@ -228,6 +234,9 @@ impl PdfWriter {
             next_figures: Vec::new(),
             fig_alts: Vec::new(),
             field_ids: Vec::new(),
+            ocg: None,
+            next_original: None,
+            next_doubts: Vec::new(),
         };
         w.buf.extend_from_slice(b"%PDF-1.5\n%\xE2\xE3\xCF\xD3\n");
         w
@@ -379,6 +388,16 @@ impl PdfWriter {
     /// Mark rectangles of the next page as figures with alternative text (PDF/A level A, PDF/UA).
     /// The picture is painted again inside the rectangle as tagged content, so the figure is a real
     /// part of the page; the page looks the same. Ignored when the writer is not tagged.
+    /// Viewer layers for the next page (PDF optional content, both hidden until the reader turns
+    /// them on in the viewer's layer panel): `original` is drawn over the page as the layer
+    /// "Original scan", fitted into the page and centred (it is the picture as it came in, so it is
+    /// not aligned with the cleaned page); `doubts` are boxes (x, y from the top, width, height in
+    /// points) outlined in the layer "OCR doubts". Ignored for PDF/A-1, which forbids layers.
+    pub fn set_next_view_layers(&mut self, original: Option<image::RgbImage>, doubts: Vec<[f32; 4]>) {
+        self.next_original = original;
+        self.next_doubts = doubts;
+    }
+
     pub fn set_next_figures(&mut self, figs: Vec<Figure>) {
         self.next_figures = figs;
     }
@@ -670,6 +689,52 @@ impl PdfWriter {
     }
 
     fn finish_page(&mut self, cs: String, xobjects: &str, wpt: f32, hpt: f32) {
+        let (mut cs, mut xobjects, mut props) = (cs, xobjects.to_string(), String::new());
+        let (orig, doubts) = (self.next_original.take(), std::mem::take(&mut self.next_doubts));
+        if (orig.is_some() || !doubts.is_empty()) && !(self.pdfa && self.pdfa_part == 1) {
+            let ids = match self.ocg {
+                Some(i) => i,
+                None => {
+                    let i = [self.alloc(), self.alloc()];
+                    self.ocg = Some(i);
+                    i
+                }
+            };
+            props = format!(" /Properties << /LOrig {} 0 R /LDoubt {} 0 R >>", ids[0], ids[1]);
+            // in a tagged file everything outside the structure is an artifact
+            let tagged = self.tagged.is_some();
+            if tagged {
+                cs.push_str("/Artifact BMC\n");
+            }
+            if let Some(img) = orig {
+                let (iw, ih) = (img.width().max(1) as f32, img.height().max(1) as f32);
+                let k = (wpt / iw).min(hpt / ih);
+                let (dw, dh) = (iw * k, ih * k);
+                // a second copy of the page must not double the file: 150 dpi is enough to compare
+                let eff = iw * 72.0 / dw.max(1.0);
+                let cap = if self.max_image_dpi > 0 { (self.max_image_dpi as f32).min(150.0) } else { 150.0 };
+                let id = if eff > cap * 1.02 {
+                    let s = cap / eff;
+                    let small = image::imageops::resize(&img, ((iw * s).round() as u32).max(1), ((ih * s).round() as u32).max(1), image::imageops::FilterType::Triangle);
+                    self.rgb_xobject(&small)
+                } else {
+                    self.rgb_xobject(&img)
+                };
+                xobjects.push_str(&format!("/ImO {id} 0 R "));
+                cs.push_str(&format!("/OC /LOrig BDC\nq {dw:.3} 0 0 {dh:.3} {:.3} {:.3} cm /ImO Do Q\nEMC\n", (wpt - dw) / 2.0, (hpt - dh) / 2.0));
+            }
+            if !doubts.is_empty() {
+                cs.push_str("/OC /LDoubt BDC\nq 0.85 0.1 0.1 RG 0.7 w\n");
+                for b in doubts.iter().filter(|b| b.iter().all(|v| v.is_finite()) && b[2] > 0.0 && b[3] > 0.0 && b[0] < wpt && b[1] < hpt) {
+                    cs.push_str(&format!("{:.2} {:.2} {:.2} {:.2} re S\n", b[0].max(0.0), (hpt - b[1] - b[3]).max(0.0), b[2].min(wpt), b[3].min(hpt)));
+                }
+                cs.push_str("Q\nEMC\n");
+            }
+            if tagged {
+                cs.push_str("EMC\n");
+            }
+        }
+        let xobjects = xobjects.as_str();
         let cs_id = self.alloc();
         let z = deflate(cs.as_bytes());
         self.stream_obj(cs_id, "/Filter /FlateDecode", &z);
@@ -733,7 +798,7 @@ impl PdfWriter {
             page_id,
             &format!(
                 "<< /Type /Page /Parent {PAGES} 0 R /MediaBox [0 0 {wpt:.3} {hpt:.3}] \
-                 /Resources << /XObject << {xobjects} >> /Font << /F1 {FONT} 0 R >> >> \
+                 /Resources << /XObject << {xobjects} >> /Font << /F1 {FONT} 0 R >>{props} >> \
                  /Contents {cs_id} 0 R{annots}{tag_attrs} >>"
             ),
         );
@@ -1105,6 +1170,13 @@ impl PdfWriter {
         }
         if self.meta.right_to_left && !cat_extra.contains("/ViewerPreferences") {
             cat_extra.push_str(" /ViewerPreferences << /Direction /R2L >>");
+        }
+        if let Some([a, b]) = self.ocg {
+            self.plain_obj(a, "<< /Type /OCG /Name (Original scan) >>");
+            self.plain_obj(b, "<< /Type /OCG /Name (OCR doubts) >>");
+            cat_extra.push_str(&format!(
+                " /OCProperties << /OCGs [{a} 0 R {b} 0 R] /D << /Name (Layers) /Order [{a} 0 R {b} 0 R] /OFF [{a} 0 R {b} 0 R] >> >>"
+            ));
         }
         self.plain_obj(
             CATALOG,
@@ -2153,5 +2225,54 @@ mod outline_tests {
         w.add_page(&pg(), &[]);
         let t = String::from_utf8_lossy(&w.finish()).into_owned();
         assert!(!t.contains("Outlines") && !t.contains("PageLabels"));
+    }
+}
+
+#[cfg(test)]
+mod view_layer_tests {
+    use super::*;
+    use legatorocr_core::pipeline::{Page, PageImage};
+
+    fn page() -> Page {
+        Page {
+            image: PageImage::Gray(image::GrayImage::from_pixel(200, 300, image::Luma([240]))),
+            dpi: 100,
+            skew_deg: 0.0,
+            blank: false,
+            split_index: None,
+            content_box: None,
+            layers: None,
+        }
+    }
+
+    #[test]
+    fn layers_are_optional_content_hidden_by_default() {
+        let mut w = PdfWriter::new(Compress::Flate);
+        w.add_page(&page(), &[]); // a page without layers
+        w.set_next_view_layers(Some(image::RgbImage::from_pixel(400, 300, image::Rgb([9, 9, 9]))), vec![[10.0, 20.0, 30.0, 8.0]]);
+        w.add_page(&page(), &[]);
+        let pdf = w.finish();
+        let s = String::from_utf8_lossy(&pdf);
+        assert_eq!(s.matches("/Type /OCG").count(), 2);
+        assert!(s.contains("/Name (Original scan)") && s.contains("/Name (OCR doubts)"));
+        assert!(s.contains("/OCProperties") && s.contains("/OFF ["), "hidden until turned on");
+        assert_eq!(s.matches("/Properties << /LOrig").count(), 1, "only the page that has layers names them");
+        assert!(s.contains("/ImO "));
+    }
+
+    #[test]
+    fn pdfa_1_gets_no_layers_and_no_page_without_them_changes() {
+        let plain = {
+            let mut w = PdfWriter::new(Compress::Flate);
+            w.add_page(&page(), &[]);
+            w.finish()
+        };
+        assert!(!String::from_utf8_lossy(&plain).contains("OCG"));
+        let mut w = PdfWriter::new(Compress::Flate);
+        w.set_pdfa(true);
+        w.set_pdfa_part(1);
+        w.set_next_view_layers(None, vec![[10.0, 20.0, 30.0, 8.0]]);
+        w.add_page(&page(), &[]);
+        assert!(!String::from_utf8_lossy(&w.finish()).contains("OCG"));
     }
 }

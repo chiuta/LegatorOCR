@@ -1,3 +1,4 @@
+mod newtools;
 mod collection;
 mod escl;
 mod fff;
@@ -51,7 +52,7 @@ enum Fmt {
 )]
 struct Cli {
     /// Input page images (PNG, JPEG, TIFF, BMP) and scanned PDFs, in reading order.
-    #[arg(required_unless_present_any = ["project", "list_profiles", "save_profile", "make_separator", "ocr_languages", "doctor", "install_modules", "scan_escl", "watch", "verify_bag", "verify_epub", "verify_ocfl", "timestamp", "timestamp_verify", "sign_pdf", "pades_lt", "pades_lta", "pades_level", "verify_pdf_signatures", "pdfa_check", "decode_worker", "fuse_frames", "verify_document", "integrity_hints", "mcp", "measure_edge", "fadgi_levels", "backup_from", "efactura", "merkle_root", "merkle_verify", "merkle_verify_consistency", "verify_sums", "extract_project", "search_preset", "search_help"])]
+    #[arg(required_unless_present_any = ["project", "list_profiles", "save_profile", "make_separator", "ocr_languages", "doctor", "install_modules", "scan_escl", "watch", "verify_bag", "verify_epub", "verify_ocfl", "timestamp", "timestamp_verify", "sign_pdf", "pades_lt", "pades_lta", "pades_level", "verify_pdf_signatures", "pdfa_check", "decode_worker", "fuse_frames", "propagate_examples", "verify_document", "integrity_hints", "mcp", "measure_edge", "fadgi_levels", "backup_from", "efactura", "merkle_root", "merkle_verify", "merkle_verify_consistency", "verify_sums", "extract_project", "search_preset", "search_help"])]
     inputs: Vec<PathBuf>,
 
     /// Load settings and page list (with per-page adjustments) from a `.lgr` project
@@ -727,6 +728,108 @@ struct Cli {
     /// CA / TSA certificate file (PEM) for --timestamp-verify.
     #[arg(long, value_name = "PEM")]
     tsa_ca: Option<PathBuf>,
+
+    /// Calibrate a fixed phone-over-table rig from ONE photograph (the input) of a blank sheet of
+    /// paper lying where the books will lie, and write the profile to FILE: the lens's barrel
+    /// distortion (from how the sheet's straight edges bow), the perspective of the table, the true
+    /// resolution (from the sheet's size: --phone-paper, default A4) and the lighting fall-off
+    /// (from how bright the blank paper is across the sheet). Use it with --table-apply. Valid
+    /// only while phone, zoom and lamp stay where they were.
+    #[arg(long, value_name = "FILE")]
+    table_profile_make: Option<PathBuf>,
+
+    /// Apply a profile made by --table-profile-make to the input photographs: each is undistorted,
+    /// squared up to the table plane, evenly lit and given its true resolution, and written as PNG
+    /// into the output folder (-o) under the same name. Then process those as usual, without
+    /// --perspective and --phone-paper. A thick book's pages lie above the table, so they come out
+    /// slightly larger than the stamped resolution says.
+    #[arg(long, value_name = "FILE")]
+    table_apply: Option<PathBuf>,
+
+    /// Straighten pages from a thread: a dark or coloured thread laid flat across the open book
+    /// follows the page's curl, so it works on pages without text lines (plates, tables, maps).
+    /// Each input picture is straightened along its thread (up to two: top and bottom margin), the
+    /// thread is painted out, and the result is written as PNG into the output folder (-o). A
+    /// picture without a thread is reported and copied unchanged. A printed rule across the whole
+    /// page is taken for a thread; what the thread covered is filled in from above and below it.
+    #[arg(long)]
+    thread_dewarp: bool,
+
+    /// Separate coloured ink from the black print (a stamp or signature over a name, a reader's
+    /// coloured underlining): for each input picture write NAME.print.png (coloured ink painted
+    /// with the paper tone, black print under it kept) and NAME.ink.png (only the coloured ink) into
+    /// the output folder (-o), and list where the ink is. Colour only: a black stamp, pencil, or
+    /// dark-blue ink close to black stays in the print.
+    #[arg(long)]
+    split_inks: bool,
+
+    /// Remove show-through using both sides of the leaf: the inputs are taken in pairs (recto,
+    /// verso, recto, verso, ...); the mirrored other side tells where the shadow is, so it is taken
+    /// out without lifting a threshold over the page's own faint print. Both pages of each pair are
+    /// written as PNG into the output folder (-o). Both sides must be scanned the same way up at
+    /// the same resolution; one shift per leaf, no rotation.
+    #[arg(long)]
+    verso_clean: bool,
+
+    /// Repair one copy of a page from another: with two input pictures of the same printed page
+    /// (copy A, copy B, same scale), write to FILE copy A with the dark marks that B does not have
+    /// (stains, stamps, notes) replaced by B's pixels. Places where A lacks ink that B has are
+    /// listed for a person and left as they are (a missing piece of text cannot be told from a mark
+    /// in B).
+    #[arg(long, value_name = "FILE")]
+    fuse_copies: Option<PathBuf>,
+
+    /// Compare two pictures of a page (two copies, two editions set from the same type): write to
+    /// FILE.png copy A lightened, with ink only A has in red and ink only B has in blue, and list
+    /// the regions that differ. Exit code 0 also when differences are found. Re-set text shows as
+    /// one large region, not as a text difference (for text use --compare-text).
+    #[arg(long, value_name = "FILE.png")]
+    collate: Option<PathBuf>,
+
+    /// Largest offset between the two pictures of --fuse-copies, --collate and --verso-clean, in pixels.
+    #[arg(long, value_name = "PX", default_value_t = 120)]
+    pair_max_shift: u32,
+
+    /// Convert text files (the inputs) from Romanian Cyrillic or the transition alphabet to
+    /// today's Latin spelling and print the result (a reading transliteration: `Букурещи` becomes
+    /// `București`). Text only: recognising Cyrillic print needs an engine with such a model
+    /// (LegatorOCR's own has none).
+    #[arg(long)]
+    translit_ro_cyrillic: bool,
+
+    /// With --project IN.lgr: learn the content-box correction from the sheets corrected by hand
+    /// and write a NEW project OUT.lgr in which the uncorrected sheets of the same parity (left /
+    /// right pages) carry the median correction, when at least two corrected sheets agree to
+    /// within 3 mm. Every proposal is listed; IN.lgr is not changed.
+    #[arg(long, value_name = "OUT.lgr")]
+    propagate_examples: Option<PathBuf>,
+
+    /// With --passages-jsonl: also write the picture of every passage (cut from the output page,
+    /// 6 px margin) as DIR/<passage_id>.png and add `crop_file` and `crop_sha256` to its line, so a
+    /// quotation can be shown and checked against the very piece of the scan it came from.
+    #[arg(long, value_name = "DIR")]
+    passages_crops: Option<PathBuf>,
+
+    /// With --ocr: check the page order from the printed page numbers (and catchwords, when the
+    /// book prints them) and write the findings to FILE: printed pages missing, doubled or out of
+    /// order, and between which pages. Unnumbered pages are only bridged; a clean report is
+    /// evidence of order, not proof that nothing is missing before the first or after the last number.
+    #[arg(long, value_name = "FILE")]
+    collation_report: Option<PathBuf>,
+
+    /// With --ocr: write to FILE proposed corrections from the book's own repetition: a word read
+    /// unsurely that differs by one letter (or rn/m, cl/d) from a form this run read confidently
+    /// at least three times. The format is that of --find-replace, with the evidence in comments;
+    /// they are guesses for a person to prune, and the text of this run is not changed.
+    #[arg(long, value_name = "FILE")]
+    vote_occurrences: Option<PathBuf>,
+
+    /// With --pdf: add two viewer layers, hidden until turned on in the viewer's layer panel:
+    /// "Original scan" (the picture as it came in, fitted into the page, at up to 150 dpi; not
+    /// aligned with the cleaned page) and, with --ocr, "OCR doubts" (outlines around words read
+    /// with confidence under 60). Not written for PDF/A-1, which forbids layers.
+    #[arg(long)]
+    pdf_layers: bool,
 
     /// Combine the input photos of ONE page (several shots, the first is the reference) into a
     /// single cleaner image written to FILE (.png/.jpg): frames are aligned by translation and
@@ -2603,6 +2706,9 @@ fn real_main() -> Result<()> {
         }
         return Ok(());
     }
+    if newtools::run(&cli)? {
+        return Ok(());
+    }
     if let Some(out) = &cli.fuse_frames {
         if cli.inputs.len() < 2 {
             bail!("--fuse-frames needs two or more photos of the same page");
@@ -3408,6 +3514,15 @@ fn real_main() -> Result<()> {
     {
         bail!("--txt, --hocr, --alto, --page-xml, --json, --docx, --tei, --passages-jsonl and --fff-out need --ocr");
     }
+    if (cli.collation_report.is_some() || cli.vote_occurrences.is_some()) && !cli.ocr {
+        bail!("--collation-report and --vote-occurrences need --ocr");
+    }
+    if cli.passages_crops.is_some() && cli.passages_jsonl.is_none() {
+        bail!("--passages-crops needs --passages-jsonl");
+    }
+    if cli.pdf_layers && cli.pdf.is_none() {
+        bail!("--pdf-layers needs --pdf");
+    }
     if cli
         .article_query
         .as_deref()
@@ -4107,6 +4222,13 @@ fn real_main() -> Result<()> {
     if let (Some(dir), Some(q)) = (&cli.article_crops, &cli.article_query) {
         legatorocr_engine::articles::begin(dir, q);
     }
+    if cli.collation_report.is_some() {
+        legatorocr_engine::collation::begin();
+    }
+    if cli.vote_occurrences.is_some() {
+        legatorocr_engine::occurrencevote::begin();
+    }
+    legatorocr_engine::viewlayers::set_enabled(cli.pdf_layers);
     if cli.passages_jsonl.is_some() {
         let ext_name = match cli.format {
             Fmt::None => "png",
@@ -4117,6 +4239,10 @@ fn real_main() -> Result<()> {
             cli.jpeg_quality,
             save_images.then(|| stems.clone()),
         );
+    }
+    if let Some(d) = &cli.passages_crops {
+        std::fs::create_dir_all(d).with_context(|| format!("creating {}", d.display()))?;
+        legatorocr_engine::passages::set_crops_dir(d);
     }
     let res = run_export(
         &job,
@@ -4621,6 +4747,25 @@ fn real_main() -> Result<()> {
                 let to = file_into(f, &dir.join(sub), cli.sort_move)?;
                 eprintln!("filed {} -> {}", f.display(), to.display());
             }
+        }
+    }
+    if let Some(p) = &cli.collation_report {
+        if let Some(r) = legatorocr_engine::collation::finish() {
+            write_atomic(p, r.to_text().as_bytes())?;
+            eprintln!(
+                "wrote {} ({} finding(s){})",
+                p.display(),
+                r.findings.len(),
+                if r.has_problems() { ": pages missing, doubled or out of order, see the file" } else { "" }
+            );
+            written.push(p.clone());
+        }
+    }
+    if let Some(p) = &cli.vote_occurrences {
+        if let Some((ps, n)) = legatorocr_engine::occurrencevote::finish() {
+            write_atomic(p, legatorocr_engine::occurrencevote::to_text(&ps, n).as_bytes())?;
+            eprintln!("wrote {} ({} proposal(s) from {n} words; guesses, check before use)", p.display(), ps.len());
+            written.push(p.clone());
         }
     }
     if let Some(p) = &cli.doubtful_words {
