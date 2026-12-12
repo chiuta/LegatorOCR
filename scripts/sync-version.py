@@ -108,6 +108,49 @@ if changed_version:
             p = pathlib.Path(f)
             put(p, sub_group(read(p), item["regex"], TODAY), f"date {TODAY}")
 
+# 5. Content-Security-Policy: a page that lists its inline scripts/styles by SHA-256 hash must get new
+#    hashes whenever a stamp above (or a hand edit) changed one of those blocks; a stale hash makes the
+#    browser refuse the block and the page loses its script.
+def csp_hashes(html):
+    import base64, hashlib
+
+    def h(body):
+        return "'sha256-" + base64.b64encode(hashlib.sha256(body.encode("utf-8")).digest()).decode() + "'"
+
+    scripts, styles = [], []
+    for m in re.finditer(r"<script\b([^>]*)>(.*?)</script>", html, re.S | re.I):
+        attrs = m.group(1)
+        if re.search(r"\bsrc\s*=", attrs) or re.search(r"type\s*=\s*[\"']?application/(ld\+)?json", attrs, re.I):
+            continue
+        scripts.append(h(m.group(2)))
+    blank = re.sub(r"<script\b[^>]*>.*?</script>", lambda m: " " * len(m.group(0)), html, flags=re.S | re.I)
+    for m in re.finditer(r"<style\b[^>]*>(.*?)</style>", blank, re.S | re.I):
+        styles.append(h(html[m.start(1):m.end(1)]))
+    return list(dict.fromkeys(scripts)), list(dict.fromkeys(styles))
+
+
+def restamp_csp(html):
+    m = re.search(r'(<meta http-equiv="Content-Security-Policy" content=")([^"]*)(")', html, re.I)
+    if not m:
+        return html
+    scripts, styles = csp_hashes(html)
+    out = []
+    for directive in m.group(2).split(";"):
+        words = directive.split()
+        if words and words[0].lower() in ("script-src", "style-src") and any(w.startswith("'sha256-") for w in words):
+            keep = [w for w in words[1:] if not w.startswith("'sha256-")]
+            want = scripts if words[0].lower() == "script-src" else styles
+            if set(want) != {w for w in words[1:] if w.startswith("'sha256-")}:  # same set in another order: leave as is
+                directive = (" " if out else "") + " ".join([words[0]] + keep + want)
+        out.append(directive)
+    return html[:m.start(2)] + ";".join(out) + html[m.end(2):]
+
+
+for rel in CFG.get("html", ["index.html"]):
+    p = pages / rel
+    if p.exists():
+        put(p, restamp_csp(read(p)), "Content-Security-Policy hashes")
+
 if CHECK:
     if notes:
         print("version stamps out of date (source version %s):" % new)
