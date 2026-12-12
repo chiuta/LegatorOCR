@@ -14,7 +14,7 @@ PackageVersion: 0.2.0-pre.32
 PackageLocale: en-US
 Publisher: Alexandru-Ionuț Chiuță
 PackageName: LegatorOCR
-License: MIT
+License: Apache-2.0
 ShortDescription: Scan post-processing, PDF export and OCR
 Installers:
   - Architecture: x64
