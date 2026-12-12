@@ -136,9 +136,11 @@ jobs:
           path: dist
           merge-multiple: true
       - name: SBOM and checksums
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
         run: |
           set -euo pipefail
-          tag="${{ inputs.tag || github.ref_name }}"
+          tag="$TAG"
           # a stale guide stops the release: it must name this version
           python3 scripts/check-guide.py "${tag#v}"
           # the user guide of this edition travels with the release (and is covered by the checksums)

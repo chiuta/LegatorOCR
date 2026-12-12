@@ -45,6 +45,7 @@ jobs:
           XML
       - name: Film
         env:
+          CLIPS_INPUT: ${{ github.event.inputs.clips }}
           GUI: ${{ github.workspace }}/target/release/legatorocr-gui
         run: |
           export SCANS="$RUNNER_TEMP/film/scans" CLIPS_OUT="$RUNNER_TEMP/film/out" DISPLAY=:99
@@ -61,7 +62,7 @@ jobs:
           cd "$GITHUB_WORKSPACE/scripts/gui-clips"
           for c in $CLIPS; do python3 runclip.py "$c" || true; done
           SH
-          CLIPS="${{ github.event.inputs.clips }}" GITHUB_WORKSPACE="$GITHUB_WORKSPACE" \
+          CLIPS="$CLIPS_INPUT" GITHUB_WORKSPACE="$GITHUB_WORKSPACE" \
             dbus-run-session -- bash "$RUNNER_TEMP/film/run.sh" || true
           cp /tmp/gui/*.png "$CLIPS_OUT"/ 2>/dev/null || true
           cp /tmp/portal*.log /tmp/openbox.log "$CLIPS_OUT"/ 2>/dev/null || true
