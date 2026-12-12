@@ -1,0 +1,133 @@
+# Generat de PECETE. Semnează automat fișierele fiecărei versiuni publicate.
+# SPDX-License-Identifier: Apache-2.0
+name: PECETE sign
+on:
+  release:
+    types: [published]
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Versiunea de semnat (gol = ultima versiune)
+        required: false
+        type: string
+permissions:
+  contents: write       # încărcare în Release
+  id-token: write       # Sigstore
+  attestations: write   # atestări GitHub
+concurrency:
+  group: pecete-${{ github.repository }}-${{ github.event.release.tag_name || github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  sign:
+    runs-on: ubuntu-26.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      INPUT_TAG: ${{ inputs.tag }}
+      REL_TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }
+
+      - name: Stabilește versiunea
+        run: |
+          TAG="$INPUT_TAG"
+          [ -z "$TAG" ] && TAG="$REL_TAG"
+          [ -z "$TAG" ] && [ "$GITHUB_REF_TYPE" = tag ] && TAG="$GITHUB_REF_NAME"
+          [ -z "$TAG" ] && TAG=$(gh release view --json tagName -q .tagName || true)
+          if [ -z "$TAG" ]; then echo "Nicio versiune de semnat."; exit 1; fi
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+
+      - name: Așteaptă fișierele versiunii
+        run: |
+          for _ in $(seq 1 40); do
+            gh release view "$TAG" >/dev/null 2>&1 && break
+            sleep 15
+          done
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            sleep 20
+            echo "HAS_RELEASE=1" >> "$GITHUB_ENV"
+          fi
+
+      - name: Pregătește fișierele
+        run: |
+          mkdir -p dist
+          if [ -n "$HAS_RELEASE" ]; then gh release download "$TAG" -D dist --clobber || true; fi
+          REPO="${GITHUB_REPOSITORY#*/}"
+          git archive --format=tar.gz --prefix="${REPO}-${TAG}/" -o "dist/${REPO}-${TAG}-source.tar.gz" "$TAG"
+          if ls dist/*.apk >/dev/null 2>&1; then echo HAS_APK=1 >> "$GITHUB_ENV"; fi
+          cd dist
+          rm -f SHA256SUMS SHA256SUMS.sig PECETE.json pecete.pub PECETE-TAG ./*.sigstore.json
+          # leagă semnătura de versiune: o versiune veche, reîncărcată ca „ultima”, nu mai trece verificarea
+          printf 'pecete-tag:%s' "$TAG" > PECETE-TAG
+          ls -la
+
+      - name: Pregătește Java (imaginea ubuntu-26.04 nu mai include JDK)
+        if: ${{ env.HAS_APK == '1' }}
+        uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '21' }
+
+      - name: Semnează APK cu keystore-ul tău
+        env:
+          ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KS_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          if [ -z "$ANDROID_KEYSTORE_B64" ]; then echo "Fără keystore Android: pas omis."; exit 0; fi
+          shopt -s nullglob
+          apks=(dist/*.apk)
+          if [ ${#apks[@]} -eq 0 ]; then echo "Niciun APK."; exit 0; fi
+          if [ ! -d "${ANDROID_HOME:-/nonexistent}/build-tools" ]; then echo "Nu găsesc Android build-tools pe runner. Instalează-le cu sdkmanager înainte de acest pas."; exit 1; fi
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          echo "$ANDROID_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          for a in "${apks[@]}"; do
+            "$BT/zipalign" -f -p 4 "$a" "$a.aligned" && mv "$a.aligned" "$a"
+            "$BT/apksigner" sign --ks "$RUNNER_TEMP/release.jks" --ks-key-alias "$KS_ALIAS" --ks-pass env:KS_PASS "$a"
+            "$BT/apksigner" verify "$a"
+          done
+          rm -f "$RUNNER_TEMP/release.jks"
+
+      - name: Semnătura PECETE (Ed25519)
+        env:
+          PECETE_KEY: ${{ secrets.PECETE_KEY }}   # doar acest pas vede cheia, nu acțiunile terțe
+        run: |
+          if [ -z "$PECETE_KEY" ]; then echo "Fără PECETE_KEY: pas omis."; exit 0; fi
+          umask 077
+          printf '%s\n' "$PECETE_KEY" > "$RUNNER_TEMP/pecete.key"
+          openssl pkey -in "$RUNNER_TEMP/pecete.key" -pubout -out dist/pecete.pub
+          KID=$(openssl pkey -in "$RUNNER_TEMP/pecete.key" -pubout -outform DER | sha256sum | cut -c1-16)
+          cd dist
+          find . -maxdepth 1 -type f ! -name 'SHA256SUMS*' ! -name 'PECETE.json' ! -name '*.sigstore.json' -printf '%f\0' \
+            | LC_ALL=C sort -z | xargs -0 sha256sum > SHA256SUMS
+          openssl pkeyutl -sign -rawin -inkey "$RUNNER_TEMP/pecete.key" -in SHA256SUMS | base64 -w0 > SHA256SUMS.sig
+          echo >> SHA256SUMS.sig
+          jq -n --arg kid "$KID" --arg repo "$GITHUB_REPOSITORY" --arg sha "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" \
+            --arg tag "$TAG" --arg at "$(date -u +%FT%TZ)" --rawfile sums SHA256SUMS \
+            '{tool:"PECETE",algorithm:"Ed25519 over SHA256SUMS",keyId:$kid,createdAt:$at,repository:$repo,tag:$tag,commit:$sha,workflowRun:$run,
+              files:($sums|split("\n")|map(select(length>0)|{name:.[66:],sha256:.[0:64]}))}' > PECETE.json
+          rm -f "$RUNNER_TEMP/pecete.key"
+
+      - uses: sigstore/cosign-installer@v3
+      - name: Semnează cu Sigstore (fără chei)
+        run: |
+          shopt -s nullglob
+          for f in dist/*; do
+            case "$f" in *.sigstore.json) continue;; esac
+            [ -f "$f" ] && cosign sign-blob --yes --bundle "$f.sigstore.json" "$f"
+          done
+
+      - uses: actions/attest-build-provenance@v3
+        with:
+          subject-path: 'dist/*'
+
+      - name: Publică semnăturile în versiune
+        if: ${{ env.HAS_RELEASE != '' }}
+        run: gh release upload "$TAG" dist/* --clobber
+
+      - name: Păstrează rezultatul (fără versiune publicată)
+        if: ${{ env.HAS_RELEASE == '' }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: pecete-semnat
+          path: dist/*
