@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Qırımtatarca](README.crh.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Esperanto](README.eo.md) · [Hrvatski](README.hr.md) · [Հայերեն](README.hy.md) · [Latina](README.la.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Romani](README.rmy.md) · **Русский** · [Русиньскый](README.rue.md) · [Slovenčina](README.sk.md) · [Shqip](README.sq.md) · [Српски](README.sr.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [ייִדיש](README.yi.md)
 
-Версия: 0.2.0-pre.81 · Последнее обновление: 2026-12-11
+Версия: 0.2.0 · Последнее обновление: 2026-12-12
 
 Видеоуроки Alexandru Dumbravă (ASFAN): [подробный разбор примера, 54 мин](https://drive.proton.me/urls/TY10AYCB1G#lis9oybHW8I7) · [видеоурок 2](https://drive.proton.me/urls/VRZCCZSMTW#dxmgAsJqIMtL) (Proton Drive).
 
