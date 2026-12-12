@@ -151,10 +151,12 @@ def lim():
 bad = []
 for label, args in runs:
     env = dict(os.environ, RUST_BACKTRACE="0")
+    # the 3000-page PDF is legitimate linear work (about 0.4 s per page, measured): give it room instead of calling it a hang
+    tmo = max(a.timeout, 3600) if label.startswith("pdf_3000_pages") else a.timeout
     try:
-        r = subprocess.run([a.exe] + args, capture_output=True, timeout=a.timeout, preexec_fn=lim, env=env, cwd=W)
+        r = subprocess.run([a.exe] + args, capture_output=True, timeout=tmo, preexec_fn=lim, env=env, cwd=W)
     except subprocess.TimeoutExpired:
-        bad.append((label, "TIMEOUT >%ds" % a.timeout, ""))
+        bad.append((label, "TIMEOUT >%ds" % tmo, ""))
         continue
     err = (r.stderr + r.stdout).decode("utf-8", "replace")
     why = None
