@@ -48,7 +48,7 @@ Verdict scale: **holds** (evidence supports it), **weak** (supported but narrowe
 - ScanTailor sites claim things with no source ("up to 40 % WER reduction"); the community site is anonymous.
 - Benchmarks (OmniDocBench, olmOCR-Bench) are English/Chinese-centred, published by model authors or sellers, and none measures ș ț ă â î. A strong leaderboard score is not evidence for Romanian books.
 - Accuracy for FineReader/Acrobat comes from vendor pages and aggregators.
-- Licences: several of the best neural models cannot be bundled in a free tool (research-only, revenue caps, EU exclusion); LegatorOCR is MIT, which matters for embedding.
+- Licences: several of the best neural models cannot be bundled in a free tool (research-only, revenue caps, EU exclusion); LegatorOCR is Apache-2.0, which matters for embedding.
 - Versions disagreed between sources on 2 Nov; on 4 Nov they were resolved from release timestamps: Tesseract 5.5.4 (2026-10-28), ScanTailor Advanced v1.2.1 (2026-05-24; the Gitea 1.0.21 is a different fork, 2025-12-20; scantailor.net still advertises v1.1.1 for Windows and v1.2.1 for Linux), Universal 0.2.14 is 2023. Treat prices and any figure from aggregators as approximate.
 - scantailor.net contradicts itself (PDF export vs TIFF/JPEG/PNG only) and is anonymous: a README or release note beats it.
 

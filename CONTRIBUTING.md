@@ -10,7 +10,7 @@ one main author. Help is welcome, in this order of usefulness:
 
 ## Independent-implementation rule
 Do not copy code, data structures or wording from ScanTailor (GPL) or from other tools whose licence
-is incompatible with MIT, and do not paste text or images you have no right to publish. If a change is
+is incompatible with Apache-2.0, and do not paste text or images you have no right to publish. If a change is
 inspired by another project, say which, and describe the idea in your own words.
 
 ## Before a pull request

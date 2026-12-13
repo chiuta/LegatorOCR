@@ -14,4 +14,4 @@ Rol: studiezi comportamentul unei ținte și produci DOAR specificații funcțio
 
 ## Țintă pentru LegatorOCR
 - Țintă: ScanTailor (post-procesare scanări) și, pentru funcții recomandate, ABBYY FineReader / Agent Ransack
-- Licență/risc: ScanTailor este GPL: NU copia cod și nu porta fragmente, altfel proiectul MIT devine derivat GPL. ABBYY FineReader și Agent Ransack sunt proprietare: verifică EULA.
+- Licență/risc: ScanTailor este GPL: NU copia cod și nu porta fragmente, altfel proiectul Apache-2.0 devine derivat GPL. ABBYY FineReader și Agent Ransack sunt proprietare: verifică EULA.

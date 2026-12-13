@@ -9,7 +9,7 @@ Document de completat cu fapte reale. Nu declara clean-room pentru ce nu s-a în
 - Sesiunile de dezvoltare au avut vreodată acces la binarul sau codul țintei? ______
 
 ## Risc de licență
-ScanTailor este GPL: NU copia cod și nu porta fragmente, altfel proiectul MIT devine derivat GPL. ABBYY FineReader și Agent Ransack sunt proprietare: verifică EULA.
+ScanTailor este GPL: NU copia cod și nu porta fragmente, altfel proiectul Apache-2.0 devine derivat GPL. ABBYY FineReader și Agent Ransack sunt proprietare: verifică EULA.
 
 ## Dependențe terțe
 Rulează `cargo license` (sau `cargo deny check licenses`) și atașează rezultatul. Verifică compatibilitatea cu licența proiectului.

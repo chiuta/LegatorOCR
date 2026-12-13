@@ -6,7 +6,7 @@ class Legatorocr < Formula
   homepage "https://github.com/chiuta/LegatorOCR"
   url "https://github.com/chiuta/LegatorOCR/archive/refs/tags/v0.2.0.tar.gz"
   sha256 "0000000000000000000000000000000000000000000000000000000000000000"
-  license "MIT"
+  license "Apache-2.0"
 
   depends_on "rust" => :build
   depends_on "tesseract" => :recommended
