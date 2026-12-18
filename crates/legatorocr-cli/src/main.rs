@@ -1,7 +1,7 @@
-mod newtools;
 mod collection;
 mod escl;
 mod fff;
+mod newtools;
 use anyhow::{bail, Context, Result};
 use clap::{CommandFactory, Parser, ValueEnum};
 use legatorocr_core::{HAlign, OutputMode, Settings, SplitMode, Threshold, VAlign};
@@ -4756,15 +4756,26 @@ fn real_main() -> Result<()> {
                 "wrote {} ({} finding(s){})",
                 p.display(),
                 r.findings.len(),
-                if r.has_problems() { ": pages missing, doubled or out of order, see the file" } else { "" }
+                if r.has_problems() {
+                    ": pages missing, doubled or out of order, see the file"
+                } else {
+                    ""
+                }
             );
             written.push(p.clone());
         }
     }
     if let Some(p) = &cli.vote_occurrences {
         if let Some((ps, n)) = legatorocr_engine::occurrencevote::finish() {
-            write_atomic(p, legatorocr_engine::occurrencevote::to_text(&ps, n).as_bytes())?;
-            eprintln!("wrote {} ({} proposal(s) from {n} words; guesses, check before use)", p.display(), ps.len());
+            write_atomic(
+                p,
+                legatorocr_engine::occurrencevote::to_text(&ps, n).as_bytes(),
+            )?;
+            eprintln!(
+                "wrote {} ({} proposal(s) from {n} words; guesses, check before use)",
+                p.display(),
+                ps.len()
+            );
             written.push(p.clone());
         }
     }

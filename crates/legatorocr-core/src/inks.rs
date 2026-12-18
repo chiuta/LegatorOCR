@@ -55,7 +55,11 @@ fn classify(p: Rgb<u8>, paper: Rgb<u8>) -> u8 {
             1
         }
     } else if g >= r && g >= b {
-        if r * 100 > g * 85 { 5 } else { 2 }
+        if r * 100 > g * 85 {
+            5
+        } else {
+            2
+        }
     } else if r > g + 25 {
         4
     } else {
@@ -132,7 +136,11 @@ mod tests {
                 let ring = (x as i32 - 300).pow(2) + (y as i32 - 360).pow(2);
                 if (1600..3400).contains(&ring) || (352..368).contains(&y) {
                     let p = a.get_pixel_mut(x, y);
-                    *p = Rgb([(p[0] as u32 * 60 / 255) as u8, (p[1] as u32 * 80 / 255) as u8, (p[2] as u32 * 200 / 255) as u8]);
+                    *p = Rgb([
+                        (p[0] as u32 * 60 / 255) as u8,
+                        (p[1] as u32 * 80 / 255) as u8,
+                        (p[2] as u32 * 200 / 255) as u8,
+                    ]);
                 }
             }
         }
@@ -141,10 +149,18 @@ mod tests {
         assert!(s.hues[2] > s.coloured_px * 9 / 10, "{:?}", s.hues);
         assert_eq!(s.regions.len(), 1, "{:?}", s.regions);
         let r = s.regions[0];
-        assert!(r[0] >= 180 && r[0] + r[2] <= 420 && r[1] >= 280 && r[1] + r[3] <= 440, "{r:?}");
+        assert!(
+            r[0] >= 180 && r[0] + r[2] <= 420 && r[1] >= 280 && r[1] + r[3] <= 440,
+            "{r:?}"
+        );
         // the print picture is close to the page without the stamp, text under the stamp included
         let (gp, gc) = (gray_of(&s.print), gray_of(&clean));
-        let bad = gp.as_raw().iter().zip(gc.as_raw()).filter(|(x, y)| (**x as i32 - **y as i32).abs() > 60).count();
+        let bad = gp
+            .as_raw()
+            .iter()
+            .zip(gc.as_raw())
+            .filter(|(x, y)| (**x as i32 - **y as i32).abs() > 60)
+            .count();
         assert!(bad < 150, "{bad}");
         // the ink picture holds no black print outside the stamp
         assert_eq!(*s.ink.get_pixel(100, 100), Rgb([255, 255, 255]));
@@ -154,7 +170,11 @@ mod tests {
     fn yellowed_paper_and_black_print_are_not_ink() {
         let mut p = page(400, 500, 32);
         for px in p.pixels_mut() {
-            *px = Rgb([px[0], (px[1] as u32 * 95 / 100) as u8, (px[2] as u32 * 80 / 100) as u8]);
+            *px = Rgb([
+                px[0],
+                (px[1] as u32 * 95 / 100) as u8,
+                (px[2] as u32 * 80 / 100) as u8,
+            ]);
         }
         let s = split_inks(&p);
         assert_eq!(s.coloured_px, 0);

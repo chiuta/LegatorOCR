@@ -87,13 +87,19 @@ pub fn homography(src: [(f64, f64); 4], dst: [(f64, f64); 4]) -> Option<[f64; 9]
 
 fn project(h: &[f64; 9], p: (f64, f64)) -> (f64, f64) {
     let w = h[6] * p.0 + h[7] * p.1 + h[8];
-    ((h[0] * p.0 + h[1] * p.1 + h[2]) / w, (h[3] * p.0 + h[4] * p.1 + h[5]) / w)
+    (
+        (h[0] * p.0 + h[1] * p.1 + h[2]) / w,
+        (h[3] * p.0 + h[4] * p.1 + h[5]) / w,
+    )
 }
 
 /// Total-least-squares line through points: (point on line, unit direction, sum of squared distances).
 fn fit_line(p: &[(f64, f64)]) -> ((f64, f64), (f64, f64), f64) {
     let n = p.len() as f64;
-    let (mx, my) = (p.iter().map(|q| q.0).sum::<f64>() / n, p.iter().map(|q| q.1).sum::<f64>() / n);
+    let (mx, my) = (
+        p.iter().map(|q| q.0).sum::<f64>() / n,
+        p.iter().map(|q| q.1).sum::<f64>() / n,
+    );
     let (mut sxx, mut sxy, mut syy) = (0.0, 0.0, 0.0);
     for q in p {
         let (dx, dy) = (q.0 - mx, q.1 - my);
@@ -125,7 +131,12 @@ fn sample(g: &GrayImage, x: f64, y: f64) -> Option<f64> {
     }
     let (fx, fy) = (x - x0, y - y0);
     let p = |dx: u32, dy: u32| g.get_pixel(x0 as u32 + dx, y0 as u32 + dy)[0] as f64;
-    Some(p(0, 0) * (1.0 - fx) * (1.0 - fy) + p(1, 0) * fx * (1.0 - fy) + p(0, 1) * (1.0 - fx) * fy + p(1, 1) * fx * fy)
+    Some(
+        p(0, 0) * (1.0 - fx) * (1.0 - fy)
+            + p(1, 0) * fx * (1.0 - fy)
+            + p(0, 1) * (1.0 - fx) * fy
+            + p(1, 1) * fx * fy,
+    )
 }
 
 /// Rough corners (TL, TR, BR, BL) of the largest bright area: the blank sheet on a darker table.
@@ -172,7 +183,12 @@ fn sheet_quad(g: &GrayImage) -> Option<[(f64, f64); 4]> {
         while let Some(p) = stack.pop() {
             comp.push(p);
             let (x, y) = (p % sw, p / sw);
-            for (nx, ny) in [(x.wrapping_sub(1), y), (x + 1, y), (x, y.wrapping_sub(1)), (x, y + 1)] {
+            for (nx, ny) in [
+                (x.wrapping_sub(1), y),
+                (x + 1, y),
+                (x, y.wrapping_sub(1)),
+                (x, y + 1),
+            ] {
                 if nx < sw && ny < sh {
                     let q = ny * sw + nx;
                     if mask[q] && !seen[q] {
@@ -190,7 +206,10 @@ fn sheet_quad(g: &GrayImage) -> Option<[(f64, f64); 4]> {
         return None; // under 5 % of the frame: not a sheet
     }
     // the sheet must not touch the frame (its edges are what is measured)
-    let touches = biggest.iter().filter(|p| *p % sw == 0 || *p % sw == sw - 1 || *p / sw == 0 || *p / sw == sh - 1).count();
+    let touches = biggest
+        .iter()
+        .filter(|p| *p % sw == 0 || *p % sw == sw - 1 || *p / sw == 0 || *p / sw == sh - 1)
+        .count();
     if touches * 50 > biggest.len().isqrt() * 4 * 50 / 10 {
         return None;
     }
@@ -200,8 +219,17 @@ fn sheet_quad(g: &GrayImage) -> Option<[(f64, f64); 4]> {
     let pt = |p: usize| (p % sw) as f64;
     let py = |p: usize| (p / sw) as f64;
     let ff = f as f64;
-    let q = [(pt(tl) * ff, py(tl) * ff), ((pt(tr) + 1.0) * ff, py(tr) * ff), ((pt(br) + 1.0) * ff, (py(br) + 1.0) * ff), (pt(bl) * ff, (py(bl) + 1.0) * ff)];
-    let area = (0..4).map(|i| q[i].0 * q[(i + 1) % 4].1 - q[(i + 1) % 4].0 * q[i].1).sum::<f64>().abs() / 2.0;
+    let q = [
+        (pt(tl) * ff, py(tl) * ff),
+        ((pt(tr) + 1.0) * ff, py(tr) * ff),
+        ((pt(br) + 1.0) * ff, (py(br) + 1.0) * ff),
+        (pt(bl) * ff, (py(bl) + 1.0) * ff),
+    ];
+    let area = (0..4)
+        .map(|i| q[i].0 * q[(i + 1) % 4].1 - q[(i + 1) % 4].0 * q[i].1)
+        .sum::<f64>()
+        .abs()
+        / 2.0;
     // a clean quadrilateral: the bright area fills the quad through its corners
     if (biggest.len() as f64) * ff * ff < 0.85 * area || area < 0.05 * (w as f64 * h as f64) {
         return None;
@@ -225,16 +253,27 @@ fn edge_points(g: &GrayImage, q: [(f64, f64); 4]) -> [Vec<(f64, f64)>; 4] {
             let mut s = -reach;
             let mut prof = Vec::new();
             while s <= reach {
-                if let (Some(p), Some(n)) = (sample(g, cx + nx * (s - 1.5), cy + ny * (s - 1.5)), sample(g, cx + nx * (s + 1.5), cy + ny * (s + 1.5))) {
+                if let (Some(p), Some(n)) = (
+                    sample(g, cx + nx * (s - 1.5), cy + ny * (s - 1.5)),
+                    sample(g, cx + nx * (s + 1.5), cy + ny * (s + 1.5)),
+                ) {
                     prof.push((s, (n - p).abs()));
                 }
                 s += 0.5;
             }
             for w in prof.windows(3) {
-                if w[1].1 >= w[0].1 && w[1].1 >= w[2].1 && w[1].1 > 12.0 && best.is_none_or(|b| w[1].1 > b.1) {
+                if w[1].1 >= w[0].1
+                    && w[1].1 >= w[2].1
+                    && w[1].1 > 12.0
+                    && best.is_none_or(|b| w[1].1 > b.1)
+                {
                     // parabola through the three samples for the peak position
                     let den = w[0].1 - 2.0 * w[1].1 + w[2].1;
-                    let off = if den.abs() > 1e-9 { 0.25 * (w[0].1 - w[2].1) / den } else { 0.0 };
+                    let off = if den.abs() > 1e-9 {
+                        0.25 * (w[0].1 - w[2].1) / den
+                    } else {
+                        0.0
+                    };
                     best = Some((w[1].0 + off, w[1].1));
                 }
             }
@@ -259,7 +298,17 @@ pub fn make(target: &RgbImage, paper_mm: (f32, f32)) -> Option<TableProfile> {
     let c = (w as f64 / 2.0, h as f64 / 2.0);
     let d = (c.0 * c.0 + c.1 * c.1).sqrt();
     let cost = |k1: f64| -> f64 {
-        edges.iter().map(|e| fit_line(&e.iter().map(|p| undistort(*p, c, d, k1)).collect::<Vec<_>>()).2).sum()
+        edges
+            .iter()
+            .map(|e| {
+                fit_line(
+                    &e.iter()
+                        .map(|p| undistort(*p, c, d, k1))
+                        .collect::<Vec<_>>(),
+                )
+                .2
+            })
+            .sum()
     };
     let n: usize = edges.iter().map(|e| e.len()).sum();
     let base = cost(0.0);
@@ -289,19 +338,38 @@ pub fn make(target: &RgbImage, paper_mm: (f32, f32)) -> Option<TableProfile> {
     let lines: Vec<_> = edges
         .iter()
         .map(|e| {
-            let l = fit_line(&e.iter().map(|p| undistort(*p, c, d, k1)).collect::<Vec<_>>());
+            let l = fit_line(
+                &e.iter()
+                    .map(|p| undistort(*p, c, d, k1))
+                    .collect::<Vec<_>>(),
+            );
             (l.0, l.1)
         })
         .collect();
     // corners TL = left x top, TR = top x right, BR = right x bottom, BL = bottom x left
-    let quad = [intersect(lines[3], lines[0])?, intersect(lines[0], lines[1])?, intersect(lines[1], lines[2])?, intersect(lines[2], lines[3])?];
+    let quad = [
+        intersect(lines[3], lines[0])?,
+        intersect(lines[0], lines[1])?,
+        intersect(lines[1], lines[2])?,
+        intersect(lines[2], lines[3])?,
+    ];
     let dist = |a: (f64, f64), b: (f64, f64)| ((a.0 - b.0).powi(2) + (a.1 - b.1).powi(2)).sqrt();
-    let (wp, hp) = ((dist(quad[0], quad[1]) + dist(quad[3], quad[2])) / 2.0, (dist(quad[1], quad[2]) + dist(quad[0], quad[3])) / 2.0);
-    let (long, short) = (paper_mm.0.max(paper_mm.1) as f64, paper_mm.0.min(paper_mm.1) as f64);
+    let (wp, hp) = (
+        (dist(quad[0], quad[1]) + dist(quad[3], quad[2])) / 2.0,
+        (dist(quad[1], quad[2]) + dist(quad[0], quad[3])) / 2.0,
+    );
+    let (long, short) = (
+        paper_mm.0.max(paper_mm.1) as f64,
+        paper_mm.0.min(paper_mm.1) as f64,
+    );
     if short <= 0.0 || wp < 32.0 || hp < 32.0 {
         return None;
     }
-    let paper = if wp >= hp { (long, short) } else { (short, long) };
+    let paper = if wp >= hp {
+        (long, short)
+    } else {
+        (short, long)
+    };
     // The side lengths of a perspective quad are not the plane's scale; the scale is set in `apply`
     // through the homography. `dpi` here is the resolution the squared-up output gets: the mean
     // picture resolution over the sheet, so the output is neither blown up nor thrown away.
@@ -313,7 +381,10 @@ pub fn make(target: &RgbImage, paper_mm: (f32, f32)) -> Option<TableProfile> {
     let mut gain = Vec::with_capacity((gw * gh) as usize);
     for j in 0..gh {
         for i in 0..gw {
-            let (u, v) = (RIM + (1.0 - 2.0 * RIM) * (i as f64 + 0.5) / gw as f64, RIM + (1.0 - 2.0 * RIM) * (j as f64 + 0.5) / gh as f64);
+            let (u, v) = (
+                RIM + (1.0 - 2.0 * RIM) * (i as f64 + 0.5) / gw as f64,
+                RIM + (1.0 - 2.0 * RIM) * (j as f64 + 0.5) / gh as f64,
+            );
             let p = distort(project(&hm, (u, v)), c, d, k1);
             let (mut s, mut cnt) = (0.0, 0.0);
             for dy in -2..=2 {
@@ -333,17 +404,33 @@ pub fn make(target: &RgbImage, paper_mm: (f32, f32)) -> Option<TableProfile> {
     for v in &mut gain {
         *v = (*v / top).clamp(0.3, 1.0);
     }
-    Some(TableProfile { img_w: w, img_h: h, k1, quad, paper_mm: paper, dpi, gw, gh, gain })
+    Some(TableProfile {
+        img_w: w,
+        img_h: h,
+        k1,
+        quad,
+        paper_mm: paper,
+        dpi,
+        gw,
+        gh,
+        gain,
+    })
 }
 
 fn gain_at(p: &TableProfile, u: f64, v: f64) -> f32 {
     let gx = (((u - RIM) / (1.0 - 2.0 * RIM)) * p.gw as f64 - 0.5).clamp(0.0, p.gw as f64 - 1.0);
     let gy = (((v - RIM) / (1.0 - 2.0 * RIM)) * p.gh as f64 - 0.5).clamp(0.0, p.gh as f64 - 1.0);
     let (x0, y0) = (gx.floor() as usize, gy.floor() as usize);
-    let (x1, y1) = ((x0 + 1).min(p.gw as usize - 1), (y0 + 1).min(p.gh as usize - 1));
+    let (x1, y1) = (
+        (x0 + 1).min(p.gw as usize - 1),
+        (y0 + 1).min(p.gh as usize - 1),
+    );
     let (fx, fy) = ((gx - x0 as f64) as f32, (gy - y0 as f64) as f32);
     let at = |x: usize, y: usize| p.gain[y * p.gw as usize + x];
-    at(x0, y0) * (1.0 - fx) * (1.0 - fy) + at(x1, y0) * fx * (1.0 - fy) + at(x0, y1) * (1.0 - fx) * fy + at(x1, y1) * fx * fy
+    at(x0, y0) * (1.0 - fx) * (1.0 - fy)
+        + at(x1, y0) * fx * (1.0 - fy)
+        + at(x0, y1) * (1.0 - fx) * fy
+        + at(x1, y1) * fx * fy
 }
 
 /// A shot from the same rig, undistorted, squared up to the table plane, evenly lit; and the
@@ -351,7 +438,11 @@ fn gain_at(p: &TableProfile, u: f64, v: f64) -> f32 {
 pub fn apply(img: &RgbImage, p: &TableProfile) -> Option<(RgbImage, u32)> {
     let (w, h) = img.dimensions();
     let s = w as f64 / p.img_w as f64;
-    if p.img_w == 0 || p.gain.len() != (p.gw * p.gh) as usize || p.gw == 0 || ((h as f64 / p.img_h as f64) / s - 1.0).abs() > 0.01 {
+    if p.img_w == 0
+        || p.gain.len() != (p.gw * p.gh) as usize
+        || p.gw == 0
+        || ((h as f64 / p.img_h as f64) / s - 1.0).abs() > 0.01
+    {
         return None;
     }
     let dpi = p.dpi * s;
@@ -363,12 +454,24 @@ pub fn apply(img: &RgbImage, p: &TableProfile) -> Option<(RgbImage, u32)> {
     let c = (w as f64 / 2.0, h as f64 / 2.0);
     let d = (c.0 * c.0 + c.1 * c.1).sqrt();
     // where the whole frame lands on the plane
-    let corners = [(0.0, 0.0), (w as f64 - 1.0, 0.0), (w as f64 - 1.0, h as f64 - 1.0), (0.0, h as f64 - 1.0)].map(|q| project(&to_plane, undistort(q, c, d, p.k1)));
+    let corners = [
+        (0.0, 0.0),
+        (w as f64 - 1.0, 0.0),
+        (w as f64 - 1.0, h as f64 - 1.0),
+        (0.0, h as f64 - 1.0),
+    ]
+    .map(|q| project(&to_plane, undistort(q, c, d, p.k1)));
     if corners.iter().any(|q| !q.0.is_finite() || !q.1.is_finite()) {
         return None;
     }
-    let (x0, x1) = (corners.iter().map(|q| q.0).fold(f64::MAX, f64::min), corners.iter().map(|q| q.0).fold(f64::MIN, f64::max));
-    let (y0, y1) = (corners.iter().map(|q| q.1).fold(f64::MAX, f64::min), corners.iter().map(|q| q.1).fold(f64::MIN, f64::max));
+    let (x0, x1) = (
+        corners.iter().map(|q| q.0).fold(f64::MAX, f64::min),
+        corners.iter().map(|q| q.0).fold(f64::MIN, f64::max),
+    );
+    let (y0, y1) = (
+        corners.iter().map(|q| q.1).fold(f64::MAX, f64::min),
+        corners.iter().map(|q| q.1).fold(f64::MIN, f64::max),
+    );
     let (ow, oh) = ((x1 - x0).round(), (y1 - y0).round());
     if !(16.0..=(w as f64 * 2.0)).contains(&ow) || !(16.0..=(h as f64 * 2.0)).contains(&oh) {
         return None;
@@ -377,30 +480,39 @@ pub fn apply(img: &RgbImage, p: &TableProfile) -> Option<(RgbImage, u32)> {
     let fill = estimate_background(img);
     let raw = img.as_raw();
     let mut out = RgbImage::from_pixel(ow, oh, fill);
-    out.par_chunks_mut(ow as usize * 3).enumerate().for_each(|(y, row)| {
-        for x in 0..ow as usize {
-            let pl = (x as f64 + x0, y as f64 + y0);
-            let (sx, sy) = distort(project(&to_img, pl), c, d, p.k1);
-            let (fx0, fy0) = (sx.floor(), sy.floor());
-            if fx0 < 0.0 || fy0 < 0.0 || fx0 + 1.0 >= w as f64 || fy0 + 1.0 >= h as f64 {
-                continue;
+    out.par_chunks_mut(ow as usize * 3)
+        .enumerate()
+        .for_each(|(y, row)| {
+            for x in 0..ow as usize {
+                let pl = (x as f64 + x0, y as f64 + y0);
+                let (sx, sy) = distort(project(&to_img, pl), c, d, p.k1);
+                let (fx0, fy0) = (sx.floor(), sy.floor());
+                if fx0 < 0.0 || fy0 < 0.0 || fx0 + 1.0 >= w as f64 || fy0 + 1.0 >= h as f64 {
+                    continue;
+                }
+                let (fx, fy) = (sx - fx0, sy - fy0);
+                let i = (fy0 as usize * w as usize + fx0 as usize) * 3;
+                let j = i + w as usize * 3;
+                let gn = gain_at(p, pl.0 / wp, pl.1 / hp) as f64;
+                for ch in 0..3 {
+                    let v = raw[i + ch] as f64 * (1.0 - fx) * (1.0 - fy)
+                        + raw[i + 3 + ch] as f64 * fx * (1.0 - fy)
+                        + raw[j + ch] as f64 * (1.0 - fx) * fy
+                        + raw[j + 3 + ch] as f64 * fx * fy;
+                    row[x * 3 + ch] = (v / gn).round().clamp(0.0, 255.0) as u8;
+                }
             }
-            let (fx, fy) = (sx - fx0, sy - fy0);
-            let i = (fy0 as usize * w as usize + fx0 as usize) * 3;
-            let j = i + w as usize * 3;
-            let gn = gain_at(p, pl.0 / wp, pl.1 / hp) as f64;
-            for ch in 0..3 {
-                let v = raw[i + ch] as f64 * (1.0 - fx) * (1.0 - fy) + raw[i + 3 + ch] as f64 * fx * (1.0 - fy) + raw[j + ch] as f64 * (1.0 - fx) * fy + raw[j + 3 + ch] as f64 * fx * fy;
-                row[x * 3 + ch] = (v / gn).round().clamp(0.0, 255.0) as u8;
-            }
-        }
-    });
+        });
     Some((out, dpi.round().max(1.0) as u32))
 }
 
 impl TableProfile {
     pub fn to_text(&self) -> String {
-        let q: Vec<String> = self.quad.iter().map(|p| format!("{:.3},{:.3}", p.0, p.1)).collect();
+        let q: Vec<String> = self
+            .quad
+            .iter()
+            .map(|p| format!("{:.3},{:.3}", p.0, p.1))
+            .collect();
         let g: Vec<String> = self.gain.iter().map(|v| format!("{v:.4}")).collect();
         format!(
             "# LegatorOCR table profile (made by --table-profile-make; valid while phone, zoom and lamp stay put)\nschema = legatorocr.table-profile/1\nimage = {}x{}\nk1 = {:.6}\nquad = {}\npaper_mm = {:.2}x{:.2}\ndpi = {:.2}\ngrid = {}x{}\ngain = {}\n",
@@ -410,10 +522,12 @@ impl TableProfile {
 
     pub fn parse(text: &str) -> Option<TableProfile> {
         let get = |k: &str| {
-            text.lines().filter(|l| !l.trim_start().starts_with('#')).find_map(|l| {
-                let (a, b) = l.split_once('=')?;
-                (a.trim() == k).then(|| b.trim().to_string())
-            })
+            text.lines()
+                .filter(|l| !l.trim_start().starts_with('#'))
+                .find_map(|l| {
+                    let (a, b) = l.split_once('=')?;
+                    (a.trim() == k).then(|| b.trim().to_string())
+                })
         };
         if get("schema")? != "legatorocr.table-profile/1" {
             return None;
@@ -423,9 +537,15 @@ impl TableProfile {
             Some((a.trim().parse().ok()?, b.trim().parse().ok()?))
         };
         let (iw, ih) = pair(&get("image")?, 'x')?;
-        let qv: Vec<(f64, f64)> = get("quad")?.split_whitespace().map(|s| pair(s, ',')).collect::<Option<_>>()?;
+        let qv: Vec<(f64, f64)> = get("quad")?
+            .split_whitespace()
+            .map(|s| pair(s, ','))
+            .collect::<Option<_>>()?;
         let (gw, gh) = pair(&get("grid")?, 'x')?;
-        let gain: Vec<f32> = get("gain")?.split_whitespace().map(|s| s.parse().ok()).collect::<Option<_>>()?;
+        let gain: Vec<f32> = get("gain")?
+            .split_whitespace()
+            .map(|s| s.parse().ok())
+            .collect::<Option<_>>()?;
         let p = TableProfile {
             img_w: iw as u32,
             img_h: ih as u32,
@@ -444,7 +564,9 @@ impl TableProfile {
             && p.gw <= 1024
             && p.gh <= 1024
             && p.gain.len() == (p.gw * p.gh) as usize
-            && p.gain.iter().all(|v| v.is_finite() && *v >= 0.05 && *v <= 1.5)
+            && p.gain
+                .iter()
+                .all(|v| v.is_finite() && *v >= 0.05 && *v <= 1.5)
             && p.k1.is_finite()
             && p.k1.abs() <= 0.5
             && p.dpi.is_finite()
@@ -466,7 +588,11 @@ mod tests {
     fn shoot(plane: &RgbImage, k1: f64, vignette: f64) -> RgbImage {
         let (w, h) = (1000u32, 1400u32);
         // the camera looks at the plane region 0..1100 x 0..1500 with a slight keystone
-        let hm = homography([(40.0, 30.0), (960.0, 50.0), (990.0, 1370.0), (10.0, 1350.0)], [(0.0, 0.0), (1100.0, 0.0), (1100.0, 1500.0), (0.0, 1500.0)]).unwrap();
+        let hm = homography(
+            [(40.0, 30.0), (960.0, 50.0), (990.0, 1370.0), (10.0, 1350.0)],
+            [(0.0, 0.0), (1100.0, 0.0), (1100.0, 1500.0), (0.0, 1500.0)],
+        )
+        .unwrap();
         let c: (f64, f64) = (500.0, 700.0);
         let d = (c.0 * c.0 + c.1 * c.1).sqrt();
         let mut o = RgbImage::new(w, h);
@@ -477,11 +603,23 @@ mod tests {
                 let r2 = ((x as f64 - c.0).powi(2) + (y as f64 - c.1).powi(2)) / (d * d);
                 let light = 1.0 - vignette * r2;
                 let mut v = [20.0f64; 3];
-                if px >= 0.0 && py >= 0.0 && px + 1.0 < plane.width() as f64 && py + 1.0 < plane.height() as f64 {
+                if px >= 0.0
+                    && py >= 0.0
+                    && px + 1.0 < plane.width() as f64
+                    && py + 1.0 < plane.height() as f64
+                {
                     let p = plane.get_pixel(px.round() as u32, py.round() as u32);
                     v = [p[0] as f64, p[1] as f64, p[2] as f64];
                 }
-                o.put_pixel(x, y, Rgb([(v[0] * light) as u8, (v[1] * light) as u8, (v[2] * light) as u8]));
+                o.put_pixel(
+                    x,
+                    y,
+                    Rgb([
+                        (v[0] * light) as u8,
+                        (v[1] * light) as u8,
+                        (v[2] * light) as u8,
+                    ]),
+                );
             }
         }
         o
@@ -493,7 +631,15 @@ mod tests {
         for y in 160..160 + 1169 {
             for x in 130..130 + 827 {
                 let grid = printed && ((x - 130) % 100 < 4 || (y - 160) % 100 < 4);
-                t.put_pixel(x, y, if grid { Rgb([30, 30, 30]) } else { Rgb([240, 240, 236]) });
+                t.put_pixel(
+                    x,
+                    y,
+                    if grid {
+                        Rgb([30, 30, 30])
+                    } else {
+                        Rgb([240, 240, 236])
+                    },
+                );
             }
         }
         t
@@ -505,9 +651,16 @@ mod tests {
         assert!((p.k1 + 0.06).abs() < 0.012, "k1 {}", p.k1);
         assert_eq!(p.paper_mm, (210.0, 297.0));
         // the sheet is darker toward the frame's corners
-        assert!(p.gain[0] < 0.97 && p.gain[(p.gw * p.gh / 2 + p.gw / 2) as usize] > 0.97, "{:?} {:?}", p.gain[0], p.gain[(p.gw * p.gh / 2 + p.gw / 2) as usize]);
+        assert!(
+            p.gain[0] < 0.97 && p.gain[(p.gw * p.gh / 2 + p.gw / 2) as usize] > 0.97,
+            "{:?} {:?}",
+            p.gain[0],
+            p.gain[(p.gw * p.gh / 2 + p.gw / 2) as usize]
+        );
         let back = TableProfile::parse(&p.to_text()).expect("round trip");
-        assert!((back.k1 - p.k1).abs() < 1e-5 && back.gw == p.gw && back.gain.len() == p.gain.len());
+        assert!(
+            (back.k1 - p.k1).abs() < 1e-5 && back.gw == p.gw && back.gain.len() == p.gain.len()
+        );
 
         let (out, dpi) = apply(&shoot(&table(true), -0.06, 0.35), &back).expect("applied");
         // grid lines printed every 100 px (= 25.4 mm) on the sheet must be `dpi` apart and straight
@@ -531,18 +684,31 @@ mod tests {
             xs
         };
         let (top, bottom) = (cols(g.height() / 4 + 7), cols(g.height() * 3 / 4 + 7));
-        assert!(top.len() >= 8 && top.len() == bottom.len(), "{top:?} {bottom:?}");
+        assert!(
+            top.len() >= 8 && top.len() == bottom.len(),
+            "{top:?} {bottom:?}"
+        );
         for (a, b) in top.iter().zip(&bottom) {
-            assert!((*a as i32 - *b as i32).abs() <= 2, "a vertical line leans: {top:?} {bottom:?}");
+            assert!(
+                (*a as i32 - *b as i32).abs() <= 2,
+                "a vertical line leans: {top:?} {bottom:?}"
+            );
         }
         let pitch = (top[top.len() - 1] - top[0]) as f64 / (top.len() - 1) as f64;
-        assert!((pitch - dpi as f64).abs() < dpi as f64 * 0.015, "pitch {pitch} px for 1 inch at {dpi} dpi");
+        assert!(
+            (pitch - dpi as f64).abs() < dpi as f64 * 0.015,
+            "pitch {pitch} px for 1 inch at {dpi} dpi"
+        );
         // lighting: paper near a sheet corner as bright as paper in the middle (it was ~15 % darker)
         let at = |fx: f64, fy: f64| {
             // the paper tone (brightest pixel, so grid lines do not count) near a point of the sheet
             let x = (top[0] as f64 + (top[top.len() - 1] - top[0]) as f64 * fx) as u32;
             let y = (g.height() as f64 * fy) as u32;
-            (y..y + 30).flat_map(|yy| (x..x + 30).map(move |xx| (xx, yy))).map(|(xx, yy)| g.get_pixel(xx, yy)[0] as i32).max().unwrap()
+            (y..y + 30)
+                .flat_map(|yy| (x..x + 30).map(move |xx| (xx, yy)))
+                .map(|(xx, yy)| g.get_pixel(xx, yy)[0] as i32)
+                .max()
+                .unwrap()
         };
         let (mid, corner) = (at(0.5, 0.5), at(0.0, 0.18));
         assert!((mid - corner).abs() <= 8, "middle {mid}, corner {corner}");
@@ -550,7 +716,11 @@ mod tests {
 
     #[test]
     fn nonsense_is_refused() {
-        assert!(make(&RgbImage::from_pixel(400, 400, Rgb([200, 200, 200])), (210.0, 297.0)).is_none());
+        assert!(make(
+            &RgbImage::from_pixel(400, 400, Rgb([200, 200, 200])),
+            (210.0, 297.0)
+        )
+        .is_none());
         // a sheet square to the frame and filling a quarter of it is fine
         let mut small = RgbImage::from_pixel(800, 800, Rgb([40, 40, 40]));
         for y in 250..547 {
@@ -559,9 +729,16 @@ mod tests {
             }
         }
         let sp = make(&small, (210.0, 297.0)).expect("small square sheet");
-        assert!((sp.dpi - 25.4).abs() < 0.6 && sp.k1 == 0.0, "{} {}", sp.dpi, sp.k1);
+        assert!(
+            (sp.dpi - 25.4).abs() < 0.6 && sp.k1 == 0.0,
+            "{} {}",
+            sp.dpi,
+            sp.k1
+        );
         assert!(TableProfile::parse("schema = other\n").is_none());
-        assert!(TableProfile::parse("schema = legatorocr.table-profile/1\nimage = 10x10\n").is_none());
+        assert!(
+            TableProfile::parse("schema = legatorocr.table-profile/1\nimage = 10x10\n").is_none()
+        );
         let p = make(&shoot(&table(false), 0.0, 0.0), (297.0, 210.0)).expect("profile");
         assert_eq!(p.k1, 0.0);
         assert!(apply(&RgbImage::new(500, 500), &p).is_none());

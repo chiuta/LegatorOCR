@@ -157,7 +157,10 @@ pub fn register(a: &GrayImage, b: &GrayImage, max_shift: u32) -> Option<Registra
                     // a match at the rim of the search window is not a located minimum
                     if ex.abs() < R && ey.abs() < R {
                         let (cx, cy) = (x0 as f64 + BS as f64 / 2.0, y0 as f64 + BS as f64 / 2.0);
-                        pairs.push(((cx, cy), (cx - dx as f64 + ex as f64, cy - dy as f64 + ey as f64)));
+                        pairs.push((
+                            (cx, cy),
+                            (cx - dx as f64 + ex as f64, cy - dy as f64 + ey as f64),
+                        ));
                     }
                 }
             }
@@ -178,7 +181,11 @@ pub fn register(a: &GrayImage, b: &GrayImage, max_shift: u32) -> Option<Registra
             let mut r: Vec<f64> = pairs.iter().map(|p| resid(&m, p)).collect();
             r.sort_by(|x, y| x.total_cmp(y));
             let lim = (2.5 * r[r.len() / 2]).max(2.0);
-            let kept: Vec<_> = pairs.iter().filter(|p| resid(&m, p) <= lim).cloned().collect();
+            let kept: Vec<_> = pairs
+                .iter()
+                .filter(|p| resid(&m, p) <= lim)
+                .cloned()
+                .collect();
             if kept.len() >= 6 {
                 if let Some(m2) = fit_affine(&kept) {
                     map = m2;
@@ -189,7 +196,11 @@ pub fn register(a: &GrayImage, b: &GrayImage, max_shift: u32) -> Option<Registra
     }
     // refuse maps that are not "the same page at about the same scale"
     let a_ = map.a;
-    if (a_[0] - 1.0).abs() > 0.08 || (a_[4] - 1.0).abs() > 0.08 || a_[1].abs() > 0.08 || a_[3].abs() > 0.08 {
+    if (a_[0] - 1.0).abs() > 0.08
+        || (a_[4] - 1.0).abs() > 0.08
+        || a_[1].abs() > 0.08
+        || a_[3].abs() > 0.08
+    {
         map = translation;
     }
     let rms = if used.is_empty() {
@@ -230,25 +241,27 @@ pub fn warp_rgb(b: &RgbImage, map: &Affine, w: u32, h: u32, fill: Rgb<u8>) -> Rg
     let mut out = RgbImage::from_pixel(w, h, fill);
     let (bw, bh) = (b.width() as i64, b.height() as i64);
     let raw = b.as_raw();
-    out.par_chunks_mut(w as usize * 3).enumerate().for_each(|(y, row)| {
-        for x in 0..w as usize {
-            let (sx, sy) = map.apply(x as f64, y as f64);
-            let (x0, y0) = (sx.floor() as i64, sy.floor() as i64);
-            if x0 < 0 || y0 < 0 || x0 + 1 >= bw || y0 + 1 >= bh {
-                continue;
+    out.par_chunks_mut(w as usize * 3)
+        .enumerate()
+        .for_each(|(y, row)| {
+            for x in 0..w as usize {
+                let (sx, sy) = map.apply(x as f64, y as f64);
+                let (x0, y0) = (sx.floor() as i64, sy.floor() as i64);
+                if x0 < 0 || y0 < 0 || x0 + 1 >= bw || y0 + 1 >= bh {
+                    continue;
+                }
+                let (fx, fy) = (sx - x0 as f64, sy - y0 as f64);
+                let i = (y0 * bw + x0) as usize * 3;
+                let j = i + bw as usize * 3;
+                for c in 0..3 {
+                    let v = raw[i + c] as f64 * (1.0 - fx) * (1.0 - fy)
+                        + raw[i + 3 + c] as f64 * fx * (1.0 - fy)
+                        + raw[j + c] as f64 * (1.0 - fx) * fy
+                        + raw[j + 3 + c] as f64 * fx * fy;
+                    row[x * 3 + c] = v.round().clamp(0.0, 255.0) as u8;
+                }
             }
-            let (fx, fy) = (sx - x0 as f64, sy - y0 as f64);
-            let i = (y0 * bw + x0) as usize * 3;
-            let j = i + bw as usize * 3;
-            for c in 0..3 {
-                let v = raw[i + c] as f64 * (1.0 - fx) * (1.0 - fy)
-                    + raw[i + 3 + c] as f64 * fx * (1.0 - fy)
-                    + raw[j + c] as f64 * (1.0 - fx) * fy
-                    + raw[j + 3 + c] as f64 * fx * fy;
-                row[x * 3 + c] = v.round().clamp(0.0, 255.0) as u8;
-            }
-        }
-    });
+        });
     out
 }
 
@@ -273,7 +286,15 @@ pub fn extreme3(g: &GrayImage, darkest: bool) -> GrayImage {
 
 /// Boxes `[x, y, w, h]` (pixels) around connected groups of tiles whose count reaches `min`.
 /// `counts` has `tw * th` entries for tiles of `tile` pixels over a picture of `w` x `h`.
-pub fn tile_boxes(counts: &[u32], tw: usize, th: usize, tile: u32, min: u32, w: u32, h: u32) -> Vec<[u32; 4]> {
+pub fn tile_boxes(
+    counts: &[u32],
+    tw: usize,
+    th: usize,
+    tile: u32,
+    min: u32,
+    w: u32,
+    h: u32,
+) -> Vec<[u32; 4]> {
     let mut seen = vec![false; tw * th];
     let mut out = Vec::new();
     for s in 0..tw * th {
@@ -286,7 +307,12 @@ pub fn tile_boxes(counts: &[u32], tw: usize, th: usize, tile: u32, min: u32, w: 
         while let Some(i) = stack.pop() {
             let (x, y) = (i % tw, i / tw);
             (x0, y0, x1, y1) = (x0.min(x), y0.min(y), x1.max(x), y1.max(y));
-            for (nx, ny) in [(x.wrapping_sub(1), y), (x + 1, y), (x, y.wrapping_sub(1)), (x, y + 1)] {
+            for (nx, ny) in [
+                (x.wrapping_sub(1), y),
+                (x + 1, y),
+                (x, y.wrapping_sub(1)),
+                (x, y + 1),
+            ] {
                 if nx < tw && ny < th {
                     let j = ny * tw + nx;
                     if !seen[j] && counts[j] >= min {
@@ -330,7 +356,8 @@ pub(crate) mod testpage {
                 for yy in y..y + 9 {
                     for xx in x..x1 {
                         // letters: vertical strokes with gaps, so blocks have texture
-                        if (pat >> (((xx - x) / 2) % 32)) & 1 == 1 || (yy == y + 4 && pat & 2 == 2) {
+                        if (pat >> (((xx - x) / 2) % 32)) & 1 == 1 || (yy == y + 4 && pat & 2 == 2)
+                        {
                             im.put_pixel(xx, yy, Rgb([30, 28, 32]));
                         }
                     }
@@ -376,7 +403,10 @@ mod tests {
         for (x, y) in [(100.0, 100.0), (800.0, 150.0), (450.0, 1100.0)] {
             let (ex, ey) = truth.apply(x, y);
             let (gx, gy) = r.map.apply(x, y);
-            assert!((ex - gx).abs() < 2.5 && (ey - gy).abs() < 2.5, "({x},{y}): want {ex},{ey} got {gx},{gy}");
+            assert!(
+                (ex - gx).abs() < 2.5 && (ey - gy).abs() < 2.5,
+                "({x},{y}): want {ex},{ey} got {gx},{gy}"
+            );
         }
     }
 

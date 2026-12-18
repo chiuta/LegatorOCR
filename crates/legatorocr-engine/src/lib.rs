@@ -53,8 +53,8 @@ pub mod memcap;
 pub mod merkle;
 pub mod mrz;
 pub mod naming;
-pub mod ocfl;
 pub mod occurrencevote;
+pub mod ocfl;
 pub mod ocrcache;
 pub mod ocrzones;
 pub mod offline;
@@ -79,9 +79,9 @@ pub mod pdftools;
 pub mod plugin;
 pub mod profile;
 pub mod profiles;
-pub mod propagate;
 pub mod project;
 pub mod proofsheet;
+pub mod propagate;
 pub mod provenance;
 pub mod qa;
 pub mod redact;
@@ -1484,9 +1484,13 @@ pub fn write_atomic(path: &Path, data: &[u8]) -> Result<()> {
     // points at.
     if let Ok(meta) = std::fs::metadata(path) {
         if !meta.is_file() {
-            return std::fs::write(path, data).with_context(|| format!("writing {}", path.display()));
+            return std::fs::write(path, data)
+                .with_context(|| format!("writing {}", path.display()));
         }
-        if std::fs::symlink_metadata(path).map(|m| m.file_type().is_symlink()).unwrap_or(false) {
+        if std::fs::symlink_metadata(path)
+            .map(|m| m.file_type().is_symlink())
+            .unwrap_or(false)
+        {
             if let Ok(real) = std::fs::canonicalize(path) {
                 return write_atomic(&real, data);
             }
@@ -1778,11 +1782,17 @@ mod tests {
         let _ = std::fs::remove_file(&link);
         std::os::unix::fs::symlink(&real, &link).unwrap();
         write_atomic(&link, b"new").unwrap();
-        assert!(std::fs::symlink_metadata(&link).unwrap().file_type().is_symlink());
+        assert!(std::fs::symlink_metadata(&link)
+            .unwrap()
+            .file_type()
+            .is_symlink());
         assert_eq!(std::fs::read(&real).unwrap(), b"new");
         write_atomic(Path::new("/dev/null"), b"x").unwrap();
         use std::os::unix::fs::FileTypeExt;
-        assert!(std::fs::metadata("/dev/null").unwrap().file_type().is_char_device());
+        assert!(std::fs::metadata("/dev/null")
+            .unwrap()
+            .file_type()
+            .is_char_device());
         let _ = std::fs::remove_dir_all(&d);
     }
 

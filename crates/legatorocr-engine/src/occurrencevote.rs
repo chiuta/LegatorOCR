@@ -57,7 +57,11 @@ pub fn record(page: usize, words: &[Word]) {
         if w.conf >= SURE {
             *st.sure.entry(c.to_lowercase()).or_default() += 1;
         } else if w.conf >= 0.0 && w.conf < UNSURE {
-            st.unsure.push(Seen { page, raw: c.to_string(), conf: w.conf });
+            st.unsure.push(Seen {
+                page,
+                raw: c.to_string(),
+                conf: w.conf,
+            });
         }
     }
 }
@@ -72,7 +76,14 @@ pub struct Proposal {
     pub seen: Vec<(usize, f32)>,
 }
 
-const PAIRS: [(&str, &str); 6] = [("rn", "m"), ("m", "rn"), ("cl", "d"), ("d", "cl"), ("vv", "w"), ("li", "h")];
+const PAIRS: [(&str, &str); 6] = [
+    ("rn", "m"),
+    ("m", "rn"),
+    ("cl", "d"),
+    ("d", "cl"),
+    ("vv", "w"),
+    ("li", "h"),
+];
 
 /// Forms one edit away in the ways OCR goes wrong: one letter replaced, or a confusion pair.
 fn neighbours(w: &str, sure: &HashMap<String, u32>, min: u32) -> Vec<(String, u32)> {
@@ -80,7 +91,9 @@ fn neighbours(w: &str, sure: &HashMap<String, u32>, min: u32) -> Vec<(String, u3
     let mut out: Vec<(String, u32)> = sure
         .iter()
         .filter(|(k, n)| {
-            **n >= min && k.chars().count() == ch.len() && k.chars().zip(&ch).filter(|(a, b)| a != *b).count() == 1
+            **n >= min
+                && k.chars().count() == ch.len()
+                && k.chars().zip(&ch).filter(|(a, b)| a != *b).count() == 1
         })
         .map(|(k, n)| (k.clone(), *n))
         .collect();
@@ -107,7 +120,9 @@ fn recase(model: &str, lower: &str) -> String {
         lower.to_uppercase()
     } else if first_up {
         let mut c = lower.chars();
-        c.next().map(|f| f.to_uppercase().collect::<String>() + c.as_str()).unwrap_or_default()
+        c.next()
+            .map(|f| f.to_uppercase().collect::<String>() + c.as_str())
+            .unwrap_or_default()
     } else {
         lower.to_string()
     }
@@ -132,10 +147,22 @@ pub fn finish() -> Option<(Vec<Proposal>, usize)> {
         if n.len() != 1 {
             continue;
         }
-        by.insert(s.raw.clone(), Proposal { wrong: s.raw.clone(), right: recase(&s.raw, &n[0].0), support: n[0].1, seen: vec![(s.page, s.conf)] });
+        by.insert(
+            s.raw.clone(),
+            Proposal {
+                wrong: s.raw.clone(),
+                right: recase(&s.raw, &n[0].0),
+                support: n[0].1,
+                seen: vec![(s.page, s.conf)],
+            },
+        );
     }
     let mut v: Vec<Proposal> = by.into_values().filter(|p| p.wrong != p.right).collect();
-    v.sort_by(|a, b| b.support.cmp(&a.support).then_with(|| a.wrong.cmp(&b.wrong)));
+    v.sort_by(|a, b| {
+        b.support
+            .cmp(&a.support)
+            .then_with(|| a.wrong.cmp(&b.wrong))
+    });
     Some((v, st.words))
 }
 
@@ -146,8 +173,22 @@ pub fn to_text(ps: &[Proposal], words: usize) -> String {
         ps.len()
     );
     for p in ps {
-        let seen: Vec<String> = p.seen.iter().take(6).map(|(pg, c)| format!("p.{pg} conf {c:.0}")).collect();
-        s.push_str(&format!("# \"{}\" read confidently {} times; \"{}\" read unsurely: {}{}\n{} => {}\n", p.right.to_lowercase(), p.support, p.wrong, seen.join(", "), if p.seen.len() > 6 { ", ..." } else { "" }, p.wrong, p.right));
+        let seen: Vec<String> = p
+            .seen
+            .iter()
+            .take(6)
+            .map(|(pg, c)| format!("p.{pg} conf {c:.0}"))
+            .collect();
+        s.push_str(&format!(
+            "# \"{}\" read confidently {} times; \"{}\" read unsurely: {}{}\n{} => {}\n",
+            p.right.to_lowercase(),
+            p.support,
+            p.wrong,
+            seen.join(", "),
+            if p.seen.len() > 6 { ", ..." } else { "" },
+            p.wrong,
+            p.right
+        ));
     }
     s
 }
@@ -157,28 +198,74 @@ mod tests {
     use super::*;
 
     fn w(t: &str, conf: f32) -> Word {
-        Word { text: t.into(), x: 0, y: 0, w: 10, h: 10, conf, line: 0 }
+        Word {
+            text: t.into(),
+            x: 0,
+            y: 0,
+            w: 10,
+            h: 10,
+            conf,
+            line: 0,
+        }
     }
 
     // one test: the collector is a process-wide state
     #[test]
     fn unsure_words_are_matched_to_the_books_own_confident_forms() {
         begin();
-        let mut page1 = vec![w("biblioteca", 95.0), w("biblioteca,", 92.0), w("Biblioteca", 90.0), w("modern", 96.0), w("modern", 96.0), w("modern", 96.0)];
-        page1.extend([w("casa", 95.0), w("casa", 95.0), w("casa", 95.0), w("masa", 95.0), w("masa", 95.0), w("masa", 95.0)]);
+        let mut page1 = vec![
+            w("biblioteca", 95.0),
+            w("biblioteca,", 92.0),
+            w("Biblioteca", 90.0),
+            w("modern", 96.0),
+            w("modern", 96.0),
+            w("modern", 96.0),
+        ];
+        page1.extend([
+            w("casa", 95.0),
+            w("casa", 95.0),
+            w("casa", 95.0),
+            w("masa", 95.0),
+            w("masa", 95.0),
+            w("masa", 95.0),
+        ]);
         record(1, &page1);
-        record(2, &[w("bibliofeca", 40.0), w("Bibliofeca.", 35.0), w("modem", 30.0), w("nasa", 20.0), w("Ionescu", 30.0), w("1984", 10.0), w("biblioteca", 50.0)]);
+        record(
+            2,
+            &[
+                w("bibliofeca", 40.0),
+                w("Bibliofeca.", 35.0),
+                w("modem", 30.0),
+                w("nasa", 20.0),
+                w("Ionescu", 30.0),
+                w("1984", 10.0),
+                w("biblioteca", 50.0),
+            ],
+        );
         let (p, n) = finish().expect("on");
         assert!(n >= 14);
         let get = |x: &str| p.iter().find(|q| q.wrong == x).map(|q| q.right.clone());
         assert_eq!(get("bibliofeca").as_deref(), Some("biblioteca"));
-        assert_eq!(get("Bibliofeca").as_deref(), Some("Biblioteca"), "case follows the word as read");
+        assert_eq!(
+            get("Bibliofeca").as_deref(),
+            Some("Biblioteca"),
+            "case follows the word as read"
+        );
         assert_eq!(get("modem").as_deref(), Some("modern"), "rn/m confusion");
         assert_eq!(get("nasa"), None, "two candidates (casa, masa): skipped");
         assert_eq!(get("Ionescu"), None);
-        assert_eq!(get("biblioteca"), None, "a form read confidently elsewhere is not an error");
+        assert_eq!(
+            get("biblioteca"),
+            None,
+            "a form read confidently elsewhere is not an error"
+        );
         let t = to_text(&p, n);
-        assert!(t.contains("bibliofeca => biblioteca\n") && t.lines().filter(|l| !l.starts_with('#')).all(|l| l.contains(" => ")));
+        assert!(
+            t.contains("bibliofeca => biblioteca\n")
+                && t.lines()
+                    .filter(|l| !l.starts_with('#'))
+                    .all(|l| l.contains(" => "))
+        );
         assert!(finish().is_none());
     }
 }

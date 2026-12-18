@@ -15,7 +15,10 @@
 //! sacred names stay abbreviated; letters already Latin pass through unchanged.
 
 fn front(c: Option<char>) -> bool {
-    matches!(c.map(lower), Some('е' | 'и' | 'і' | 'ї' | 'ѣ' | 'ѥ' | 'ѵ' | 'e' | 'i'))
+    matches!(
+        c.map(lower),
+        Some('е' | 'и' | 'і' | 'ї' | 'ѣ' | 'ѥ' | 'ѵ' | 'e' | 'i')
+    )
 }
 
 fn lower(c: char) -> char {
@@ -34,7 +37,13 @@ fn one(c: char, prev: Option<char>, next: Option<char>) -> Option<&'static str> 
         'а' => "a",
         'б' => "b",
         'в' => "v",
-        'г' => if front(next) { "gh" } else { "g" },
+        'г' => {
+            if front(next) {
+                "gh"
+            } else {
+                "g"
+            }
+        }
         'д' => "d",
         'е' | 'є' => "e",
         'ж' => "j",
@@ -42,7 +51,13 @@ fn one(c: char, prev: Option<char>, next: Option<char>) -> Option<&'static str> 
         'з' | 'ꙁ' => "z",
         'и' | 'і' | 'ї' | 'ѵ' => "i",
         'й' => "i",
-        'к' => if front(next) { "ch" } else { "c" },
+        'к' => {
+            if front(next) {
+                "ch"
+            } else {
+                "c"
+            }
+        }
         'л' => "l",
         'м' => "m",
         'н' => "n",
@@ -55,14 +70,44 @@ fn one(c: char, prev: Option<char>, next: Option<char>) -> Option<&'static str> 
         'ф' | 'ѳ' => "f",
         'х' => "h",
         'ц' => "ț",
-        'ч' => if front(next) { "c" } else { "ci" },
-        'џ' => if front(next) { "g" } else { "gi" },
+        'ч' => {
+            if front(next) {
+                "c"
+            } else {
+                "ci"
+            }
+        }
+        'џ' => {
+            if front(next) {
+                "g"
+            } else {
+                "gi"
+            }
+        }
         'ш' => "ș",
         'щ' => "șt",
-        'ъ' | 'ь' => if end { "" } else { "ă" },
+        'ъ' | 'ь' => {
+            if end {
+                ""
+            } else {
+                "ă"
+            }
+        }
         'ы' => "â",
-        'ѫ' => if start { "î" } else { "â" },
-        'ꙟ' | 'ↀ' => if matches!(next.map(lower), Some('б' | 'п' | 'b' | 'p')) { "îm" } else { "în" },
+        'ѫ' => {
+            if start {
+                "î"
+            } else {
+                "â"
+            }
+        }
+        'ꙟ' | 'ↀ' => {
+            if matches!(next.map(lower), Some('б' | 'п' | 'b' | 'p')) {
+                "îm"
+            } else {
+                "în"
+            }
+        }
         'ѣ' => "ea",
         'ю' => "iu",
         'я' | 'ꙗ' | 'ѧ' => "ia",
@@ -83,7 +128,8 @@ pub fn transliterate(s: &str) -> String {
         match one(lower(c), prev, next) {
             Some(l) if c.is_uppercase() => {
                 // "Щ" -> "Șt" in a word, "ȘT" when the word is in capitals
-                let caps = next.is_some_and(|n| n.is_uppercase()) || (!is_letter(next) && prev.is_some_and(|p| p.is_uppercase()));
+                let caps = next.is_some_and(|n| n.is_uppercase())
+                    || (!is_letter(next) && prev.is_some_and(|p| p.is_uppercase()));
                 if caps {
                     out.push_str(&l.to_uppercase());
                 } else {
@@ -110,7 +156,11 @@ pub fn cyrillic_share(s: &str) -> f32 {
             cyr += 1;
         }
     }
-    if all == 0 { 0.0 } else { cyr as f32 / all as f32 }
+    if all == 0 {
+        0.0
+    } else {
+        cyr as f32 / all as f32
+    }
 }
 
 #[cfg(test)]
@@ -143,11 +193,18 @@ mod tests {
 
     #[test]
     fn the_rest_is_kept() {
-        assert_eq!(transliterate("Tom. II, 1847 — паџина 12.\n"), "Tom. II, 1847 — pagina 12.\n");
+        assert_eq!(
+            transliterate("Tom. II, 1847 — паџина 12.\n"),
+            "Tom. II, 1847 — pagina 12.\n"
+        );
         // transition alphabet: Latin and Cyrillic letters in one word
         assert_eq!(transliterate("romѫnesk"), "românesk");
         assert_eq!(transliterate("а\u{0301}"), "a");
         assert_eq!(transliterate(""), "");
-        assert!(cyrillic_share("карте") > 0.99 && cyrillic_share("carte 12") == 0.0 && cyrillic_share("12") == 0.0);
+        assert!(
+            cyrillic_share("карте") > 0.99
+                && cyrillic_share("carte 12") == 0.0
+                && cyrillic_share("12") == 0.0
+        );
     }
 }

@@ -393,7 +393,11 @@ impl PdfWriter {
     /// "Original scan", fitted into the page and centred (it is the picture as it came in, so it is
     /// not aligned with the cleaned page); `doubts` are boxes (x, y from the top, width, height in
     /// points) outlined in the layer "OCR doubts". Ignored for PDF/A-1, which forbids layers.
-    pub fn set_next_view_layers(&mut self, original: Option<image::RgbImage>, doubts: Vec<[f32; 4]>) {
+    pub fn set_next_view_layers(
+        &mut self,
+        original: Option<image::RgbImage>,
+        doubts: Vec<[f32; 4]>,
+    ) {
         self.next_original = original;
         self.next_doubts = doubts;
     }
@@ -690,7 +694,10 @@ impl PdfWriter {
 
     fn finish_page(&mut self, cs: String, xobjects: &str, wpt: f32, hpt: f32) {
         let (mut cs, mut xobjects, mut props) = (cs, xobjects.to_string(), String::new());
-        let (orig, doubts) = (self.next_original.take(), std::mem::take(&mut self.next_doubts));
+        let (orig, doubts) = (
+            self.next_original.take(),
+            std::mem::take(&mut self.next_doubts),
+        );
         if (orig.is_some() || !doubts.is_empty()) && !(self.pdfa && self.pdfa_part == 1) {
             let ids = match self.ocg {
                 Some(i) => i,
@@ -700,7 +707,10 @@ impl PdfWriter {
                     i
                 }
             };
-            props = format!(" /Properties << /LOrig {} 0 R /LDoubt {} 0 R >>", ids[0], ids[1]);
+            props = format!(
+                " /Properties << /LOrig {} 0 R /LDoubt {} 0 R >>",
+                ids[0], ids[1]
+            );
             // in a tagged file everything outside the structure is an artifact
             let tagged = self.tagged.is_some();
             if tagged {
@@ -712,21 +722,46 @@ impl PdfWriter {
                 let (dw, dh) = (iw * k, ih * k);
                 // a second copy of the page must not double the file: 150 dpi is enough to compare
                 let eff = iw * 72.0 / dw.max(1.0);
-                let cap = if self.max_image_dpi > 0 { (self.max_image_dpi as f32).min(150.0) } else { 150.0 };
+                let cap = if self.max_image_dpi > 0 {
+                    (self.max_image_dpi as f32).min(150.0)
+                } else {
+                    150.0
+                };
                 let id = if eff > cap * 1.02 {
                     let s = cap / eff;
-                    let small = image::imageops::resize(&img, ((iw * s).round() as u32).max(1), ((ih * s).round() as u32).max(1), image::imageops::FilterType::Triangle);
+                    let small = image::imageops::resize(
+                        &img,
+                        ((iw * s).round() as u32).max(1),
+                        ((ih * s).round() as u32).max(1),
+                        image::imageops::FilterType::Triangle,
+                    );
                     self.rgb_xobject(&small)
                 } else {
                     self.rgb_xobject(&img)
                 };
                 xobjects.push_str(&format!("/ImO {id} 0 R "));
-                cs.push_str(&format!("/OC /LOrig BDC\nq {dw:.3} 0 0 {dh:.3} {:.3} {:.3} cm /ImO Do Q\nEMC\n", (wpt - dw) / 2.0, (hpt - dh) / 2.0));
+                cs.push_str(&format!(
+                    "/OC /LOrig BDC\nq {dw:.3} 0 0 {dh:.3} {:.3} {:.3} cm /ImO Do Q\nEMC\n",
+                    (wpt - dw) / 2.0,
+                    (hpt - dh) / 2.0
+                ));
             }
             if !doubts.is_empty() {
                 cs.push_str("/OC /LDoubt BDC\nq 0.85 0.1 0.1 RG 0.7 w\n");
-                for b in doubts.iter().filter(|b| b.iter().all(|v| v.is_finite()) && b[2] > 0.0 && b[3] > 0.0 && b[0] < wpt && b[1] < hpt) {
-                    cs.push_str(&format!("{:.2} {:.2} {:.2} {:.2} re S\n", b[0].max(0.0), (hpt - b[1] - b[3]).max(0.0), b[2].min(wpt), b[3].min(hpt)));
+                for b in doubts.iter().filter(|b| {
+                    b.iter().all(|v| v.is_finite())
+                        && b[2] > 0.0
+                        && b[3] > 0.0
+                        && b[0] < wpt
+                        && b[1] < hpt
+                }) {
+                    cs.push_str(&format!(
+                        "{:.2} {:.2} {:.2} {:.2} re S\n",
+                        b[0].max(0.0),
+                        (hpt - b[1] - b[3]).max(0.0),
+                        b[2].min(wpt),
+                        b[3].min(hpt)
+                    ));
                 }
                 cs.push_str("Q\nEMC\n");
             }
@@ -2249,14 +2284,24 @@ mod view_layer_tests {
     fn layers_are_optional_content_hidden_by_default() {
         let mut w = PdfWriter::new(Compress::Flate);
         w.add_page(&page(), &[]); // a page without layers
-        w.set_next_view_layers(Some(image::RgbImage::from_pixel(400, 300, image::Rgb([9, 9, 9]))), vec![[10.0, 20.0, 30.0, 8.0]]);
+        w.set_next_view_layers(
+            Some(image::RgbImage::from_pixel(400, 300, image::Rgb([9, 9, 9]))),
+            vec![[10.0, 20.0, 30.0, 8.0]],
+        );
         w.add_page(&page(), &[]);
         let pdf = w.finish();
         let s = String::from_utf8_lossy(&pdf);
         assert_eq!(s.matches("/Type /OCG").count(), 2);
         assert!(s.contains("/Name (Original scan)") && s.contains("/Name (OCR doubts)"));
-        assert!(s.contains("/OCProperties") && s.contains("/OFF ["), "hidden until turned on");
-        assert_eq!(s.matches("/Properties << /LOrig").count(), 1, "only the page that has layers names them");
+        assert!(
+            s.contains("/OCProperties") && s.contains("/OFF ["),
+            "hidden until turned on"
+        );
+        assert_eq!(
+            s.matches("/Properties << /LOrig").count(),
+            1,
+            "only the page that has layers names them"
+        );
         assert!(s.contains("/ImO "));
     }
 

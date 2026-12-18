@@ -60,10 +60,17 @@ fn prepare(a: &RgbImage, b: &RgbImage, max_shift: u32) -> Option<Pair> {
     for y in 0..h {
         for x in 0..w {
             let (sx, sy) = reg.map.apply(x as f64, y as f64);
-            valid[(y * w + x) as usize] = sx >= 1.0 && sy >= 1.0 && sx < bw_ - 1.0 && sy < bh_ - 1.0;
+            valid[(y * w + x) as usize] =
+                sx >= 1.0 && sy >= 1.0 && sx < bw_ - 1.0 && sy < bh_ - 1.0;
         }
     }
-    Some(Pair { reg, ga, b: bw, gb, valid })
+    Some(Pair {
+        reg,
+        ga,
+        b: bw,
+        gb,
+        valid,
+    })
 }
 
 const TILE: u32 = 32;
@@ -109,10 +116,16 @@ pub fn fuse_copies(a: &RgbImage, b: &RgbImage, max_shift: u32) -> Option<Fusion>
         for y in 0..h {
             for x in 0..w {
                 let i = (y * w + x) as usize;
-                if prev[i] || !p.valid[i] || p.gb.get_pixel(x, y)[0] as i32 - p.ga.get_pixel(x, y)[0] as i32 <= 40 {
+                if prev[i]
+                    || !p.valid[i]
+                    || p.gb.get_pixel(x, y)[0] as i32 - p.ga.get_pixel(x, y)[0] as i32 <= 40
+                {
                     continue;
                 }
-                let near = (y.saturating_sub(1)..=(y + 1).min(h - 1)).any(|yy| (x.saturating_sub(1)..=(x + 1).min(w - 1)).any(|xx| prev[(yy * w + xx) as usize]));
+                let near = (y.saturating_sub(1)..=(y + 1).min(h - 1)).any(|yy| {
+                    (x.saturating_sub(1)..=(x + 1).min(w - 1))
+                        .any(|xx| prev[(yy * w + xx) as usize])
+                });
                 if near {
                     take[i] = true;
                 }
@@ -192,10 +205,18 @@ pub fn collate(a: &RgbImage, b: &RgbImage, max_shift: u32) -> Option<Collation> 
                     }
                 }
             }
-            Difference { bbox: bb, only_a_px: na, only_b_px: nb }
+            Difference {
+                bbox: bb,
+                only_a_px: na,
+                only_b_px: nb,
+            }
         })
         .collect();
-    Some(Collation { overlay, reg: p.reg, differences })
+    Some(Collation {
+        overlay,
+        reg: p.reg,
+        differences,
+    })
 }
 
 #[cfg(test)]
@@ -206,7 +227,9 @@ mod tests {
 
     fn shifted(a: &RgbImage, dx: f64, dy: f64) -> RgbImage {
         // a(x) = b(x + d)
-        let inv = Affine { a: [1.0, 0.0, -dx, 0.0, 1.0, -dy] };
+        let inv = Affine {
+            a: [1.0, 0.0, -dx, 0.0, 1.0, -dy],
+        };
         warp_rgb(a, &inv, a.width(), a.height(), Rgb([236, 232, 222]))
     }
 
@@ -246,7 +269,13 @@ mod tests {
         let mut a = clean.clone();
         blot(&mut a, 200, 500, 200, 60, [236, 232, 222]); // a torn-away patch
         let f = fuse_copies(&a, &clean, 40).expect("fused");
-        assert!(f.check.iter().any(|b| b[0] <= 260 && b[0] + b[2] >= 340 && b[1] <= 520 && b[1] + b[3] >= 540), "{:?}", f.check);
+        assert!(
+            f.check
+                .iter()
+                .any(|b| b[0] <= 260 && b[0] + b[2] >= 340 && b[1] <= 520 && b[1] + b[3] >= 540),
+            "{:?}",
+            f.check
+        );
         // and A was not darkened there
         assert_eq!(f.image.get_pixel(300, 530), a.get_pixel(300, 530));
     }
@@ -261,7 +290,13 @@ mod tests {
         let c = collate(&a, &b, 40).expect("collated");
         assert!(!c.differences.is_empty());
         for d in &c.differences {
-            assert!(d.bbox[0] + d.bbox[2] > 380 && d.bbox[0] < 520 && d.bbox[1] + d.bbox[3] > 280 && d.bbox[1] < 360, "stray difference {d:?}");
+            assert!(
+                d.bbox[0] + d.bbox[2] > 380
+                    && d.bbox[0] < 520
+                    && d.bbox[1] + d.bbox[3] > 280
+                    && d.bbox[1] < 360,
+                "stray difference {d:?}"
+            );
         }
         let same = collate(&a, &shifted(&a, 3.0, 3.0), 40).expect("collated");
         assert!(same.differences.is_empty(), "{:?}", same.differences);

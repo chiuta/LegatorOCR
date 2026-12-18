@@ -31,8 +31,17 @@ pub fn doubt_boxes(words: &[Word], dpi: u32) -> Vec<[f32; 4]> {
     let k = 72.0 / dpi.clamp(36, 2400) as f32;
     words
         .iter()
-        .filter(|w| w.conf >= 0.0 && w.conf < DOUBT_BELOW && !w.text.trim().is_empty() && w.w > 0 && w.h > 0)
-        .map(|w| [w.x as f32 * k - 1.0, w.y as f32 * k - 1.0, w.w as f32 * k + 2.0, w.h as f32 * k + 2.0])
+        .filter(|w| {
+            w.conf >= 0.0 && w.conf < DOUBT_BELOW && !w.text.trim().is_empty() && w.w > 0 && w.h > 0
+        })
+        .map(|w| {
+            [
+                w.x as f32 * k - 1.0,
+                w.y as f32 * k - 1.0,
+                w.w as f32 * k + 2.0,
+                w.h as f32 * k + 2.0,
+            ]
+        })
         .collect()
 }
 
@@ -42,7 +51,15 @@ mod tests {
 
     #[test]
     fn only_unsure_words_get_a_box() {
-        let w = |conf: f32| Word { text: "x".into(), x: 300, y: 600, w: 150, h: 30, conf, line: 0 };
+        let w = |conf: f32| Word {
+            text: "x".into(),
+            x: 300,
+            y: 600,
+            w: 150,
+            h: 30,
+            conf,
+            line: 0,
+        };
         let b = doubt_boxes(&[w(95.0), w(40.0), w(-1.0)], 300);
         assert_eq!(b, vec![[71.0, 143.0, 38.0, 9.2]]);
     }

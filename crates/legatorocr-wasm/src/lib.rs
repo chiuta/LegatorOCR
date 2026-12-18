@@ -162,15 +162,23 @@ mod tests {
         assert!(lgr_alloc(usize::MAX / 2).is_null());
         // bytes that are no picture at all
         let junk = [0x42u8; 64];
-        assert_eq!(unsafe { lgr_process(junk.as_ptr(), junk.len(), 2, 300) }, -1);
+        assert_eq!(
+            unsafe { lgr_process(junk.as_ptr(), junk.len(), 2, 300) },
+            -1
+        );
     }
 
     #[test]
     fn hostile_dpi_and_tiny_pictures_do_not_panic() {
         for (w, h) in [(1u32, 1u32), (2, 700), (700, 2)] {
-            let img = image::DynamicImage::ImageLuma8(image::GrayImage::from_pixel(w, h, image::Luma([200])));
+            let img = image::DynamicImage::ImageLuma8(image::GrayImage::from_pixel(
+                w,
+                h,
+                image::Luma([200]),
+            ));
             let mut png = Vec::new();
-            img.write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png).unwrap();
+            img.write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png)
+                .unwrap();
             for dpi in [1u32, 72, 100_000, u32::MAX] {
                 for mode in 0..6u32 {
                     let _ = unsafe { lgr_process(png.as_ptr(), png.len(), mode, dpi) };

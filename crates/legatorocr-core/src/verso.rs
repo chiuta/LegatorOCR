@@ -54,10 +54,18 @@ fn maps(side: &GrayImage, other: &GrayImage, paper_s: i32, paper_o: i32) -> (Vec
         .iter()
         .map(|v| {
             let d = paper_s - *v as i32;
-            if (0..=60).contains(&d) { d as i16 } else { 0 }
+            if (0..=60).contains(&d) {
+                d as i16
+            } else {
+                0
+            }
         })
         .collect();
-    let mut ink: Vec<i16> = other.as_raw().iter().map(|v| (paper_o - *v as i32).clamp(0, 255) as i16).collect();
+    let mut ink: Vec<i16> = other
+        .as_raw()
+        .iter()
+        .map(|v| (paper_o - *v as i32).clamp(0, 255) as i16)
+        .collect();
     for v in [&mut faint, &mut ink] {
         let m = (v.iter().map(|x| *x as i64).sum::<i64>() / v.len().max(1) as i64) as i16;
         v.iter_mut().for_each(|x| *x -= m);
@@ -87,12 +95,21 @@ fn box3(g: &GrayImage) -> GrayImage {
 /// least-squares factor between the other side's darkness and this side's faint darkening, over
 /// the pixels that are not this side's own ink. Fitted to the same blurred map that `lift` adds
 /// back, so the correction is the best one for that map whatever the paper's real blur is.
-fn strength(side: &GrayImage, other: &GrayImage, paper_s: i32, paper_o: i32, at: impl Fn(u32, u32) -> Option<(u32, u32)>) -> f32 {
+fn strength(
+    side: &GrayImage,
+    other: &GrayImage,
+    paper_s: i32,
+    paper_o: i32,
+    at: impl Fn(u32, u32) -> Option<(u32, u32)>,
+) -> f32 {
     let (mut sxy, mut sxx, mut n) = (0f64, 0f64, 0u32);
     for y in (0..side.height()).step_by(2) {
         for x in (0..side.width()).step_by(2) {
             let Some((ox, oy)) = at(x, y) else { continue };
-            let (ds, d_o) = (paper_s - side.get_pixel(x, y)[0] as i32, paper_o - other.get_pixel(ox, oy)[0] as i32);
+            let (ds, d_o) = (
+                paper_s - side.get_pixel(x, y)[0] as i32,
+                paper_o - other.get_pixel(ox, oy)[0] as i32,
+            );
             if d_o > 20 && ds < 60 {
                 sxy += ds.max(0) as f64 * d_o as f64;
                 sxx += d_o as f64 * d_o as f64;
@@ -104,10 +121,20 @@ fn strength(side: &GrayImage, other: &GrayImage, paper_s: i32, paper_o: i32, at:
         return 0.0;
     }
     let k = (sxy / sxx) as f32;
-    if k < 0.02 { 0.0 } else { k.min(0.6) }
+    if k < 0.02 {
+        0.0
+    } else {
+        k.min(0.6)
+    }
 }
 
-fn lift(side: &RgbImage, other_blur: &GrayImage, paper_o: i32, k: f32, at: impl Fn(u32, u32) -> Option<(u32, u32)>) -> RgbImage {
+fn lift(
+    side: &RgbImage,
+    other_blur: &GrayImage,
+    paper_o: i32,
+    k: f32,
+    at: impl Fn(u32, u32) -> Option<(u32, u32)>,
+) -> RgbImage {
     let paper = estimate_background(side);
     let mut out = side.clone();
     if k <= 0.0 {
@@ -115,7 +142,8 @@ fn lift(side: &RgbImage, other_blur: &GrayImage, paper_o: i32, k: f32, at: impl 
     }
     for (x, y, p) in out.enumerate_pixels_mut() {
         let Some((ox, oy)) = at(x, y) else { continue };
-        let add = (k * (paper_o - other_blur.get_pixel(ox, oy)[0] as i32).max(0) as f32).round() as i32;
+        let add =
+            (k * (paper_o - other_blur.get_pixel(ox, oy)[0] as i32).max(0) as f32).round() as i32;
         if add == 0 {
             continue;
         }
@@ -133,13 +161,27 @@ fn lift(side: &RgbImage, other_blur: &GrayImage, paper_o: i32, k: f32, at: impl 
 pub fn clean_pair(recto: &RgbImage, verso: &RgbImage, max_shift: u32) -> Option<VersoClean> {
     let (w, h) = recto.dimensions();
     let (vw, vh) = verso.dimensions();
-    if w < 64 || h < 64 || (w as i64 - vw as i64).abs() * 10 > w as i64 || (h as i64 - vh as i64).abs() * 10 > h as i64 {
+    if w < 64
+        || h < 64
+        || (w as i64 - vw as i64).abs() * 10 > w as i64
+        || (h as i64 - vh as i64).abs() * 10 > h as i64
+    {
         return None;
     }
-    let (paper_r, paper_v) = (luma(estimate_background(recto)), luma(estimate_background(verso)));
+    let (paper_r, paper_v) = (
+        luma(estimate_background(recto)),
+        luma(estimate_background(verso)),
+    );
     let gr = gray_of(recto);
     // the mirrored verso on the recto's canvas (same top-left corner)
-    let vm_rgb = crate::transform::crop_pad(&imageops::flip_horizontal(verso), (vw as i64 - w as i64).max(0), 0, w, h, estimate_background(verso));
+    let vm_rgb = crate::transform::crop_pad(
+        &imageops::flip_horizontal(verso),
+        (vw as i64 - w as i64).max(0),
+        0,
+        w,
+        h,
+        estimate_background(verso),
+    );
     let gvm = gray_of(&vm_rgb);
     // coarse search on a reduced copy, then a finer one
     let f = (w / 300).max(1);
@@ -199,7 +241,13 @@ pub fn clean_pair(recto: &RgbImage, verso: &RgbImage, max_shift: u32) -> Option<
         }
         o
     };
-    Some(VersoClean { recto: recto_out, verso: verso_out, shift: (sx, sy), strength_recto: k_r, strength_verso: k_v })
+    Some(VersoClean {
+        recto: recto_out,
+        verso: verso_out,
+        shift: (sx, sy),
+        strength_recto: k_r,
+        strength_verso: k_v,
+    })
 }
 
 #[cfg(test)]
@@ -230,7 +278,12 @@ mod tests {
     }
     fn err(a: &RgbImage, b: &RgbImage) -> f64 {
         let (ga, gb) = (gray_of(a), gray_of(b));
-        ga.as_raw().iter().zip(gb.as_raw()).map(|(x, y)| (*x as f64 - *y as f64).abs()).sum::<f64>() / ga.as_raw().len() as f64
+        ga.as_raw()
+            .iter()
+            .zip(gb.as_raw())
+            .map(|(x, y)| (*x as f64 - *y as f64).abs())
+            .sum::<f64>()
+            / ga.as_raw().len() as f64
     }
 
     #[test]
@@ -238,13 +291,30 @@ mod tests {
         let (r0, v0) = (page(600, 800, 11), page(600, 800, 12));
         let r = show(&r0, &v0, 0.18, 5, -3);
         // the verso sees the recto mirrored with the mirrored shift
-        let v = imageops::flip_horizontal(&show(&imageops::flip_horizontal(&v0), &imageops::flip_horizontal(&r0), 0.18, -5, 3));
+        let v = imageops::flip_horizontal(&show(
+            &imageops::flip_horizontal(&v0),
+            &imageops::flip_horizontal(&r0),
+            0.18,
+            -5,
+            3,
+        ));
         let before = err(&r, &r0);
         let c = clean_pair(&r, &v, 24).expect("pair");
-        assert!((c.shift.0 - 5).abs() <= 1 && (c.shift.1 + 3).abs() <= 1, "{:?}", c.shift);
-        assert!((c.strength_recto - 0.18).abs() < 0.06, "{}", c.strength_recto);
+        assert!(
+            (c.shift.0 - 5).abs() <= 1 && (c.shift.1 + 3).abs() <= 1,
+            "{:?}",
+            c.shift
+        );
+        assert!(
+            (c.strength_recto - 0.18).abs() < 0.06,
+            "{}",
+            c.strength_recto
+        );
         let after = err(&c.recto, &r0);
-        assert!(after < before * 0.35, "recto error {before:.2} -> {after:.2}");
+        assert!(
+            after < before * 0.35,
+            "recto error {before:.2} -> {after:.2}"
+        );
         assert!(err(&c.verso, &v0) < err(&v, &v0) * 0.5);
     }
 

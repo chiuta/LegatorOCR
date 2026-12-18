@@ -70,14 +70,21 @@ pub const CROP_MARGIN: u32 = 6;
 
 fn write_crop(dir: &Path, pg: &Page, id: &str, b: [u32; 4]) -> Option<(String, String)> {
     let (w, h) = (pg.image.width(), pg.image.height());
-    let (x0, y0) = (b[0].saturating_sub(CROP_MARGIN), b[1].saturating_sub(CROP_MARGIN));
+    let (x0, y0) = (
+        b[0].saturating_sub(CROP_MARGIN),
+        b[1].saturating_sub(CROP_MARGIN),
+    );
     let (x1, y1) = ((b[2] + CROP_MARGIN).min(w), (b[3] + CROP_MARGIN).min(h));
     if x1 <= x0 || y1 <= y0 {
         return None;
     }
     let crop = pg.image.to_dynamic().crop_imm(x0, y0, x1 - x0, y1 - y0);
     let mut bytes = Vec::new();
-    crop.write_to(&mut std::io::Cursor::new(&mut bytes), image::ImageFormat::Png).ok()?;
+    crop.write_to(
+        &mut std::io::Cursor::new(&mut bytes),
+        image::ImageFormat::Png,
+    )
+    .ok()?;
     let name = format!("{id}.png");
     std::fs::write(dir.join(&name), &bytes).ok()?;
     Some((name, sha256_hex(&bytes)))
@@ -129,7 +136,12 @@ pub fn record(sheet: usize, source: &Path, page: usize, pg: &Page, words: &[Word
             if para.text.trim().is_empty() {
                 return None;
             }
-            let b = [para.x0.min(pw), para.y0.min(ph), para.x1.min(pw), para.y1.min(ph)];
+            let b = [
+                para.x0.min(pw),
+                para.y0.min(ph),
+                para.x1.min(pw),
+                para.y1.min(ph),
+            ];
             write_crop(dir, pg, &passage_id(&sha, b), b)
         })
         .collect();

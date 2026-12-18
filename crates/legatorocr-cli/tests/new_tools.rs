@@ -16,11 +16,18 @@ fn dir(name: &str) -> PathBuf {
 }
 
 fn run(d: &PathBuf, args: &[&str]) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_legatorocr")).current_dir(d).args(args).output().unwrap()
+    Command::new(env!("CARGO_BIN_EXE_legatorocr"))
+        .current_dir(d)
+        .args(args)
+        .output()
+        .unwrap()
 }
 
 fn ok(o: &Output) -> (String, String) {
-    let (out, err) = (String::from_utf8_lossy(&o.stdout).into_owned(), String::from_utf8_lossy(&o.stderr).into_owned());
+    let (out, err) = (
+        String::from_utf8_lossy(&o.stdout).into_owned(),
+        String::from_utf8_lossy(&o.stderr).into_owned(),
+    );
     assert!(o.status.success(), "stdout: {out}\nstderr: {err}");
     (out, err)
 }
@@ -76,26 +83,60 @@ fn table_profile_is_made_and_applied() {
     }
     t.save(d.join("sheet.png")).unwrap();
     let (out, _) = ok(&run(&d, &["sheet.png", "--table-profile-make", "rig.txt"]));
-    assert!(out.contains("210x297 mm") && out.contains("no lens correction"), "{out}");
+    assert!(
+        out.contains("210x297 mm") && out.contains("no lens correction"),
+        "{out}"
+    );
     let prof = std::fs::read_to_string(d.join("rig.txt")).unwrap();
     assert!(prof.contains("schema = legatorocr.table-profile/1"));
     // 420 px for 210 mm = 50.8 dpi
-    let dpi: f32 = prof.lines().find_map(|l| l.strip_prefix("dpi = ")).unwrap().parse().unwrap();
+    let dpi: f32 = prof
+        .lines()
+        .find_map(|l| l.strip_prefix("dpi = "))
+        .unwrap()
+        .parse()
+        .unwrap();
     assert!((dpi - 50.8).abs() < 1.0, "{dpi}");
-    let (out, _) = ok(&run(&d, &["sheet.png", "--table-apply", "rig.txt", "-o", "flat"]));
+    let (out, _) = ok(&run(
+        &d,
+        &["sheet.png", "--table-apply", "rig.txt", "-o", "flat"],
+    ));
     assert!(out.contains("flat") && out.contains("51 dpi"), "{out}");
     let flat = image::open(d.join("flat/sheet.png")).unwrap().to_rgb8();
     // evenly lit now: the sheet's left and right parts are equally bright (they differed by ~30)
     let (cx, cy) = (flat.width() / 2, flat.height() / 2);
-    let (l, r) = (flat.get_pixel(cx - 150, cy)[0] as i32, flat.get_pixel(cx + 150, cy)[0] as i32);
+    let (l, r) = (
+        flat.get_pixel(cx - 150, cy)[0] as i32,
+        flat.get_pixel(cx + 150, cy)[0] as i32,
+    );
     assert!((l - r).abs() <= 6, "left {l}, right {r}");
     // a picture of another shape is refused; a broken profile is refused
     RgbImage::new(300, 300).save(d.join("other.png")).unwrap();
-    assert!(!run(&d, &["other.png", "--table-apply", "rig.txt", "-o", "flat"]).status.success());
+    assert!(
+        !run(&d, &["other.png", "--table-apply", "rig.txt", "-o", "flat"])
+            .status
+            .success()
+    );
     std::fs::write(d.join("bad.txt"), "hello").unwrap();
-    assert!(!run(&d, &["sheet.png", "--table-apply", "bad.txt", "-o", "flat"]).status.success());
+    assert!(
+        !run(&d, &["sheet.png", "--table-apply", "bad.txt", "-o", "flat"])
+            .status
+            .success()
+    );
     // two tools in one run are refused
-    assert!(!run(&d, &["sheet.png", "--table-apply", "rig.txt", "--split-inks", "-o", "flat"]).status.success());
+    assert!(!run(
+        &d,
+        &[
+            "sheet.png",
+            "--table-apply",
+            "rig.txt",
+            "--split-inks",
+            "-o",
+            "flat"
+        ]
+    )
+    .status
+    .success());
     let _ = std::fs::remove_dir_all(&d);
 }
 
@@ -115,14 +156,28 @@ fn thread_dewarp_straightens_and_reports_pages_without_a_thread() {
     }
     bent.save(d.join("bent.png")).unwrap();
     page(900, 700, 8).save(d.join("plain.png")).unwrap();
-    let o = run(&d, &["bent.png", "plain.png", "--thread-dewarp", "-o", "out"]);
+    let o = run(
+        &d,
+        &["bent.png", "plain.png", "--thread-dewarp", "-o", "out"],
+    );
     let (out, err) = ok(&o);
     assert!(out.contains("1 thread(s), straightened"), "{out}");
     assert!(err.contains("plain.png: no thread found"), "{err}");
-    assert_eq!(image::open(d.join("out/plain.png")).unwrap().to_rgb8(), page(900, 700, 8));
-    assert_eq!(image::open(d.join("out/bent.png")).unwrap().to_rgb8().dimensions(), (900, 700));
+    assert_eq!(
+        image::open(d.join("out/plain.png")).unwrap().to_rgb8(),
+        page(900, 700, 8)
+    );
+    assert_eq!(
+        image::open(d.join("out/bent.png"))
+            .unwrap()
+            .to_rgb8()
+            .dimensions(),
+        (900, 700)
+    );
     // writing over the inputs is refused
-    assert!(!run(&d, &["bent.png", "--thread-dewarp", "-o", "."]).status.success());
+    assert!(!run(&d, &["bent.png", "--thread-dewarp", "-o", "."])
+        .status
+        .success());
     let _ = std::fs::remove_dir_all(&d);
 }
 
@@ -133,17 +188,27 @@ fn inks_are_split_into_two_pictures() {
     for y in 300..340 {
         for x in 150..450 {
             let q = p.get_pixel_mut(x, y);
-            *q = Rgb([(q[0] as u32 * 60 / 255) as u8, (q[1] as u32 * 80 / 255) as u8, (q[2] as u32 * 200 / 255) as u8]);
+            *q = Rgb([
+                (q[0] as u32 * 60 / 255) as u8,
+                (q[1] as u32 * 80 / 255) as u8,
+                (q[2] as u32 * 200 / 255) as u8,
+            ]);
         }
     }
     p.save(d.join("doc.png")).unwrap();
     let (out, _) = ok(&run(&d, &["doc.png", "--split-inks", "-o", "out"]));
     assert!(out.contains("blue") && out.contains("1 area(s)"), "{out}");
-    let (print, ink) = (image::open(d.join("out/doc.print.png")).unwrap().to_rgb8(), image::open(d.join("out/doc.ink.png")).unwrap().to_rgb8());
+    let (print, ink) = (
+        image::open(d.join("out/doc.print.png")).unwrap().to_rgb8(),
+        image::open(d.join("out/doc.ink.png")).unwrap().to_rgb8(),
+    );
     assert_eq!(*ink.get_pixel(20, 20), Rgb([255, 255, 255]));
     assert!(ink.get_pixel(160, 305)[2] > 100 && ink.get_pixel(160, 305)[0] < 100);
     let q = print.get_pixel(152, 302);
-    assert!(q[2] as i32 - q[0] as i32 <= 25, "the stamp's blue is gone from the print picture: {q:?}");
+    assert!(
+        q[2] as i32 - q[0] as i32 <= 25,
+        "the stamp's blue is gone from the print picture: {q:?}"
+    );
     let _ = std::fs::remove_dir_all(&d);
 }
 
@@ -165,12 +230,39 @@ fn verso_clean_takes_pairs() {
     };
     through(&r0, &v0).save(d.join("r.png")).unwrap();
     through(&v0, &r0).save(d.join("v.png")).unwrap();
-    let (out, _) = ok(&run(&d, &["r.png", "v.png", "--verso-clean", "--pair-max-shift", "16", "-o", "out"]));
-    assert!(out.contains("show-through") && out.contains("% on the recto"), "{out}");
+    let (out, _) = ok(&run(
+        &d,
+        &[
+            "r.png",
+            "v.png",
+            "--verso-clean",
+            "--pair-max-shift",
+            "16",
+            "-o",
+            "out",
+        ],
+    ));
+    assert!(
+        out.contains("show-through") && out.contains("% on the recto"),
+        "{out}"
+    );
     let cleaned = image::open(d.join("out/r.png")).unwrap().to_rgb8();
-    let err = |a: &RgbImage| a.pixels().zip(r0.pixels()).map(|(p, q)| (p[0] as i64 - q[0] as i64).abs()).sum::<i64>();
-    assert!(err(&cleaned) * 2 < err(&through(&r0, &v0)), "show-through at least halved");
-    assert!(!run(&d, &["r.png", "--verso-clean", "-o", "out"]).status.success(), "an odd number of pictures is refused");
+    let err = |a: &RgbImage| {
+        a.pixels()
+            .zip(r0.pixels())
+            .map(|(p, q)| (p[0] as i64 - q[0] as i64).abs())
+            .sum::<i64>()
+    };
+    assert!(
+        err(&cleaned) * 2 < err(&through(&r0, &v0)),
+        "show-through at least halved"
+    );
+    assert!(
+        !run(&d, &["r.png", "--verso-clean", "-o", "out"])
+            .status
+            .success(),
+        "an odd number of pictures is refused"
+    );
     let _ = std::fs::remove_dir_all(&d);
 }
 
@@ -187,7 +279,10 @@ fn copies_are_fused_and_collated() {
     let fused = image::open(d.join("fused.png")).unwrap().to_rgb8();
     assert!(fused.get_pixel(305, 405)[0] > 200, "the stain is gone");
     let (out, _) = ok(&run(&d, &["a.png", "b.png", "--collate", "diff.png"]));
-    assert!(out.contains("1 region(s) differ") && out.contains("px only in A"), "{out}");
+    assert!(
+        out.contains("1 region(s) differ") && out.contains("px only in A"),
+        "{out}"
+    );
     let diff = image::open(d.join("diff.png")).unwrap().to_rgb8();
     let p = diff.get_pixel(305, 405);
     assert!(p[0] > 180 && p[1] < 60, "ink only in A is red: {p:?}");
@@ -216,7 +311,25 @@ fn hand_corrections_are_propagated_into_a_new_project() {
         page(200, 300, i).save(d.join(format!("p{i}.png"))).unwrap();
     }
     // sheets 1 and 3 (the odd group) corrected by hand
-    let o = run(&d, &["p0.png", "p1.png", "p2.png", "p3.png", "p4.png", "p5.png", "--dpi", "100", "--format", "png", "-o", "imgs", "--save-project", "in.lgr"]);
+    let o = run(
+        &d,
+        &[
+            "p0.png",
+            "p1.png",
+            "p2.png",
+            "p3.png",
+            "p4.png",
+            "p5.png",
+            "--dpi",
+            "100",
+            "--format",
+            "png",
+            "-o",
+            "imgs",
+            "--save-project",
+            "in.lgr",
+        ],
+    );
     ok(&o);
     let text = std::fs::read_to_string(d.join("in.lgr")).unwrap();
     let mut out = String::new();
@@ -228,13 +341,28 @@ fn hand_corrections_are_propagated_into_a_new_project() {
         }
     }
     std::fs::write(d.join("in.lgr"), &out).unwrap();
-    let o = run(&d, &["--project", "in.lgr", "--propagate-examples", "out.lgr"]);
+    let o = run(
+        &d,
+        &["--project", "in.lgr", "--propagate-examples", "out.lgr"],
+    );
     let (so, _) = ok(&o);
-    assert!(so.contains("2 examples agree") && so.contains("sheet 5"), "{so}\n--- project was:\n{out}");
+    assert!(
+        so.contains("2 examples agree") && so.contains("sheet 5"),
+        "{so}\n--- project was:\n{out}"
+    );
     let new = std::fs::read_to_string(d.join("out.lgr")).unwrap();
     assert_eq!(new.matches("\nadjust = 0,-8,0,0").count(), 3, "{new}");
-    assert_eq!(std::fs::read_to_string(d.join("in.lgr")).unwrap(), out, "the source project is not changed");
-    assert!(!run(&d, &["--project", "in.lgr", "--propagate-examples", "in.lgr"]).status.success());
+    assert_eq!(
+        std::fs::read_to_string(d.join("in.lgr")).unwrap(),
+        out,
+        "the source project is not changed"
+    );
+    assert!(!run(
+        &d,
+        &["--project", "in.lgr", "--propagate-examples", "in.lgr"]
+    )
+    .status
+    .success());
     let _ = std::fs::remove_dir_all(&d);
 }
 
@@ -243,10 +371,22 @@ fn report_options_say_what_they_need() {
     let d = dir("needs");
     page(300, 400, 1).save(d.join("a.png")).unwrap();
     for (args, want) in [
-        (vec!["a.png", "--format", "none", "--collation-report", "c.txt"], "need --ocr"),
-        (vec!["a.png", "--format", "none", "--vote-occurrences", "v.txt"], "need --ocr"),
-        (vec!["a.png", "--format", "none", "--passages-crops", "crops"], "needs --passages-jsonl"),
-        (vec!["a.png", "--format", "none", "--pdf-layers"], "needs --pdf"),
+        (
+            vec!["a.png", "--format", "none", "--collation-report", "c.txt"],
+            "need --ocr",
+        ),
+        (
+            vec!["a.png", "--format", "none", "--vote-occurrences", "v.txt"],
+            "need --ocr",
+        ),
+        (
+            vec!["a.png", "--format", "none", "--passages-crops", "crops"],
+            "needs --passages-jsonl",
+        ),
+        (
+            vec!["a.png", "--format", "none", "--pdf-layers"],
+            "needs --pdf",
+        ),
     ] {
         let o = run(&d, &args);
         let err = String::from_utf8_lossy(&o.stderr);
@@ -260,13 +400,37 @@ fn report_options_say_what_they_need() {
 fn reports_and_layers_are_written_by_a_real_run() {
     let d = dir("real");
     page(600, 800, 3).save(d.join("a.png")).unwrap();
-    let o = run(&d, &[
-        "a.png", "--dpi", "150", "--format", "none", "--ocr", "--engine", "native", "--pdf", "o.pdf", "--pdf-layers", "--collation-report", "c.txt",
-        "--vote-occurrences", "v.txt", "--passages-jsonl", "p.jsonl", "--passages-crops", "crops",
-    ]);
+    let o = run(
+        &d,
+        &[
+            "a.png",
+            "--dpi",
+            "150",
+            "--format",
+            "none",
+            "--ocr",
+            "--engine",
+            "native",
+            "--pdf",
+            "o.pdf",
+            "--pdf-layers",
+            "--collation-report",
+            "c.txt",
+            "--vote-occurrences",
+            "v.txt",
+            "--passages-jsonl",
+            "p.jsonl",
+            "--passages-crops",
+            "crops",
+        ],
+    );
     ok(&o);
-    assert!(std::fs::read_to_string(d.join("c.txt")).unwrap().starts_with("Collation report: 1 page(s)"));
-    assert!(std::fs::read_to_string(d.join("v.txt")).unwrap().starts_with("# Proposals from --vote-occurrences"));
+    assert!(std::fs::read_to_string(d.join("c.txt"))
+        .unwrap()
+        .starts_with("Collation report: 1 page(s)"));
+    assert!(std::fs::read_to_string(d.join("v.txt"))
+        .unwrap()
+        .starts_with("# Proposals from --vote-occurrences"));
     assert!(d.join("crops").is_dir());
     let pdf = std::fs::read(d.join("o.pdf")).unwrap();
     let s = String::from_utf8_lossy(&pdf);
@@ -289,7 +453,32 @@ fn huge_pair_max_shift_is_capped_and_finishes() {
     let p = d.join("a.png");
     page(128, 160, 3).save(&p).unwrap();
     let start = std::time::Instant::now();
-    let _ = run(&d, &["--fuse-copies", "o.png", "a.png", "a.png", "--pair-max-shift", "4294967295"]);
-    let _ = run(&d, &["--verso-clean", "a.png", "a.png", "-o", "vo", "--pair-max-shift", "4294967295"]);
-    assert!(start.elapsed().as_secs() < 150, "took {:?}", start.elapsed());
+    let _ = run(
+        &d,
+        &[
+            "--fuse-copies",
+            "o.png",
+            "a.png",
+            "a.png",
+            "--pair-max-shift",
+            "4294967295",
+        ],
+    );
+    let _ = run(
+        &d,
+        &[
+            "--verso-clean",
+            "a.png",
+            "a.png",
+            "-o",
+            "vo",
+            "--pair-max-shift",
+            "4294967295",
+        ],
+    );
+    assert!(
+        start.elapsed().as_secs() < 150,
+        "took {:?}",
+        start.elapsed()
+    );
 }

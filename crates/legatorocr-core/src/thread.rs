@@ -118,13 +118,18 @@ pub fn find_threads(img: &RgbImage, max: usize) -> Vec<Thread> {
     for y in K as usize..h.saturating_sub(K as usize) {
         for x in 0..w {
             let c = raw[y * w + x] as i32;
-            let (up, dn) = (raw[(y - K as usize) * w + x] as i32, raw[(y + K as usize) * w + x] as i32);
+            let (up, dn) = (
+                raw[(y - K as usize) * w + x] as i32,
+                raw[(y + K as usize) * w + x] as i32,
+            );
             resp[y * w + x] = (up.min(dn) - c).max(0);
         }
     }
     let mut out = Vec::new();
     for _ in 0..max.min(2) {
-        let Some((path, x0, x1, cov)) = find_one(&resp, w, h) else { break };
+        let Some((path, x0, x1, cov)) = find_one(&resp, w, h) else {
+            break;
+        };
         // smooth, then sample about 40 points
         let sm = |x: usize| {
             let (a, b) = (x.saturating_sub(4).max(x0), (x + 4).min(x1));
@@ -133,7 +138,12 @@ pub fn find_threads(img: &RgbImage, max: usize) -> Vec<Thread> {
         let step = ((x1 - x0) / 40).max(1);
         let mut pts: Vec<(f32, f32)> = (x0..=x1)
             .step_by(step)
-            .map(|x| (((x as f32 + 0.5) * f as f32) / iw as f32, ((sm(x) + 0.5) * f as f32) / ih as f32))
+            .map(|x| {
+                (
+                    ((x as f32 + 0.5) * f as f32) / iw as f32,
+                    ((sm(x) + 0.5) * f as f32) / ih as f32,
+                )
+            })
             .collect();
         if let Some(l) = pts.last() {
             let e = ((x1 as f32 + 0.5) * f as f32) / iw as f32;
@@ -147,7 +157,11 @@ pub fn find_threads(img: &RgbImage, max: usize) -> Vec<Thread> {
                 resp[y * w + x] = 0;
             }
         }
-        out.push(Thread { points: pts, coverage: cov, half_width_px: (K as u32 + 1) * f });
+        out.push(Thread {
+            points: pts,
+            coverage: cov,
+            half_width_px: (K as u32 + 1) * f,
+        });
     }
     out
 }
@@ -164,7 +178,8 @@ pub fn erase_thread(img: &mut RgbImage, t: &Thread) {
             continue;
         }
         for x in xa.floor().max(0.0) as u32..(xb.ceil() as u32).min(w) {
-            let yc = (ya + (yb - ya) * ((x as f32 - xa) / (xb - xa)).clamp(0.0, 1.0)).round() as i32;
+            let yc =
+                (ya + (yb - ya) * ((x as f32 - xa) / (xb - xa)).clamp(0.0, 1.0)).round() as i32;
             let (top, bot) = ((yc - hw - 1).max(0), (yc + hw + 1).min(h as i32 - 1));
             if bot <= top {
                 continue;
@@ -235,7 +250,13 @@ mod tests {
     /// How sharply the rows of dark pixels stand out (variance of the row sums): high when the
     /// text lines are level, low when they are bent across rows.
     fn levelness(img: &RgbImage) -> f64 {
-        let rows: Vec<f64> = (150..600u32).map(|y| (120..780u32).filter(|x| img.get_pixel(*x, y)[0] < 110).count() as f64).collect();
+        let rows: Vec<f64> = (150..600u32)
+            .map(|y| {
+                (120..780u32)
+                    .filter(|x| img.get_pixel(*x, y)[0] < 110)
+                    .count() as f64
+            })
+            .collect();
         let m = rows.iter().sum::<f64>() / rows.len() as f64;
         rows.iter().map(|r| (r - m).powi(2)).sum::<f64>() / rows.len() as f64
     }
@@ -248,13 +269,17 @@ mod tests {
         assert!(t[0].coverage > 0.9);
         // the middle of the thread sits 26 px below its ends
         let (first, mid) = (t[0].points[0], t[0].points[t[0].points.len() / 2]);
-        assert!(((mid.1 - first.1) * 700.0 - 26.0).abs() < 5.0, "{first:?} {mid:?}");
+        assert!(
+            ((mid.1 - first.1) * 700.0 - 26.0).abs() < 5.0,
+            "{first:?} {mid:?}"
+        );
         // painted out: nothing dark is left along its path
         let mut erased = img.clone();
         erase_thread(&mut erased, &t[0]);
         let left = (100..800u32)
             .filter(|x| {
-                let yc = 41 + (26.0 * (*x as f32 / 899.0 * std::f32::consts::PI).sin()).round() as u32;
+                let yc =
+                    41 + (26.0 * (*x as f32 / 899.0 * std::f32::consts::PI).sin()).round() as u32;
                 (yc - 2..=yc + 2).any(|y| erased.get_pixel(*x, y)[0] < 120)
             })
             .count();
@@ -262,8 +287,15 @@ mod tests {
         let (out, th, bent_) = dewarp_with_threads(&img).expect("thread");
         assert!(bent_ && th.len() == 1);
         // the text rows are level again: as sharp in the row profile as a page that was never bent
-        let (was, now, flat) = (levelness(&img), levelness(&out), levelness(&bent(0.0, None)));
-        assert!(was < flat * 0.5 && now > flat * 0.6, "bent {was:.0}, straightened {now:.0}, flat {flat:.0}");
+        let (was, now, flat) = (
+            levelness(&img),
+            levelness(&out),
+            levelness(&bent(0.0, None)),
+        );
+        assert!(
+            was < flat * 0.5 && now > flat * 0.6,
+            "bent {was:.0}, straightened {now:.0}, flat {flat:.0}"
+        );
     }
 
     #[test]
