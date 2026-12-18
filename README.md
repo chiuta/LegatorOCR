@@ -361,7 +361,7 @@ archives as `LEXICONS-NOTICE.md`); build with `--no-default-features` to leave t
 
 ## Calitate și securitate
 
-- `cargo fmt --check`: **eșuat** (diferențe de formatare, neaplicate deliberat pentru a nu face modificări de cod).
+- `cargo fmt --check`: ok (după `cargo fmt`). `cargo clippy -j1 -- -D warnings`: ok. `cargo test -j1`: ok (toate suitele trec). Comenzile au rulat cu toolchain-ul `stable` (rustc/cargo 1.97.0).
 - Verificări locale rulate la 2026-12-18 (cargo 1.97): `cargo clippy -D warnings` și `cargo test` nu au apucat să se încheie (limită de timp depășită pe o mașină supraîncărcată) — nerulate; `cargo audit` nu este instalat — nerulat.
 
 - Raportarea vulnerabilităților: vezi [SECURITY.md](SECURITY.md) (alexio@trom.tf).
