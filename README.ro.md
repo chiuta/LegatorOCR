@@ -17,7 +17,18 @@ Același *flux de lucru* ca instrumentele clasice de prelucrare a scanărilor, d
 
 ## Pornire rapidă
 
-**GUI** — rulați `legatorocr-gui` (sau deschideți `LegatorOCR.app` pe macOS). Trageți scanări sau un dosar în
+**Modul Simplu (se deschide primul)** — pentru un PDF sau imagini pe care le vreți doar ca fișiere
+editabile. Alegeți fișierele, răspundeți la două întrebări (ce fel de document este; ce formate
+doriți, unul sau mai multe dintre Word, OpenDocument, text, carte electronică, PDF cu text
+căutabil…) și apăsați **Convertește**. Româna, engleza și franceza se deosebesc singure, pagină cu
+pagină. Puteți citi rezultatul lângă scanare, corecta textul (se salvează automat), vedea
+previzualizarea fiecărui fișier și deschide dosarul. *Mai multe opțiuni* dezvăluie restul treptat;
+*Mod avansat* este fereastra completă descrisă mai jos, iar alegerea se păstrează. Sunt acoperite
+tastatura, numele pentru cititoarele de ecran, contrastul mare și mărimea textului, iar totul merge
+fără internet: vezi [docs/SIMPLE-MODE.ro.md](docs/SIMPLE-MODE.ro.md) și
+[ACCESSIBILITY.md](ACCESSIBILITY.md) (ce s-a verificat și ce nu).
+
+**GUI, mod avansat** — rulați `legatorocr-gui` (sau deschideți `LegatorOCR.app` pe macOS). Trageți scanări sau un dosar în
 fereastră (sau *Add*), alegeți setările din dreapta, verificați previzualizarea **Side by side / Original / Processed**,
 ajustați paginile individual (rotire, împărțirea paginii, înclinare manuală), apoi **Export PDF…** sau
 **Export images…**. Setările se păstrează între sesiuni; **File → Save project…** păstrează lista de pagini cu

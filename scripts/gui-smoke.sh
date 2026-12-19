@@ -11,7 +11,7 @@ GUI=$(realpath "$1"); IMG=$(realpath "$2"); OUT=${3:-/tmp/gui-smoke}
 mkdir -p "$OUT"
 cat > "$OUT/run.sh" <<EOF
 #!/bin/sh
-export LIBGL_ALWAYS_SOFTWARE=1 HOME=$OUT/home
+export LIBGL_ALWAYS_SOFTWARE=1 HOME=$OUT/home LEGATOROCR_GUI_SIMPLE=0
 mkdir -p \$HOME; rm -rf \$HOME/.config \$HOME/.local
 c(){ xdotool mousemove \$1 \$2 click 1; sleep \${3:-1.5}; }
 "$GUI" > $OUT/empty.log 2>&1 &

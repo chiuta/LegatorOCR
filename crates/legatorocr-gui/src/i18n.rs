@@ -30,7 +30,7 @@ impl Lang {
         Self::ALL[self.index()].1
     }
 
-    fn index(self) -> usize {
+    pub(crate) fn index(self) -> usize {
         Self::ALL
             .iter()
             .position(|(l, _, _)| *l == self)

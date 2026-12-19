@@ -8,7 +8,7 @@ GUI = os.environ.get("GUI", "/tmp/target/debug/legatorocr-gui")
 SC = pathlib.Path(os.environ.get("SCANS", "/tmp/gui/scans"))
 OUT = pathlib.Path(os.environ.get("CLIPS_OUT", "/tmp/gui/out")); OUT.mkdir(parents=True, exist_ok=True)
 home = pathlib.Path("/tmp/gui/home-" + name); shutil.rmtree(home, ignore_errors=True); home.mkdir(parents=True)
-env = dict(os.environ, LIBGL_ALWAYS_SOFTWARE="1", HOME=str(home), DISPLAY=os.environ.get("DISPLAY", ":99"))
+env = dict(os.environ, LIBGL_ALWAYS_SOFTWARE="1", LEGATOROCR_GUI_SIMPLE="0", HOME=str(home), DISPLAY=os.environ.get("DISPLAY", ":99"))
 files = [str(SC / f) for f in getattr(mod, "FILES", [])]
 p = subprocess.Popen([GUI] + files, env=env, stdout=open(OUT / f"{name}.log", "w"), stderr=subprocess.STDOUT)
 time.sleep(float(getattr(mod, "WARMUP", 10)))

@@ -478,7 +478,8 @@ struct Cli {
     figure: Vec<String>,
 
     /// Choose the OCR language of every page from this list, e.g. `ron,eng,fra`: each candidate
-    /// reads the page and the one with the most confidently read characters wins. Time grows
+    /// reads the page; the language whose small common words the text is clearly made of wins,
+    /// otherwise the candidate with the most confidently read characters. Time grows
     /// with the length of the list (use --ocr-cache for repeated runs). Pages named by
     /// --page-lang and zones with their own language are left alone. Needs --ocr.
     #[arg(long, value_name = "LANGS", value_delimiter = ',')]
