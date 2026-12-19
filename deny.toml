@@ -7,7 +7,22 @@ all-features = true
 [advisories]
 version = 2
 yanked = "deny"
-ignore = []
+# Advisories accepted on purpose, each with its reason. Nothing else is ignored. Keep this list
+# and `ignore` in .cargo/audit.toml (what CI runs) the same.
+ignore = [
+    # zvariant, zbus_names and zvariant_derive are only "unmaintained" (informational notices: no
+    # vulnerability, no patched version). The zbus 6 release absorbed them (as its `wire` and
+    # `names` modules and its derive macros). On Linux they come only from AccessKit's AT-SPI
+    # bridge, which is what lets Orca and other screen readers read the window:
+    #   eframe -> egui-winit -> accesskit_winit 0.34.3 -> accesskit_unix 0.24.2 -> atspi 0.29 -> zbus 5
+    # No AccessKit release is on zbus 6 yet (those are the newest, checked on 2026-12-19) and
+    # eframe 0.38.1 resolves to the same ones, so upgrading eframe does not remove them.
+    # RECHECK when accesskit_unix or accesskit_winit has a new release (`cargo info accesskit_unix`):
+    # update, run `cargo audit`, and delete these three entries if the advisories are gone.
+    { id = "RUSTSEC-2026-0370", reason = "zvariant unmaintained (merged into zbus 6); only via AccessKit's Linux screen-reader bridge" },
+    { id = "RUSTSEC-2026-0371", reason = "zbus_names unmaintained (merged into zbus 6); only via AccessKit's Linux screen-reader bridge" },
+    { id = "RUSTSEC-2026-0372", reason = "zvariant_derive unmaintained (merged into zbus 6); only via AccessKit's Linux screen-reader bridge" },
+]
 
 [licenses]
 version = 2
