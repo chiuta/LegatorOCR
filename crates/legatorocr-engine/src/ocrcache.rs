@@ -26,6 +26,13 @@ pub fn set(dir: PathBuf, salt: &str) -> std::io::Result<()> {
     Ok(())
 }
 
+/// Turn the cache off again (what [`set`] switched on stays on until then).
+pub fn unset() {
+    if let Ok(mut d) = DIR.lock() {
+        *d = None;
+    }
+}
+
 /// `(hits, misses)` since [`set`].
 pub fn stats() -> (usize, usize) {
     (HITS.load(Ordering::Relaxed), MISSES.load(Ordering::Relaxed))

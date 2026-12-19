@@ -47,6 +47,7 @@ pub mod install;
 pub mod integrity;
 pub mod iso;
 pub mod isolate;
+pub mod langid;
 pub mod markdown;
 pub mod mcp;
 pub mod memcap;
@@ -57,6 +58,7 @@ pub mod occurrencevote;
 pub mod ocfl;
 pub mod ocrcache;
 pub mod ocrzones;
+pub mod odt;
 pub mod offline;
 pub mod pdfapreflight;
 pub mod pdfcrypt;
@@ -87,6 +89,7 @@ pub mod qa;
 pub mod redact;
 pub mod report;
 pub mod reprocess;
+pub mod retext;
 pub mod rights;
 pub mod rocyr;
 pub mod ropost;
@@ -292,6 +295,9 @@ pub struct ExportResult {
     pub form_fields: usize,
     /// Per page, tables and paragraphs found from the word positions (for the Word export).
     pub docx_blocks: Option<Vec<Vec<docx::Block>>>,
+    /// With OCR: per kept page, the recognised words (after any hand correction) and the page size,
+    /// to make the text files again after a correction without reading the pictures again.
+    pub page_texts: Vec<retext::PageText>,
     /// With `tei::set_facsimile_dir`: per page, the image written for the facsimile and the
     /// blocks with their rectangles (for `tei::render_facs`).
     pub tei_facs: Vec<tei::FacsPage>,
@@ -953,6 +959,7 @@ pub fn run_export(
     let mut page_xml_docs: Vec<String> = Vec::new();
     let mut json_pages: Vec<String> = Vec::new();
     let mut block_pages: Vec<Vec<docx::Block>> = Vec::new();
+    let mut page_texts: Vec<retext::PageText> = Vec::new();
     let mut facs_pages: Vec<tei::FacsPage> = Vec::new();
     let facs_dir = tei::facsimile_dir();
     // Pass 1 (optional): a common page size for the whole book.
@@ -1110,7 +1117,7 @@ pub fn run_export(
                     };
                     // hand-corrected text (--apply-text) goes onto the words of this page
                     let words = if corrections::enabled() {
-                        corrections::apply(base + i, words)
+                        corrections::apply_page(base + i, pg.split_index, words)
                     } else {
                         words
                     };
@@ -1194,6 +1201,14 @@ pub fn run_export(
                         .map(|(x, y, w, h)| docx::Rect { x, y, w, h })
                         .collect();
                     texts.push(legatorocr_ocr::words_to_text(&words));
+                    page_texts.push(retext::PageText {
+                        words: words.clone(),
+                        width: pg.image.width(),
+                        height: pg.image.height(),
+                        dpi: pg.dpi,
+                        sheet: base + i,
+                        split: pg.split_index,
+                    });
                     if let Some(dir) = &facs_dir {
                         let geo = docx::blocks_with_tables(&words, &table_rects);
                         block_pages.push(
@@ -1373,6 +1388,7 @@ pub fn run_export(
         res.page_xml = page_xml_docs;
         res.json = Some(legatorocr_ocr::json_document(&json_pages));
         res.docx_blocks = Some(block_pages);
+        res.page_texts = page_texts;
         res.tei_facs = facs_pages;
     }
     if job.split_on_blank || job.split_on_barcode {

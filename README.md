@@ -17,7 +17,17 @@ Same *workflow* as classic scan-tailoring tools, independent code. Graphical int
 
 ## Quick start
 
-**GUI** — run `legatorocr-gui` (or open `LegatorOCR.app` on macOS). Drag scans or a folder into the
+**Simple mode (opens first)** — for a PDF or pictures you just want as editable files. Choose the
+files, answer two questions (what kind of document it is; which formats you want, one or several of
+Word, OpenDocument, text, e-book, searchable PDF…), press **Convert**. Romanian, English and French
+are told apart by themselves, page by page. You can read the result next to the scan, correct the
+text (saved by itself), see a preview of each file and open the folder. *More options* opens the
+rest step by step; *Advanced mode* is the full window described below, and the choice is
+remembered. Keyboard, screen-reader names, high contrast and text size are covered, and everything
+works offline: see [docs/SIMPLE-MODE.md](docs/SIMPLE-MODE.md) and [ACCESSIBILITY.md](ACCESSIBILITY.md)
+(what was and was not checked).
+
+**GUI, advanced mode** — run `legatorocr-gui` (or open `LegatorOCR.app` on macOS). Drag scans or a folder into the
 window (or *Add*), pick settings on the right, check the **Side by side / Original / Processed**
 preview, adjust single pages (rotate, page split, manual skew), then **Export PDF…** or
 **Export images…**. Settings persist between sessions; **File → Save project…** keeps the page list with

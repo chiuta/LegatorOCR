@@ -28,7 +28,10 @@ Only the latest release receives fixes while the project is in pre-release (0.x)
 * `LegatorOCR-sbom.cdx.json` is a CycloneDX 1.5 list of every Rust crate in `Cargo.lock` with its
   version and checksum, produced by `scripts/sbom.py` (offline, deterministic for a given
   `SOURCE_DATE_EPOCH`).
-* `cargo audit` runs weekly in CI (`audit.yml`).
+* `cargo audit --deny warnings` runs in CI (`audit.yml`) on every change to the dependencies and
+  every day. Three informational "unmaintained" notices are accepted on purpose
+  (RUSTSEC-2026-0370, -0371, -0372: the zbus crates behind the Linux screen-reader support);
+  the reasons and when to look at them again are in `deny.toml` and `.cargo/audit.toml`.
 
 Not provided yet: code signing of the binaries, a signed provenance attestation, and bit-for-bit
 reproducible builds across machines. These are listed in ROADMAP item 5.1 as not done.
