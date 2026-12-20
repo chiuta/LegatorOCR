@@ -10,6 +10,7 @@ mod handoff;
 mod i18n;
 mod proof;
 mod settings;
+mod simple;
 mod worker;
 
 use eframe::egui;

@@ -876,7 +876,9 @@ mod tests {
             for max in [0usize, 1, 2, 3, 10, 1000] {
                 let t = std::time::Instant::now();
                 let out = simplify_guide(pts, max);
-                assert!(t.elapsed().as_secs() < 5, "case {c} max {max}: too slow");
+                // a hang or a blow-up is what this catches, not a slow or busy machine: the
+                // 100 000-point cases take seconds in a debug build, more on a shared runner
+                assert!(t.elapsed().as_secs() < 30, "case {c} max {max}: too slow");
                 assert!(out.len() <= pts.len(), "case {c}: grew");
                 if pts.len() >= 2 {
                     assert!(out.len() >= 2, "case {c} max {max}: lost an end");

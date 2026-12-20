@@ -347,6 +347,8 @@ pub struct App {
     last_result: Option<PathBuf>,
     /// Last language written to config (so a menu change marks it dirty once).
     saved_lang: Lang,
+    /// The simple mode (the window's default): its choices and the screen it is on.
+    simple: crate::simple::ui::State,
 }
 
 /// One page cell of the preview: texture, caption, is-processed, content box + dpi + size + which
@@ -440,6 +442,7 @@ impl App {
             active_profile: None,
             last_result: None,
             saved_lang: Lang::En,
+            simple: crate::simple::ui::State::default(),
             shot: std::env::var_os("LEGATOROCR_GUI_SCREENSHOT").map(|p| Shot {
                 path: p.into(),
                 ready_frames: 0,
@@ -449,6 +452,15 @@ impl App {
         };
         app.load_config();
         app.saved_lang = app.lang;
+        if let Ok(v) = std::env::var("LEGATOROCR_GUI_SIMPLE") {
+            app.simple.prefs.simple = matches!(v.as_str(), "1" | "true" | "yes" | "on");
+        } else if app.auto_export.is_some()
+            || app.adjust_test.is_some()
+            || std::env::var_os("LEGATOROCR_GUI_MODE").is_some()
+        {
+            // these test hooks drive the full window
+            app.simple.prefs.simple = false;
+        }
         if let Ok(v) = std::env::var("LEGATOROCR_GUI_LANG") {
             app.lang = Lang::from_code(&v).unwrap_or(Lang::En);
         }
@@ -502,6 +514,8 @@ impl App {
                 .get("ui_zoom")
                 .and_then(|v| v.parse::<f32>().ok())
                 .filter(|z| z.is_finite() && (0.5..=3.0).contains(z));
+            self.simple.prefs =
+                crate::simple::model::Prefs::from_get(|k| p.get(k).map(String::from));
         }
     }
 
@@ -514,6 +528,7 @@ impl App {
         if let Some(z) = self.ui_zoom {
             p.extra.push(("ui_zoom".into(), format!("{z:.2}")));
         }
+        p.extra.extend(self.simple.prefs.to_pairs());
         if let Some(dir) = path.parent() {
             let _ = std::fs::create_dir_all(dir);
         }
@@ -1648,6 +1663,13 @@ impl App {
     fn menu(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
         egui::MenuBar::new().ui(ui, |ui| {
+            if ui
+                .button(crate::simple::strings::s(self.lang, "simple.app.simple"))
+                .clicked()
+            {
+                self.simple.prefs.simple = true;
+                self.config_dirty = true;
+            }
             ui.menu_button(self.tr("menu.file"), |ui| {
                 if ui.button(self.tr("menu.add_images")).clicked() {
                     if let Some(f) = self.pick(|| {
@@ -5929,7 +5951,7 @@ fn make_thumb(path: &Path, quarters: u8) -> Option<egui::ColorImage> {
 }
 
 /// Open a file or folder with the system's default program (best effort).
-fn open_with_system(p: &std::path::Path) {
+pub(crate) fn open_with_system(p: &std::path::Path) {
     // an absolute path cannot be taken for an option of the opener (a name starting with "-")
     let p = std::fs::canonicalize(p).unwrap_or_else(|_| p.to_path_buf());
     let p = p.as_path();
@@ -5962,8 +5984,111 @@ fn all_input_ext() -> Vec<&'static str> {
         .collect()
 }
 
+impl App {
+    /// One frame in the simple mode: the window draws itself and answers with what the app has
+    /// to do (file dialogs, the page list, switching to the full window).
+    fn simple_frame(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
+        use crate::simple::ui::{Env, Tess};
+        let have = |c: &str| self.installed.iter().any(|l| l == c);
+        let tess = if self.installed.is_empty() {
+            Tess::Missing
+        } else {
+            let miss: Vec<&'static str> = ["ron", "eng", "fra"]
+                .into_iter()
+                .filter(|c| !have(c))
+                .collect();
+            if miss.is_empty() {
+                Tess::Full
+            } else {
+                Tess::Partial(miss)
+            }
+        };
+        let pages: Vec<PathBuf> = self.sheets.iter().map(|s| s.path.clone()).collect();
+        let acts = {
+            let env = Env {
+                lang: self.lang,
+                pages: &pages,
+                tesseract: &self.s.tesseract,
+                osd: self.has_osd,
+                tess,
+            };
+            self.simple.show(ui, &env)
+        };
+        for a in acts {
+            self.simple_action(a);
+        }
+        if self.lang != self.saved_lang {
+            self.saved_lang = self.lang;
+            self.config_dirty = true;
+        }
+        if self.config_dirty && !ctx.input(|i| i.pointer.any_down()) {
+            self.save_config();
+        }
+    }
+
+    fn simple_action(&mut self, a: crate::simple::ui::Action) {
+        use crate::simple::ui::Action;
+        match a {
+            Action::PickFiles { add } => {
+                if let Some(f) = self.pick(|| {
+                    rfd::FileDialog::new()
+                        .add_filter("images, PDF, archives", &all_input_ext())
+                        .pick_files()
+                }) {
+                    if !add {
+                        self.sheets.clear();
+                        self.selected = None;
+                    }
+                    self.add_files(&f);
+                }
+            }
+            Action::PickFolder => {
+                if let Some(d) = self.pick(|| rfd::FileDialog::new().pick_folder()) {
+                    self.simple.prefs.out_dir = Some(d);
+                    self.config_dirty = true;
+                }
+            }
+            Action::ClearPages => {
+                self.sheets.clear();
+                self.selected = None;
+            }
+            Action::DropOldPages(n) => {
+                let n = n.min(self.sheets.len());
+                self.sheets.drain(..n);
+                self.selected = None;
+            }
+            Action::Advanced { apply } => {
+                if !self.simple.may_leave() {
+                    return;
+                }
+                self.simple.flush();
+                if apply {
+                    let (kind, langs) = self.simple.handover();
+                    kind.apply(&mut self.s);
+                    self.s.ocr = true;
+                    self.s.ocr_langs = langs;
+                    self.settings_gen += 1;
+                }
+                self.simple.prefs.simple = false;
+                self.config_dirty = true;
+            }
+            Action::SetLang(l) => self.lang = l,
+            Action::Zoom(d) => {
+                if d == 0.0 {
+                    self.set_ui_zoom(0.0);
+                } else {
+                    let cur = self.ui_zoom.unwrap_or(1.0);
+                    self.set_ui_zoom(cur + d);
+                }
+            }
+            Action::PrefsChanged => self.config_dirty = true,
+        }
+    }
+}
+
 impl Drop for App {
     fn drop(&mut self) {
+        self.simple.flush();
         legatorocr_engine::archive::cleanup();
     }
 }
@@ -5975,6 +6100,10 @@ impl eframe::App for App {
         self.palette(&ctx);
         self.page_keys(&ctx);
         self.apply_ui_zoom(&ctx);
+        if self.simple.prefs.simple {
+            self.simple_frame(ui, &ctx);
+            return;
+        }
         egui::Panel::top("menu").show(ui, |ui| self.menu(ui));
         egui::Panel::bottom("status").show(ui, |ui| self.status_bar(ui));
         egui::Panel::left("pages")

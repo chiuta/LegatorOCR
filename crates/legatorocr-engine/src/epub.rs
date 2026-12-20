@@ -7,7 +7,7 @@
 use crate::docx::Block;
 use crate::zipmini;
 
-fn esc(s: &str) -> String {
+pub(crate) fn esc(s: &str) -> String {
     // characters that XML 1.0 forbids (controls other than tab / line feed / carriage return,
     // U+FFFE, U+FFFF) are dropped: one form feed from an OCR engine or a hostile text layer
     // would otherwise make the whole file unreadable for an XML parser
@@ -22,7 +22,7 @@ fn esc(s: &str) -> String {
         .replace('"', "&quot;")
 }
 
-fn blocks_html(
+pub(crate) fn blocks_html(
     blocks: &[Block],
     out: &mut String,
     toc: &mut Vec<(String, String)>,
