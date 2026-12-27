@@ -1,8 +1,9 @@
-//! Sealed mode (`--offline`, or the environment variable `LEGATOROCR_OFFLINE=1`): the two
-//! features of this program that reach the network (the time-stamp request with `curl`, and the
-//! package-manager installs of `--install-modules`) refuse to run. Everything else here does not
-//! use the network. This does not sandbox other programs the user points the engine at
-//! (Tesseract, an ONNX bridge script, ...): it is a refusal in this program, not a firewall.
+//! Sealed mode (`--offline`, or the environment variable `LEGATOROCR_OFFLINE=1`): the features
+//! of this program that reach the network (the time-stamp request with `curl`, the package-manager
+//! installs of `--install-modules`, `--scan-escl` and the update check `--check-update`) refuse to
+//! run. Everything else here does not use the network. This does not sandbox other programs the
+//! user points the engine at (Tesseract, an ONNX bridge script, ...): it is a refusal in this
+//! program, not a firewall.
 use std::sync::atomic::{AtomicBool, Ordering};
 
 static ON: AtomicBool = AtomicBool::new(false);

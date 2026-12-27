@@ -52,7 +52,7 @@ enum Fmt {
 )]
 struct Cli {
     /// Input page images (PNG, JPEG, TIFF, BMP) and scanned PDFs, in reading order.
-    #[arg(required_unless_present_any = ["project", "list_profiles", "save_profile", "make_separator", "ocr_languages", "doctor", "install_modules", "scan_escl", "watch", "verify_bag", "verify_epub", "verify_ocfl", "timestamp", "timestamp_verify", "sign_pdf", "pades_lt", "pades_lta", "pades_level", "verify_pdf_signatures", "pdfa_check", "decode_worker", "fuse_frames", "propagate_examples", "verify_document", "integrity_hints", "mcp", "measure_edge", "fadgi_levels", "backup_from", "efactura", "merkle_root", "merkle_verify", "merkle_verify_consistency", "verify_sums", "extract_project", "search_preset", "search_help"])]
+    #[arg(required_unless_present_any = ["project", "list_profiles", "save_profile", "make_separator", "ocr_languages", "doctor", "install_modules", "scan_escl", "watch", "verify_bag", "verify_epub", "verify_ocfl", "timestamp", "timestamp_verify", "sign_pdf", "pades_lt", "pades_lta", "pades_level", "verify_pdf_signatures", "pdfa_check", "decode_worker", "fuse_frames", "propagate_examples", "verify_document", "integrity_hints", "mcp", "measure_edge", "fadgi_levels", "backup_from", "efactura", "merkle_root", "merkle_verify", "merkle_verify_consistency", "verify_sums", "extract_project", "search_preset", "search_help", "check_update"])]
     inputs: Vec<PathBuf>,
 
     /// Load settings and page list (with per-page adjustments) from a `.lgr` project
@@ -367,11 +367,16 @@ struct Cli {
     vectorize_min_area: f64,
 
     /// Sealed mode: refuse the features that use the network (--timestamp / time-stamp
-    /// requests, --install-modules and --scan-escl). Also on when LEGATOROCR_OFFLINE=1. It is a refusal inside
-    /// this program, not a firewall: programs you point it at (Tesseract, an ONNX script) are
-    /// not restricted.
+    /// requests, --install-modules, --scan-escl and --check-update). Also on when
+    /// LEGATOROCR_OFFLINE=1. It is a refusal inside this program, not a firewall: programs you
+    /// point it at (Tesseract, an ONNX script) are not restricted.
     #[arg(long)]
     offline: bool,
+    /// Ask api.github.com whether a newer LegatorOCR has been released, print the answer and exit.
+    /// Only when you give this option, never by itself; nothing is downloaded or installed.
+    /// GitHub sees your IP address. Needs curl. Refused with --offline.
+    #[arg(long)]
+    check_update: bool,
     /// Scan from a network scanner over eSCL (AirScan / Mopria), plain HTTP only: `HOST`,
     /// `HOST:PORT` or `http://HOST[:PORT][/ROOT]` (root defaults to /eSCL). The pages are saved as
     /// scan-0001.jpg, … in --scan-dir and then processed like any other input. No discovery: give
@@ -2011,6 +2016,22 @@ fn watch_loop(cli: &Cli, dir: &std::path::Path) -> Result<()> {
     }
 }
 
+/// `--check-update`: ask GitHub for the newest release and say which it is. Read-only.
+fn check_update() -> Result<()> {
+    use legatorocr_engine::update::{self, Outcome};
+    legatorocr_engine::offline::refuse("--check-update")?;
+    eprintln!(
+        "contacting {} (GitHub sees your IP address) ...",
+        update::HOST
+    );
+    let mine = env!("CARGO_PKG_VERSION");
+    match update::check(mine)? {
+        Outcome::Newest => println!("you have the newest version ({mine})"),
+        Outcome::Newer(v) => println!("version {v} is available: {}", update::RELEASES_PAGE),
+    }
+    Ok(())
+}
+
 /// `legatorocr --dump-options`: one line per option for the window's "All options" panel, so the
 /// panel always matches the build it ships with. Tab-separated: long name, short name, kind
 /// (`flag`, `value`, `repeat` = the flag is given again for each value, `multi` = several values
@@ -2077,6 +2098,9 @@ fn real_main() -> Result<()> {
     }
     let mut cli = Cli::parse();
     legatorocr_engine::offline::set(cli.offline);
+    if cli.check_update {
+        return check_update();
+    }
     if let Some(addr) = cli.scan_escl.clone() {
         legatorocr_engine::offline::refuse("--scan-escl")?;
         let o = escl::Options {

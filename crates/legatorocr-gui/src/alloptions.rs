@@ -323,6 +323,7 @@ pub fn category(long: &str) -> Cat {
         "timings",
         "quality-report",
         "offline",
+        "check-update",
         "shard",
         "project",
         "embed",

@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Qırımtatarca](README.crh.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Esperanto](README.eo.md) · [Hrvatski](README.hr.md) · [Հայերեն](README.hy.md) · [Latina](README.la.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Romani](README.rmy.md) · [Русский](README.ru.md) · [Русиньскый](README.rue.md) · [Slovenčina](README.sk.md) · **Shqip** · [Српски](README.sr.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [ייִדיש](README.yi.md)
 
-Versioni: 0.3.0 · Përditësuar së fundi: 2026-12-20
+Versioni: 0.3.1 · Përditësuar së fundi: 2026-12-26
 
 Video-mësime nga Alexandru Dumbravă (ASFAN): [studim i detajuar rasti, 54 min](https://drive.proton.me/urls/TY10AYCB1G#lis9oybHW8I7) · [video-mësimi 2](https://drive.proton.me/urls/VRZCCZSMTW#dxmgAsJqIMtL) (Proton Drive).
 
@@ -159,7 +159,8 @@ Një ndërtim **pa modelin e njohësit të ngjitur në program** (për shembull 
 | Zona imazhesh | Mbahen gjithmonë si imazh me ngjyra në dalje mixed / hybrid, për foto që zbuluesi i humbet. Vizatohen me mausin në GUI (shënoni *Draw zones*, zgjidhni *Picture*; blu; Undo / Redo të përbashkët me zonat e fshirjes; ruhen për fletë në projektin `.lgr` si `picture =`): ndiqen përmes rrotullimit, ndarjes së faqes dhe drejtimit të pjerrësisë, kështu që mbeten mbi imazhin. Nuk ndiqen përmes korrigjimit të perspektivës (atëherë hidhen) ose dewarp-it (pozicioni i përafërt). Vijat udhëzuese të dewarp-it hidhen po ashtu kur zbatohet korrigjimi i perspektivës, dhe një vijë pranohet si udhëzues vetëm kur përshkon të paktën 30 % të gjerësisë së faqes. Me shkrim: `--picture-zone X,Y,W,H` (mm të faqes me pjerrësinë e korrigjuar, përsëritet), fushë GUI, `picture_zones=` |
 | Krahasim tekstesh | `--compare-text A B` printon CER / WER; me `--diff-html FILE.html` edhe një faqe dallimesh fjalë pas fjale (botime, OCR kundrejt një teksti të korrigjuar) |
 | Kontura vektoriale | `--vectorize DIR` shkruan çdo faqe të përpunuar si vizatim kontur SVG (stolisje, vizatime teknike; poligona, IoU 0.99 me faqen në një vizatim prove) |
-| Mënyra e vulosur | `--offline` / `LEGATOROCR_OFFLINE=1`: refuzon kërkesat e vulës kohore, `--install-modules` dhe `--scan-escl` (nuk është firewall) |
+| Mënyra e vulosur | `--offline` / `LEGATOROCR_OFFLINE=1`: refuzon kërkesat e vulës kohore, `--install-modules`, `--check-update` dhe `--scan-escl` (nuk është firewall) |
+| Kontrolli për version të ri | `--check-update` pyet `api.github.com` (që sheh adresën tuaj IP) nëse ka një version më të ri, shfaq përgjigjen dhe mbyllet; nuk shkarkohet e nuk instalohet asgjë dhe ndodh vetëm kur e kërkoni ju. Në dritare: **Help → Check for a new version** (mënyra e avancuar). Kërkon `curl`; me `--offline` refuzohet. |
 | OCR i saktë | `--accurate`: çdo rresht lexohet tri herë (zhvendosur 1 px lart e poshtë) dhe mesatarizohet; më i ngadaltë, përfitim i matur vetëm në bashkësinë e provës me revistën |
 | Dalje me cedilla | `--clean-text --cedilla`: shkruan `ş ţ` në vend të `ș ț` për programe dhe shkronja që njohin vetëm shkronjat me cedilla |
 | Kokat rrjedhëse | `--drop-running-heads`: me `--ocr`, rreshtat e parë/të fundit që përsëriten në të paktën gjysmën e faqeve (shifrat injorohen, minimumi katër faqe: koka rrjedhëse, këmbë, numra faqesh) lihen jashtë tekstit .txt/.docx dhe listohen në stderr |

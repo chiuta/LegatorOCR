@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Qırımtatarca](README.crh.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Esperanto](README.eo.md) · [Hrvatski](README.hr.md) · [Հայերեն](README.hy.md) · [Latina](README.la.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Romani](README.rmy.md) · [Русский](README.ru.md) · **Русиньскый** · [Slovenčina](README.sk.md) · [Shqip](README.sq.md) · [Српски](README.sr.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [ייִדיש](README.yi.md)
 
-Верзія: 0.3.0 · Остатня актуалізація: 2026-12-20
+Верзія: 0.3.1 · Остатня актуалізація: 2026-12-26
 
 Відеонавчаня од Alexandru Dumbravă (ASFAN): [детайльна студія случаю, 54 хв](https://drive.proton.me/urls/TY10AYCB1G#lis9oybHW8I7) · [відеонавчаня 2](https://drive.proton.me/urls/VRZCCZSMTW#dxmgAsJqIMtL) (Proton Drive).
 
@@ -159,7 +159,8 @@ Windows: `winget install UB-Mannheim.TesseractOCR` (додайте до `PATH`).
 | Зоны образів | Завсіды задержаны як барвный образ в мішанім / гібриднім выводі, про фото, котры детектор мине. Малюют ся мышёв в GUI (позначте *Draw zones*, выберьте *Picture*; синя; Undo / Redo спільны з зонами стераня; задержано по штуках в проєкті `.lgr` як `picture =`): слідуют за поворотом, розділом сторінок і выровнаньом, так зістают на образі. Не слідуют за корекціёв перспективы (тогды ся выпущат) або dewarp (положіня приблизне). Дороговказны лінії dewarp ся так само выпущат, коли ся застосує корекція перспективы, а штрих ся приймат як дороговказ лем тогды, коли переходит минімално через 30 % шырины сторінкы. Рукамі: `--picture-zone X,Y,W,H` (мм выровнаной сторінкы, мож повторяти), поле в GUI, `picture_zones=` |
 | Порівнаня текстів | `--compare-text A B` выдрукує CER / WER; з `--diff-html FILE.html` тіж сторінку з різницёв слово по слову (выданя, OCR проти поправленого тексту) |
 | Векторны контуры | `--vectorize DIR` записує кажду оброблену сторінку як контурный рисунок SVG (орнаменты, технічны рисункы; поліліні, IoU 0.99 зо сторінков на єднім пробнім рисунку) |
-| Замкнутый режим | `--offline` / `LEGATOROCR_OFFLINE=1`: одкидат запросы про часовы позначкы, `--install-modules` і `--scan-escl` (не є файрвол) |
+| Замкнутый режим | `--offline` / `LEGATOROCR_OFFLINE=1`: одкидат запросы про часовы позначкы, `--install-modules`, `--check-update` і `--scan-escl` (не є файрвол) |
+| Перевірка новой верзії | `--check-update` звідує ся `api.github.com` (котрый видить вашу IP-адресу), ці є новша верзія, выпише одповідь і скончіть; нич ся не стягує ани не інсталює і робить ся то лем на вашу пожадавку. В окні: **Help → Check for a new version** (розшыреный режим). Треба `curl`; з `--offline` ся одмітне. |
 | Точный OCR | `--accurate`: кажды рядок ся чіта тричі (зсунутый на 1 px вгору і вниз) і ся усереднит; повільнїше, змірений зыск лем на пробнім наборі часопису |
 | Выход зо седілёв | `--clean-text --cedilla`: писати `ş ţ` замісь `ș ț` про програмы і шрифты, котры знают лем буквы зо седільов |
 | Живы колонтитулы | `--drop-running-heads`: з `--ocr` першы/остатні рядкы, котры ся повторяют минімално на половині сторінок (цифры ся ігноруют, минімально штири сторінкы: колонтитулы, ногы, чісла сторінок) ся выпускают з тексту .txt/.docx і выпишут на stderr |

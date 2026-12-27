@@ -10,7 +10,7 @@ old ones), never pages, text or images. A coordinator averages the differences o
 a new community model.
 
 ## Why it is not trivial
-- **Nothing leaves the machine today** (`--offline` refuses the two features that use the network). A
+- **Nothing leaves the machine today** (`--offline` refuses the features that use the network: time-stamp requests, `--install-modules`, `--scan-escl` and `--check-update`). A
   sharing step is a new network feature and must be opt-in, off by default, and visible.
 - **Weight differences can leak.** A difference computed from a few hundred lines of one document can
   reveal parts of that document (gradient inversion is a known attack on federated learning). Safe

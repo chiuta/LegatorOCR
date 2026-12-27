@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Qırımtatarca](README.crh.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Esperanto](README.eo.md) · [Hrvatski](README.hr.md) · [Հայերեն](README.hy.md) · [Latina](README.la.md) · [Македонски](README.mk.md) · **Polski** · [Romani](README.rmy.md) · [Русский](README.ru.md) · [Русиньскый](README.rue.md) · [Slovenčina](README.sk.md) · [Shqip](README.sq.md) · [Српски](README.sr.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [ייִדיש](README.yi.md)
 
-Wersja: 0.3.0 · Ostatnia aktualizacja: 2026-12-20
+Wersja: 0.3.1 · Ostatnia aktualizacja: 2026-12-26
 
 Samouczki wideo Alexandru Dumbravă (ASFAN): [szczegółowe studium przypadku, 54 min](https://drive.proton.me/urls/TY10AYCB1G#lis9oybHW8I7) · [samouczek wideo 2](https://drive.proton.me/urls/VRZCCZSMTW#dxmgAsJqIMtL) (Proton Drive).
 
@@ -159,7 +159,8 @@ Build **bez wkompilowanego modelu rozpoznawacza** (na przykład gdy jego licencj
 | Strefy obrazów | Zawsze zachowywane jako kolorowy obraz w wyjściu mixed / hybrid, dla zdjęć, których detektor nie wychwytuje. Rysowane myszą w GUI (zaznacz *Draw zones*, wybierz *Picture*; niebieskie; Undo / Redo wspólne ze strefami wymazywania; zapisywane dla arkusza w projekcie `.lgr` jako `picture =`): podążają za obrotem, podziałem strony i prostowaniem pochylenia, więc zostają na obrazie. Nie podążają za korekcją perspektywy (wtedy są porzucane) ani za dewarp (położenie przybliżone). Linie prowadzące dewarp są również porzucane po zastosowaniu korekcji perspektywy, a pociągnięcie jest przyjmowane jako linia prowadząca tylko wtedy, gdy biegnie przez co najmniej 30 % szerokości strony. Wpisywane: `--picture-zone X,Y,W,H` (mm wyprostowanej strony, można powtarzać), pole w GUI, `picture_zones=` |
 | Porównanie tekstów | `--compare-text A B` wypisuje CER / WER; z `--diff-html FILE.html` także stronę różnic słowo po słowie (wydania, OCR wobec poprawionego tekstu) |
 | Kontury wektorowe | `--vectorize DIR` zapisuje każdą przetworzoną stronę jako rysunek konturowy SVG (ornamenty, rysunki techniczne; łamane, IoU 0,99 ze stroną na jednym rysunku testowym) |
-| Tryb zamknięty | `--offline` / `LEGATOROCR_OFFLINE=1`: odmawia żądań znacznika czasu, `--install-modules` i `--scan-escl` (to nie jest zapora sieciowa) |
+| Tryb zamknięty | `--offline` / `LEGATOROCR_OFFLINE=1`: odmawia żądań znacznika czasu, `--install-modules`, `--check-update` i `--scan-escl` (to nie jest zapora sieciowa) |
+| Sprawdzanie nowej wersji | `--check-update` pyta `api.github.com` (który widzi Twój adres IP), czy jest nowsze wydanie, wypisuje odpowiedź i kończy działanie; nic nie jest pobierane ani instalowane i dzieje się to tylko na Twoje żądanie. W oknie: **Help → Check for a new version** (tryb zaawansowany). Wymaga `curl`; z `--offline` odmawia. |
 | Dokładny OCR | `--accurate`: każdy wiersz czytany trzy razy (przesunięty o 1 px w górę i w dół) i uśredniany; wolniej, zmierzony zysk tylko na zestawie testowym czasopisma |
 | Wyjście z cedillą | `--clean-text --cedilla`: zapisuje `ş ţ` zamiast `ș ț` dla programów i czcionek znających tylko litery z cedillą |
 | Nagłówki bieżące | `--drop-running-heads`: z `--ocr` pierwsze/ostatnie wiersze powtarzające się na co najmniej połowie stron (cyfry ignorowane, minimum cztery strony: nagłówki bieżące, stopki, numery stron) są pomijane w tekście .txt/.docx i wypisywane na stderr |

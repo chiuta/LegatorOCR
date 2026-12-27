@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · **Português** · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Qırımtatarca](README.crh.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Esperanto](README.eo.md) · [Hrvatski](README.hr.md) · [Հայերեն](README.hy.md) · [Latina](README.la.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Romani](README.rmy.md) · [Русский](README.ru.md) · [Русиньскый](README.rue.md) · [Slovenčina](README.sk.md) · [Shqip](README.sq.md) · [Српски](README.sr.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [ייִדיש](README.yi.md)
 
-Versão: 0.3.0 · Última atualização: 2026-12-20
+Versão: 0.3.1 · Última atualização: 2026-12-26
 
 Tutoriais em vídeo de Alexandru Dumbravă (ASFAN): [estudo de caso detalhado, 54 min](https://drive.proton.me/urls/TY10AYCB1G#lis9oybHW8I7) · [tutorial em vídeo 2](https://drive.proton.me/urls/VRZCCZSMTW#dxmgAsJqIMtL) (Proton Drive).
 
@@ -157,7 +157,8 @@ Uma compilação **sem o modelo reconhecedor incorporado** (por exemplo enquanto
 | Zonas de imagem | Mantidas sempre como imagem a cores na saída mixed / hybrid, para fotografias que o detetor não apanha. Desenhadas com o rato na GUI (marque *Draw zones*, escolha *Picture*; azul; Undo / Redo partilhados com as zonas de apagar; guardadas por folha no projeto `.lgr` como `picture =`): acompanham a rotação, a divisão de página e a correção de inclinação, por isso ficam sobre a imagem. Não acompanham a correção de perspetiva (são então descartadas) nem o dewarp (posição aproximada). As guias de dewarp também são descartadas quando se aplica a correção de perspetiva, e um traço só é aceite como guia quando atravessa pelo menos 30 % da largura da página. Por escrito: `--picture-zone X,Y,W,H` (mm da página já sem inclinação, repetível), campo da GUI, `picture_zones=` |
 | Comparar textos | `--compare-text A B` imprime CER / WER; com `--diff-html FILE.html` também uma página de diferenças palavra a palavra (edições, OCR contra um texto corrigido) |
 | Contornos vetoriais | `--vectorize DIR` escreve cada página processada como um desenho de contornos SVG (ornamentos, desenhos técnicos; polilinhas, IoU 0,99 com a página num desenho de teste) |
-| Modo selado | `--offline` / `LEGATOROCR_OFFLINE=1`: recusa pedidos de carimbo de data/hora e `--install-modules` (não é uma firewall) |
+| Modo selado | `--offline` / `LEGATOROCR_OFFLINE=1`: recusa pedidos de carimbo de data/hora, `--install-modules` e `--check-update` (não é uma firewall) |
+| Procurar versão nova | `--check-update` pergunta a `api.github.com` (que vê o seu endereço IP) se existe uma versão mais recente, mostra a resposta e termina; nada é descarregado nem instalado, e só acontece quando o pede. Na janela: **Ajuda → Procurar uma versão nova** (Modo avançado). Precisa de `curl`; recusado com `--offline`. |
 | OCR rigoroso | `--accurate`: cada linha lida três vezes (deslocada 1 px para cima e para baixo) e com a média calculada; mais lento, ganho medido apenas no conjunto de teste da revista |
 | Saída com cedilha | `--clean-text --cedilla`: escreve `ş ţ` em vez de `ș ț` para programas e tipos de letra que só conhecem as letras com cedilha |
 | Cabeçalhos correntes | `--drop-running-heads`: com `--ocr`, as primeiras/últimas linhas que se repetem em pelo menos metade das páginas (dígitos ignorados, mínimo de quatro páginas: cabeçalhos, rodapés, números de página) ficam fora do texto .txt/.docx e são listadas em stderr |

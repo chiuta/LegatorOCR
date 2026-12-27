@@ -2,7 +2,7 @@
 
 **English** · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Qırımtatarca](README.crh.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Esperanto](README.eo.md) · [Hrvatski](README.hr.md) · [Հայերեն](README.hy.md) · [Latina](README.la.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Romani](README.rmy.md) · [Русский](README.ru.md) · [Русиньскый](README.rue.md) · [Slovenčina](README.sk.md) · [Shqip](README.sq.md) · [Српски](README.sr.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [ייִדיש](README.yi.md)
 
-Version: 0.3.0 · Last updated: 2026-12-20
+Version: 0.3.1 · Last updated: 2026-12-26
 
 Video tutorials by Alexandru Dumbravă (ASFAN): [detailed case study, 54 min](https://drive.proton.me/urls/TY10AYCB1G#lis9oybHW8I7) · [video tutorial 2](https://drive.proton.me/urls/VRZCCZSMTW#dxmgAsJqIMtL) (Proton Drive).
 
@@ -170,7 +170,8 @@ A build **without the compiled-in recogniser model** (for example while its lice
 | Picture zones | Always kept as a colour picture in mixed / hybrid output, for photos the detector misses. Drawn with the mouse in the GUI (tick *Draw zones*, choose *Picture*; blue; Undo / Redo shared with erase zones; saved per sheet in the `.lgr` project as `picture =`): they are followed through rotation, page split and deskew, so they stay on the picture. Not followed through perspective correction (then dropped) or dewarping (position approximate). Dewarp guides are likewise dropped when perspective correction is applied, and a stroke is only accepted as a guide when it runs across at least 30 % of the page width. Typed: `--picture-zone X,Y,W,H` (mm of the deskewed page, repeatable), GUI field, `picture_zones=` |
 | Compare texts | `--compare-text A B` prints CER / WER; with `--diff-html FILE.html` also a word-by-word difference page (editions, OCR against a corrected text) |
 | Vector outlines | `--vectorize DIR` writes every processed page as an SVG outline drawing (ornaments, technical drawings; polylines, IoU 0.99 with the page on one test drawing) |
-| Sealed mode | `--offline` / `LEGATOROCR_OFFLINE=1`: refuses time-stamp requests, `--install-modules` and `--scan-escl` (not a firewall) |
+| Sealed mode | `--offline` / `LEGATOROCR_OFFLINE=1`: refuses time-stamp requests, `--install-modules`, `--check-update` and `--scan-escl` (not a firewall) |
+| Update check | `--check-update` asks `api.github.com` (which sees your IP address) whether a newer release exists, prints the answer and exits; nothing is downloaded or installed, and it happens only when you ask. In the window: **Help → Check for a new version** (Advanced mode). Needs `curl`; refused with `--offline`. |
 | Accurate OCR | `--accurate`: every line read three times (shifted 1 px up and down) and averaged; slower, measured gain only on the magazine test set |
 | Cedilla output | `--clean-text --cedilla`: write `ş ţ` instead of `ș ț` for programs and fonts that only know the cedilla letters |
 | Running heads | `--drop-running-heads`: with `--ocr`, first/last lines that repeat on at least half of the pages (digits ignored, four pages minimum: running heads, feet, page numbers) are left out of the .txt/.docx text and listed on stderr |

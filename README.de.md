@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · **Deutsch** · [Magyar](README.hu.md) · [Български](README.bg.md) · [Qırımtatarca](README.crh.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Esperanto](README.eo.md) · [Hrvatski](README.hr.md) · [Հայերեն](README.hy.md) · [Latina](README.la.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Romani](README.rmy.md) · [Русский](README.ru.md) · [Русиньскый](README.rue.md) · [Slovenčina](README.sk.md) · [Shqip](README.sq.md) · [Српски](README.sr.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [ייִדיש](README.yi.md)
 
-Version: 0.3.0 · Letzte Aktualisierung: 2026-12-20
+Version: 0.3.1 · Letzte Aktualisierung: 2026-12-26
 
 Video-Tutorials von Alexandru Dumbravă (ASFAN): [ausführliche Fallstudie, 54 Min.](https://drive.proton.me/urls/TY10AYCB1G#lis9oybHW8I7) · [Video-Tutorial 2](https://drive.proton.me/urls/VRZCCZSMTW#dxmgAsJqIMtL) (Proton Drive).
 
@@ -156,7 +156,8 @@ Ein Build **ohne das einkompilierte Erkennungsmodell** (zum Beispiel solange des
 | Bildzonen | Bleiben in der Ausgabe mixed / hybrid immer als Farbbild erhalten, für Fotos, die der Detektor übersieht. In der GUI mit der Maus gezeichnet (*Draw zones* anhaken, *Picture* wählen; blau; Undo / Redo gemeinsam mit den Löschzonen; pro Bogen im `.lgr`-Projekt als `picture =` gespeichert): Sie werden durch Drehung, Seitenteilung und Schräglagenkorrektur mitgeführt, sodass sie auf dem Bild bleiben. Nicht mitgeführt bei der Perspektivkorrektur (dann verworfen) oder beim Dewarping (Position ungefähr). Dewarp-Führungen werden ebenso verworfen, wenn die Perspektivkorrektur angewendet wird, und ein Strich wird nur dann als Führung akzeptiert, wenn er über mindestens 30 % der Seitenbreite verläuft. Per Eingabe: `--picture-zone X,Y,W,H` (mm der geradegerückten Seite, wiederholbar), GUI-Feld, `picture_zones=` |
 | Texte vergleichen | `--compare-text A B` gibt CER / WER aus; mit `--diff-html FILE.html` zusätzlich eine Wort-für-Wort-Differenzseite (Ausgaben, OCR gegenüber einem korrigierten Text) |
 | Vektorumrisse | `--vectorize DIR` schreibt jede verarbeitete Seite als SVG-Umrisszeichnung (Ornamente, technische Zeichnungen; Polylinien, IoU 0,99 mit der Seite bei einer Testzeichnung) |
-| Versiegelter Modus | `--offline` / `LEGATOROCR_OFFLINE=1`: verweigert Zeitstempel-Anfragen und `--install-modules` (keine Firewall) |
+| Versiegelter Modus | `--offline` / `LEGATOROCR_OFFLINE=1`: verweigert Zeitstempel-Anfragen, `--install-modules` und `--check-update` (keine Firewall) |
+| Suche nach neuer Version | `--check-update` fragt `api.github.com` (dort ist Ihre IP-Adresse sichtbar), ob es eine neuere Version gibt, gibt die Antwort aus und beendet sich; nichts wird heruntergeladen oder installiert, und nur auf Ihren ausdrücklichen Aufruf. Im Fenster: **Hilfe → Nach neuer Version suchen** (Erweiterter Modus). Braucht `curl`; wird mit `--offline` verweigert. |
 | Genaue OCR | `--accurate`: jede Zeile wird dreimal gelesen (um 1 px nach oben und unten verschoben) und gemittelt; langsamer, gemessener Gewinn nur am Testsatz der Zeitschrift |
 | Cedilla-Ausgabe | `--clean-text --cedilla`: schreibt `ş ţ` statt `ș ț` für Programme und Schriften, die nur die Cedilla-Buchstaben kennen |
 | Kolumnentitel | `--drop-running-heads`: mit `--ocr` werden erste/letzte Zeilen, die auf mindestens der Hälfte der Seiten wiederkehren (Ziffern ignoriert, mindestens vier Seiten: Kolumnentitel, Fußzeilen, Seitenzahlen), aus dem .txt/.docx-Text weggelassen und auf stderr aufgelistet |

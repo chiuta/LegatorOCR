@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · **Magyar** · [Български](README.bg.md) · [Qırımtatarca](README.crh.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Esperanto](README.eo.md) · [Hrvatski](README.hr.md) · [Հայերեն](README.hy.md) · [Latina](README.la.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Romani](README.rmy.md) · [Русский](README.ru.md) · [Русиньскый](README.rue.md) · [Slovenčina](README.sk.md) · [Shqip](README.sq.md) · [Српски](README.sr.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [ייִדיש](README.yi.md)
 
-Verzió: 0.3.0 · Utolsó frissítés: 2026-12-20
+Verzió: 0.3.1 · Utolsó frissítés: 2026-12-26
 
 Videóoktatóanyagok Alexandru Dumbravă (ASFAN) tollából: [részletes esettanulmány, 54 perc](https://drive.proton.me/urls/TY10AYCB1G#lis9oybHW8I7) · [videóoktatóanyag 2](https://drive.proton.me/urls/VRZCCZSMTW#dxmgAsJqIMtL) (Proton Drive).
 
@@ -158,7 +158,8 @@ Az `--auto-rotate` / az OSD jelölőnégyzet ezen felül az `osd.traineddata` f�
 | Képzónák | A mixed / hybrid kimenetben mindig színes képként maradnak meg, a detektor által kihagyott fotókhoz. A GUI-ban egérrel rajzolhatók (jelöld be a *Draw zones* négyzetet, válaszd a *Picture* lehetőséget; kék; az Undo / Redo közös a törlési zónákkal; lapokként a `.lgr` projektben `picture =` néven mentve): követik a forgatást, az oldalfelezést és a ferdeség-korrekciót, így a képen maradnak. A perspektíva-korrekciót nem követik (akkor eldobódnak), a dewarpot sem (a pozíció hozzávetőleges). A dewarp-vezetők hasonlóan eldobódnak, ha perspektíva-korrekciót alkalmaznak, és egy vonás csak akkor fogadható el vezetőnek, ha az oldalszélesség legalább 30 %-án végigfut. Beírva: `--picture-zone X,Y,W,H` (mm a kiegyenesített oldalon, ismételhető), GUI-mező, `picture_zones=` |
 | Szövegek összehasonlítása | a `--compare-text A B` CER / WER értéket nyomtat; a `--diff-html FILE.html`-lel szóról szóra való eltérésoldalt is (kiadások, OCR egy javított szöveggel szemben) |
 | Vektoros körvonalak | a `--vectorize DIR` minden feldolgozott oldalt SVG körvonalrajzként ír ki (díszek, műszaki rajzok; töröttvonalak, IoU 0,99 az oldallal egy tesztrajzon) |
-| Zárt mód | `--offline` / `LEGATOROCR_OFFLINE=1`: elutasítja az időbélyeg-kéréseket és az `--install-modules`-t (nem tűzfal) |
+| Zárt mód | `--offline` / `LEGATOROCR_OFFLINE=1`: elutasítja az időbélyeg-kéréseket, az `--install-modules`-t és a `--check-update`-et (nem tűzfal) |
+| Új verzió keresése | A `--check-update` megkérdezi az `api.github.com`-ot (amely látja az IP-címét), van-e újabb kiadás, kiírja a választ és kilép; semmit sem tölt le és nem telepít, és csak akkor fut, ha kéri. Az ablakban: **Súgó → Új verzió keresése** (Haladó mód). `curl` kell hozzá; `--offline` mellett elutasítja. |
 | Pontos OCR | `--accurate`: minden sort háromszor olvas (1 px-szel felfelé és lefelé eltolva) és átlagol; lassabb, mért nyereség csak a folyóirat-tesztkészleten |
 | Cedillás kimenet | `--clean-text --cedilla`: `ş ţ`-t ír `ș ț` helyett azokhoz a programokhoz és betűtípusokhoz, amelyek csak a cedillás betűket ismerik |
 | Élőfejek | `--drop-running-heads`: az `--ocr`-rel az oldalak legalább felén ismétlődő első/utolsó sorok (a számjegyeket figyelmen kívül hagyva, legalább négy oldal: élőfejek, élőlábak, oldalszámok) kimaradnak a .txt/.docx szövegből, és a stderr-en felsorolásra kerülnek |

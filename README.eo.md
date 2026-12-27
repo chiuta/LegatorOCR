@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Qırımtatarca](README.crh.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · **Esperanto** · [Hrvatski](README.hr.md) · [Հայերեն](README.hy.md) · [Latina](README.la.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Romani](README.rmy.md) · [Русский](README.ru.md) · [Русиньскый](README.rue.md) · [Slovenčina](README.sk.md) · [Shqip](README.sq.md) · [Српски](README.sr.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [ייִדיש](README.yi.md)
 
-Versio: 0.3.0 · Laste ĝisdatigita: 2026-12-20
+Versio: 0.3.1 · Laste ĝisdatigita: 2026-12-26
 
 Video-lernilo de Alexandru Dumbravă (ASFAN): [detala kazstudo, 54 min](https://drive.proton.me/urls/TY10AYCB1G#lis9oybHW8I7) · [video-lernilo 2](https://drive.proton.me/urls/VRZCCZSMTW#dxmgAsJqIMtL) (Proton Drive).
 
@@ -158,7 +158,8 @@ Konstruo **sen la enkompilita rekonila modelo** (ekzemple dum ĝia licenco ne es
 | Bildaj zonoj | Ĉiam konservitaj kiel kolora bildo en mixed / hybrid-eligo, por fotoj kiujn la detektilo preterlasas. Desegnitaj per la muso en la GUI (ŝaltu *Draw zones*, elektu *Picture*; blua; Undo / Redo komuna kun forviŝaj zonoj; konservitaj po folio en la projekto `.lgr` kiel `picture =`): ili estas sekvataj tra turno, paĝa divido kaj rektigo de klino, do ili restas sur la bildo. Ne sekvataj tra perspektiva korekto (tiam forlasitaj) aŭ dewarp (pozicio proksimuma). Dewarp-gvidiloj same estas forlasitaj kiam perspektiva korekto estas aplikata, kaj streko estas akceptata kiel gvidilo nur se ĝi trairas almenaŭ 30 % de la paĝa larĝo. Tajpite: `--picture-zone X,Y,W,H` (mm de la rektigita paĝo, ripetebla), GUI-kampo, `picture_zones=` |
 | Kompari tekstojn | `--compare-text A B` presas CER / WER; kun `--diff-html FILE.html` ankaŭ vort-post-vortan diferencan paĝon (eldonoj, OCR kontraŭ korektita teksto) |
 | Vektoraj konturoj | `--vectorize DIR` skribas ĉiun prilaboritan paĝon kiel SVG-konturan desegnon (ornamoj, teknikaj desegnoj; plurlinioj, IoU 0,99 kun la paĝo sur unu provdesegno) |
-| Sigelita reĝimo | `--offline` / `LEGATOROCR_OFFLINE=1`: rifuzas petojn de tempostampo, `--install-modules` kaj `--scan-escl` (ne fajroŝirmilo) |
+| Sigelita reĝimo | `--offline` / `LEGATOROCR_OFFLINE=1`: rifuzas petojn de tempostampo, `--install-modules`, `--check-update` kaj `--scan-escl` (ne fajroŝirmilo) |
+| Kontrolo de nova versio | `--check-update` demandas `api.github.com` (kiu vidas vian IP-adreson), ĉu ekzistas pli nova eldono, skribas la respondon kaj finiĝas; nenio estas elŝutata aŭ instalata, kaj tio okazas nur kiam vi petas. En la fenestro: **Help → Check for a new version** (altnivela reĝimo). Bezonas `curl`; rifuzata kun `--offline`. |
 | Preciza OCR | `--accurate`: ĉiu linio legita trifoje (ŝovita 1 px supren kaj malsupren) kaj averaĝita; pli malrapida, mezurita profito nur sur la revua provaro |
 | Cedila eligo | `--clean-text --cedilla`: skribi `ş ţ` anstataŭ `ș ț` por programoj kaj tiparoj, kiuj konas nur la cedilajn literojn |
 | Kuraj kapoj | `--drop-running-heads`: kun `--ocr`, unuaj/lastaj linioj, kiuj ripetiĝas sur almenaŭ duono de la paĝoj (ciferoj ignoritaj, kvar paĝoj minimume: kuraj kapoj, piedoj, paĝnumeroj) estas lasitaj ekster la teksto .txt/.docx kaj listigitaj sur stderr |

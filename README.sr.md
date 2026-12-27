@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Qırımtatarca](README.crh.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Esperanto](README.eo.md) · [Hrvatski](README.hr.md) · [Հայերեն](README.hy.md) · [Latina](README.la.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Romani](README.rmy.md) · [Русский](README.ru.md) · [Русиньскый](README.rue.md) · [Slovenčina](README.sk.md) · [Shqip](README.sq.md) · **Српски** · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [ייִדיש](README.yi.md)
 
-Верзија: 0.3.0 · Последње ажурирање: 2026-12-20
+Верзија: 0.3.1 · Последње ажурирање: 2026-12-26
 
 Видео упутства аутора Alexandru Dumbravă (ASFAN): [детаљна студија случаја, 54 мин](https://drive.proton.me/urls/TY10AYCB1G#lis9oybHW8I7) · [видео упутство 2](https://drive.proton.me/urls/VRZCCZSMTW#dxmgAsJqIMtL) (Proton Drive).
 
@@ -159,7 +159,8 @@ Windows: `winget install UB-Mannheim.TesseractOCR` (додајте га на `PA
 | Зоне слика | Увек се задржавају као слика у боји у mixed / hybrid излазу, за фотографије које детектор промаши. Цртају се мишем у GUI-ју (штиклирајте *Draw zones*, изаберите *Picture*; плаво; Undo / Redo се дели са зонама брисања; чува се по листу у `.lgr` пројекту као `picture =`): прате се кроз ротацију, раздвајање странице и исправљање нагиба, тако да остају на слици. Не прате се кроз корекцију перспективе (тада се одбацују) нити кроз исправљање закривљености (положај приближан). Водеће линије исправљања закривљености се такође одбацују када се примени корекција перспективе, а потез се прихвата као водећи само ако прелази најмање 30 % ширине странице. Куцано: `--picture-zone X,Y,W,H` (mm исправљене странице, може се понављати), поље у GUI-ју, `picture_zones=` |
 | Поређење текстова | `--compare-text A B` исписује CER / WER; са `--diff-html FILE.html` и страницу разлика реч по реч (издања, OCR према исправљеном тексту) |
 | Векторски обриси | `--vectorize DIR` записује сваку обрађену страницу као SVG цртеж обриса (украси, технички цртежи; полилиније, IoU 0.99 са страницом на једном пробном цртежу) |
-| Затворен режим | `--offline` / `LEGATOROCR_OFFLINE=1`: одбија захтеве за временски жиг, `--install-modules` и `--scan-escl` (није firewall) |
+| Затворен режим | `--offline` / `LEGATOROCR_OFFLINE=1`: одбија захтеве за временски жиг, `--install-modules`, `--check-update` и `--scan-escl` (није firewall) |
+| Провера нове верзије | `--check-update` пита `api.github.com` (који види вашу IP адресу) да ли постоји новије издање, исписује одговор и завршава; ништа се не преузима нити инсталира, и то само када ви то затражите. У прозору: **Help → Check for a new version** (напредни режим). Треба `curl`; уз `--offline` се одбија. |
 | Тачан OCR | `--accurate`: сваки ред се чита три пута (померен за 1 px горе и доле) и усредњава; спорије, измерен добитак само на пробном скупу часописа |
 | Излаз са седиљом | `--clean-text --cedilla`: пише `ş ţ` уместо `ș ț` за програме и фонтове који знају само слова са седиљом |
 | Живе главе | `--drop-running-heads`: са `--ocr`, први/последњи редови који се понављају на најмање пола страница (цифре се игноришу, најмање четири странице: живе главе, подножја, бројеви страница) изостављају се из .txt/.docx текста и наводе на stderr |

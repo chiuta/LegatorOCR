@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · **Italiano** · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Qırımtatarca](README.crh.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Esperanto](README.eo.md) · [Hrvatski](README.hr.md) · [Հայերեն](README.hy.md) · [Latina](README.la.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Romani](README.rmy.md) · [Русский](README.ru.md) · [Русиньскый](README.rue.md) · [Slovenčina](README.sk.md) · [Shqip](README.sq.md) · [Српски](README.sr.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [ייִדיש](README.yi.md)
 
-Versione: 0.3.0 · Ultimo aggiornamento: 2026-12-20
+Versione: 0.3.1 · Ultimo aggiornamento: 2026-12-26
 
 Video tutorial di Alexandru Dumbravă (ASFAN): [caso di studio dettagliato, 54 min](https://drive.proton.me/urls/TY10AYCB1G#lis9oybHW8I7) · [video tutorial 2](https://drive.proton.me/urls/VRZCCZSMTW#dxmgAsJqIMtL) (Proton Drive).
 
@@ -158,7 +158,8 @@ Una compilazione **senza il modello di riconoscimento incorporato** (per esempio
 | Zone immagine | Sempre mantenute come immagine a colori nell'output mixed / hybrid, per le foto che il rilevatore non individua. Si disegnano con il mouse nella GUI (spuntate *Draw zones*, scegliete *Picture*; blu; Undo / Redo condivisi con le zone da cancellare; salvate per foglio nel progetto `.lgr` come `picture =`): seguono rotazione, divisione della pagina e raddrizzamento, quindi restano sull'immagine. Non seguono la correzione prospettica (poi vengono scartate) né il dewarp (posizione approssimata). Anche le guide di dewarp vengono scartate quando si applica la correzione prospettica, e un tratto è accettato come guida solo se attraversa almeno il 30 % della larghezza della pagina. Da digitare: `--picture-zone X,Y,W,H` (mm della pagina raddrizzata, ripetibile), campo della GUI, `picture_zones=` |
 | Confronto di testi | `--compare-text A B` stampa CER / WER; con `--diff-html FILE.html` anche una pagina di differenze parola per parola (edizioni, OCR contro un testo corretto) |
 | Contorni vettoriali | `--vectorize DIR` scrive ogni pagina elaborata come disegno di contorni SVG (ornamenti, disegni tecnici; poligonali, IoU 0,99 con la pagina su un disegno di prova) |
-| Modalità sigillata | `--offline` / `LEGATOROCR_OFFLINE=1`: rifiuta le richieste di marca temporale e `--install-modules` (non è un firewall) |
+| Modalità sigillata | `--offline` / `LEGATOROCR_OFFLINE=1`: rifiuta le richieste di marca temporale, `--install-modules` e `--check-update` (non è un firewall) |
+| Controllo nuova versione | `--check-update` chiede ad `api.github.com` (che vede il tuo indirizzo IP) se esiste una versione più recente, stampa la risposta e termina; non scarica né installa nulla, e avviene solo su richiesta. Nella finestra: **Aiuto → Cerca una nuova versione** (Modalità avanzata). Richiede `curl`; rifiutato con `--offline`. |
 | OCR accurato | `--accurate`: ogni riga letta tre volte (spostata di 1 px in su e in giù) e mediata; più lento, guadagno misurato solo sul set di prova delle riviste |
 | Output con cedilla | `--clean-text --cedilla`: scrive `ş ţ` invece di `ș ț` per programmi e caratteri che conoscono solo le lettere con cedilla |
 | Intestazioni correnti | `--drop-running-heads`: con `--ocr`, le prime/ultime righe che si ripetono almeno su metà delle pagine (cifre ignorate, minimo quattro pagine: intestazioni correnti, piè di pagina, numeri di pagina) vengono escluse dal testo .txt/.docx ed elencate su stderr |

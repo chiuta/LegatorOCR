@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · **Qırımtatarca** · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Esperanto](README.eo.md) · [Hrvatski](README.hr.md) · [Հայերեն](README.hy.md) · [Latina](README.la.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Romani](README.rmy.md) · [Русский](README.ru.md) · [Русиньскый](README.rue.md) · [Slovenčina](README.sk.md) · [Shqip](README.sq.md) · [Српски](README.sr.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [ייִדיש](README.yi.md)
 
-Versiya: 0.3.0 · Soñki yañartuv: 2026-12-20
+Versiya: 0.3.1 · Soñki yañartuv: 2026-12-26
 
 Alexandru Dumbravă (ASFAN) tarafından video dersler: [teferruatlı vaqıa tedqiqatı, 54 daqıqa](https://drive.proton.me/urls/TY10AYCB1G#lis9oybHW8I7) · [video ders 2](https://drive.proton.me/urls/VRZCCZSMTW#dxmgAsJqIMtL) (Proton Drive).
 
@@ -156,7 +156,8 @@ Tesseract olmasa, yerli motor qullanıla (OCR deñiştirgici açıq qala). Büt�
 | Resim zonaları | Resimni qaçırğan fotolar içün mixed / hybrid çıqışta er vaqıt renkli resim olaraq saqlana. GUI'de sıçqan ile çizile (*Draw zones*'nı belgileñiz, *Picture*'nı saylañız; mavi; Undo / Redo silüv zonaları ile ortaq; er yaprağı içün `.lgr` proyektinde `picture =` olaraq saqlana): aylandırmaq, sayfa bölüvi ve deskew ile ardan kele, boylece resimde qala. Perspektiv tüzetüvinde ardan kelmey (taşlana) yaki dewarp'ta (mevqe taxminiy). Perspektiv tüzetüvi qullanılğanda dewarp rehberleri de aynı şekilde taşlana, ve çizgi sayfa eniniñ eñ az 30 %'ini keçkende ğana rehber olaraq qabul etile. Yazılğan: `--picture-zone X,Y,W,H` (tüzetilgen sayfanıñ mm'i, tekrarlana), GUI saha, `picture_zones=` |
 | Metinlerni qıyaslamaq | `--compare-text A B` CER / WER basa; `--diff-html FILE.html` ile söz-söz farq sayfası da (neşirler, tüzetilgen metinge qarşı OCR) |
 | Vektor konturlar | `--vectorize DIR` er işlengen sayfanı SVG kontur resimi olaraq yaza (süsler, tehnik resimler; poliçizgiler, bir sına resiminde sayfa ile IoU 0,99) |
-| Mühürlengen rejim | `--offline` / `LEGATOROCR_OFFLINE=1`: vaqıt damğası taleplerini, `--install-modules`'nı ve `--scan-escl`'ni ret eter (firewall degil) |
+| Mühürlengen rejim | `--offline` / `LEGATOROCR_OFFLINE=1`: vaqıt damğası taleplerini, `--install-modules`'nı, `--check-update`'ni ve `--scan-escl`'ni ret eter (firewall degil) |
+| Yañı versiya teşkerüvi | `--check-update` `api.github.com`'dan (IP adresiñizni köre) daa yañı bir neşir barmı dep soray, cevapnı yaza ve çıqa; iç bir şey yüklenmey ve qurulmay, ve bu tek siz istegende olur. Pencerede: **Help → Check for a new version** (ileri rejim). `curl` kerek; `--offline` ile ret etile. |
 | Doğru OCR | `--accurate`: er satır üç kere oqula (1 px yuqarı ve aşağı sürülip) ve ortaqlaştırıla; yavaşraq, ölçülgen qazanç yalıñız jurnal sına toplamında |
 | Sedilya çıqışı | `--clean-text --cedilla`: yalıñız sedilya arifleri bilgen programmalar ve şriftler içün `ș ț` yerine `ş ţ` yaz |
 | Cariy başlıqlar | `--drop-running-heads`: `--ocr` ile, sayfalarnıñ eñ azı yarısında tekrarlanğan ilk/soñki satırlar (sanlar ğayrı etile, eñ az dört sayfa: cariy başlıqlar, alt yazılar, sayfa numaraları) .txt/.docx metininden çıqarıla ve stderr'de sıralana |

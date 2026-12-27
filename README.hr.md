@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Qırımtatarca](README.crh.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Esperanto](README.eo.md) · **Hrvatski** · [Հայերեն](README.hy.md) · [Latina](README.la.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Romani](README.rmy.md) · [Русский](README.ru.md) · [Русиньскый](README.rue.md) · [Slovenčina](README.sk.md) · [Shqip](README.sq.md) · [Српски](README.sr.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [ייִדיש](README.yi.md)
 
-Inačica: 0.3.0 · Zadnje ažuriranje: 2026-12-20
+Inačica: 0.3.1 · Zadnje ažuriranje: 2026-12-26
 
 Video vodiči Alexandrua Dumbravă (ASFAN): [detaljna studija slučaja, 54 min](https://drive.proton.me/urls/TY10AYCB1G#lis9oybHW8I7) · [video vodič 2](https://drive.proton.me/urls/VRZCCZSMTW#dxmgAsJqIMtL) (Proton Drive).
 
@@ -159,7 +159,8 @@ Izgradnja **bez ugrađenog modela prepoznavača** (na primjer dok je njegova lic
 | Zone slika | Uvijek se zadržavaju kao slika u boji u mixed / hybrid izlazu, za fotografije koje detektor propusti. Crtaju se mišem u GUI-ju (uključite *Draw zones*, odaberite *Picture*; plavo; Undo / Redo dijele se sa zonama brisanja; spremaju se po listu u `.lgr` projektu kao `picture =`): prate se kroz rotaciju, podjelu stranice i ispravljanje nagiba, pa ostaju na slici. Ne prate se kroz korekciju perspektive (tada se odbacuju) ni ispravljanje zakrivljenja (položaj približan). Vodilice ispravljanja zakrivljenja također se odbacuju kad se primijeni korekcija perspektive, a potez se prihvaća kao vodilica samo ako prelazi najmanje 30 % širine stranice. Upisivanje: `--picture-zone X,Y,W,H` (mm ispravljene stranice, može se ponoviti), polje u GUI-ju, `picture_zones=` |
 | Usporedba tekstova | `--compare-text A B` ispisuje CER / WER; uz `--diff-html FILE.html` i stranicu razlika riječ po riječ (izdanja, OCR prema ispravljenom tekstu) |
 | Vektorski obrisi | `--vectorize DIR` piše svaku obrađenu stranicu kao SVG crtež obrisa (ornamenti, tehnički crteži; poligonalne linije, IoU 0,99 sa stranicom na jednom probnom crtežu) |
-| Zapečaćeni način | `--offline` / `LEGATOROCR_OFFLINE=1`: odbija zahtjeve za vremenski žig, `--install-modules` i `--scan-escl` (nije vatrozid) |
+| Zapečaćeni način | `--offline` / `LEGATOROCR_OFFLINE=1`: odbija zahtjeve za vremenski žig, `--install-modules`, `--check-update` i `--scan-escl` (nije vatrozid) |
+| Provjera nove verzije | `--check-update` pita `api.github.com` (koji vidi vašu IP adresu) postoji li novije izdanje, ispisuje odgovor i završava; ništa se ne preuzima niti instalira, i to samo kada to zatražite. U prozoru: **Help → Check for a new version** (napredni način). Treba `curl`; uz `--offline` se odbija. |
 | Točan OCR | `--accurate`: svaki redak čita se triput (pomaknut 1 px gore i dolje) i usrednjava; sporije, izmjeren dobitak samo na probnom skupu časopisa |
 | Izlaz sa sedilom | `--clean-text --cedilla`: piše `ş ţ` umjesto `ș ț` za programe i fontove koji poznaju samo slova sa sedilom |
 | Tekuća zaglavlja | `--drop-running-heads`: uz `--ocr`, prvi/posljednji retci koji se ponavljaju na najmanje pola stranica (znamenke se zanemaruju, najmanje četiri stranice: tekuća zaglavlja, podnožja, brojevi stranica) izostavljaju se iz teksta .txt/.docx i navode na stderr |

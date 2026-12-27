@@ -285,6 +285,8 @@ pub struct App {
     preview_started: Option<std::time::Instant>,
     ocr_info: String,
     show_about: bool,
+    /// Help > Check for a new version.
+    update: UpdateWindow,
     modules: ModulesWindow,
     proof: crate::proof::ProofWindow,
     collections: crate::collections::CollectionsWindow,
@@ -406,6 +408,7 @@ impl App {
             preview_started: None,
             ocr_info: String::new(),
             show_about: false,
+            update: UpdateWindow::default(),
             modules: ModulesWindow::default(),
             proof: crate::proof::ProofWindow::default(),
             collections: crate::collections::CollectionsWindow::default(),
@@ -1846,12 +1849,62 @@ impl App {
                     }
                 });
                 ui.separator();
+                if ui.button(self.tr("menu.check_update")).clicked() {
+                    self.update.start(ui.ctx());
+                    ui.close();
+                }
+                ui.label(RichText::new(self.tr("update.note")).small().weak());
                 if ui.button(self.tr("menu.about")).clicked() {
                     self.show_about = true;
                     ui.close();
                 }
             });
         });
+    }
+
+    /// The answer of Help > Check for a new version.
+    fn update_window(&mut self, ctx: &egui::Context) {
+        use legatorocr_engine::update::{Outcome, RELEASES_PAGE};
+        if !self.update.show {
+            return;
+        }
+        self.update.poll();
+        let mut open = true;
+        egui::Window::new(self.tr("update.title"))
+            .bounded(ctx)
+            .open(&mut open)
+            .collapsible(false)
+            .show(ctx, |ui| {
+                ui.label(format!("LegatorOCR v{}", env!("CARGO_PKG_VERSION")));
+                if legatorocr_engine::offline::is_on() {
+                    ui.label(self.tr("update.offline"));
+                    return;
+                }
+                ui.label(RichText::new(self.tr("update.note")).weak());
+                match &self.update.result {
+                    None => {
+                        ui.horizontal(|ui| {
+                            ui.spinner();
+                            ui.label(self.tr("update.checking"));
+                        });
+                    }
+                    Some(Ok(Outcome::Newest)) => {
+                        ui.label(self.tr("update.newest"));
+                    }
+                    Some(Ok(Outcome::Newer(v))) => {
+                        ui.strong(format!("{} {v}", self.tr("update.available")));
+                        ui.label(RELEASES_PAGE);
+                        if ui.button(self.tr("update.open")).clicked() {
+                            crate::alloptions::open_target(RELEASES_PAGE);
+                        }
+                    }
+                    Some(Err(e)) => {
+                        let color = ui.visuals().error_fg_color;
+                        ui.colored_label(color, format!("{} {e}", self.tr("update.failed")));
+                    }
+                }
+            });
+        self.update.show = open;
     }
 
     /// "All options": every command-line option, grouped and searchable, with the equivalent
@@ -6197,6 +6250,7 @@ impl eframe::App for App {
         }
         self.all_options_window(&ctx);
         self.library_name_window(&ctx);
+        self.update_window(&ctx);
         if self.show_about {
             let mut open = true;
             egui::Window::new(self.tr("menu.about"))
@@ -6220,6 +6274,47 @@ impl eframe::App for App {
                 });
             self.show_about = open;
         }
+    }
+}
+
+/// Help > Check for a new version. GitHub is asked only after that click, never by itself; the
+/// answer is shown and nothing is downloaded.
+#[derive(Default)]
+struct UpdateWindow {
+    show: bool,
+    rx: Option<mpsc::Receiver<Result<legatorocr_engine::update::Outcome, String>>>,
+    result: Option<Result<legatorocr_engine::update::Outcome, String>>,
+}
+
+impl UpdateWindow {
+    /// Show the window and ask in a thread (not in sealed mode).
+    fn start(&mut self, ctx: &egui::Context) {
+        self.show = true;
+        if self.rx.is_some() || legatorocr_engine::offline::is_on() {
+            return;
+        }
+        self.result = None;
+        let (tx, rx) = mpsc::channel();
+        self.rx = Some(rx);
+        let ctx = ctx.clone();
+        std::thread::spawn(move || {
+            let r = legatorocr_engine::update::check(env!("CARGO_PKG_VERSION"))
+                .map_err(|e| format!("{e:#}"));
+            let _ = tx.send(r);
+            ctx.request_repaint();
+        });
+    }
+
+    fn poll(&mut self) {
+        let Some(rx) = &self.rx else { return };
+        match rx.try_recv() {
+            Ok(r) => self.result = Some(r),
+            Err(mpsc::TryRecvError::Empty) => return,
+            Err(mpsc::TryRecvError::Disconnected) => {
+                self.result = Some(Err("internal error".to_string()));
+            }
+        }
+        self.rx = None;
     }
 }
 

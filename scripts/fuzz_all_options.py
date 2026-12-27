@@ -32,7 +32,7 @@ help_text = subprocess.run([exe, "--help"], capture_output=True, text=True).stdo
 opts = []   # (name, takes_value)
 for m in re.finditer(r"^\s+(?:-\w, )?(--[a-z0-9][a-z0-9-]*)(?:[ =]<([^>]+)>)?\s*$", help_text, re.M):
     opts.append((m.group(1), m.group(2)))
-SKIP = {"--help", "--version", "--watch", "--serve", "--mcp", "--mcp-server", "--update", "--self-update", "--scan-network", "--listen", "--gui", "--wait", "--interactive"}
+SKIP = {"--help", "--version", "--watch", "--serve", "--mcp", "--mcp-server", "--update", "--check-update", "--self-update", "--scan-network", "--listen", "--gui", "--wait", "--interactive"}
 nums = ["0", "-1", "1", "0.5", "7", "300", "99999999999", "1e30", "-1e30", "nan", "inf", "", " ", "1,5", "٣", "0x10", "2400"]
 texts = ["", "-", "--pdf", "../../x", "a b", "é日本", "x" * 400, "$(id)", "a;b", "%s%n", "\\", "{n}{total}{", "0,0,0,0", "1,2,3", "9999,9999,1,1", "-5,-5,10,10", "#zzz", "2026-13-45"]
 paths = [os.path.join(work, n) for n in ("bin.dat", "empty.txt", "utf16.txt", "bad.txt", "big.txt", "pat.txt", "dir", "nope.txt", "p.png")] + ["/dev/null", "/proc/self/mem", work + "/x/y/z/out"]

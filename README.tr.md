@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Qırımtatarca](README.crh.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Esperanto](README.eo.md) · [Hrvatski](README.hr.md) · [Հայերեն](README.hy.md) · [Latina](README.la.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Romani](README.rmy.md) · [Русский](README.ru.md) · [Русиньскый](README.rue.md) · [Slovenčina](README.sk.md) · [Shqip](README.sq.md) · [Српски](README.sr.md) · **Türkçe** · [Українська](README.uk.md) · [ייִדיש](README.yi.md)
 
-Sürüm: 0.3.0 · Son güncelleme: 2026-12-20
+Sürüm: 0.3.1 · Son güncelleme: 2026-12-26
 
 Alexandru Dumbravă (ASFAN) tarafından hazırlanan video eğitimler: [ayrıntılı vaka incelemesi, 54 dk](https://drive.proton.me/urls/TY10AYCB1G#lis9oybHW8I7) · [video eğitim 2](https://drive.proton.me/urls/VRZCCZSMTW#dxmgAsJqIMtL) (Proton Drive).
 
@@ -158,7 +158,8 @@ Tesseract yoksa yerel motor kullanılır (OCR anahtarı etkin kalır). Tüm iste
 | Resim bölgeleri | Mixed / hybrid çıktıda her zaman renkli resim olarak tutulur; dedektörün kaçırdığı fotoğraflar için. GUI'de fareyle çizilir (*Draw zones* işaretlenir, *Picture* seçilir; mavi; Geri Al / Yinele silme bölgeleriyle ortaktır; `.lgr` projesinde yaprak başına `picture =` olarak kaydedilir): döndürme, sayfa bölme ve eğiklik düzeltme boyunca izlenir, böylece resmin üzerinde kalırlar. Perspektif düzeltmede izlenmez (atılır) ve bükülme düzeltmede de izlenmez (konum yaklaşıktır). Bükülme kılavuzları da perspektif düzeltme uygulandığında benzer şekilde atılır ve bir vuruş yalnızca sayfa genişliğinin en az %30'u boyunca uzanıyorsa kılavuz olarak kabul edilir. Yazılarak: `--picture-zone X,Y,W,H` (eğikliği giderilmiş sayfanın mm'si, tekrarlanabilir), GUI alanı, `picture_zones=` |
 | Metin karşılaştırma | `--compare-text A B` CER / WER yazdırır; `--diff-html FILE.html` ile ayrıca sözcük sözcük bir fark sayfası da (baskılar, düzeltilmiş bir metne karşı OCR) |
 | Vektör dış çizgileri | `--vectorize DIR` işlenmiş her sayfayı bir SVG dış çizgi çizimi olarak yazar (süsler, teknik çizimler; çoklu çizgiler, bir deneme çiziminde sayfayla IoU 0,99) |
-| Mühürlü kip | `--offline` / `LEGATOROCR_OFFLINE=1`: zaman damgası isteklerini, `--install-modules` ve `--scan-escl` komutlarını reddeder (bir güvenlik duvarı değildir) |
+| Mühürlü kip | `--offline` / `LEGATOROCR_OFFLINE=1`: zaman damgası isteklerini, `--install-modules`, `--check-update` ve `--scan-escl` komutlarını reddeder (bir güvenlik duvarı değildir) |
+| Yeni sürüm denetimi | `--check-update`, daha yeni bir sürüm olup olmadığını `api.github.com`'a sorar (IP adresinizi görür), yanıtı yazdırır ve çıkar; hiçbir şey indirilmez veya kurulmaz ve yalnızca siz istediğinizde yapılır. Pencerede: **Help → Check for a new version** (gelişmiş kip). `curl` gerekir; `--offline` ile reddedilir. |
 | Doğru OCR | `--accurate`: her satır üç kez okunur (1 piksel yukarı ve aşağı kaydırılarak) ve ortalaması alınır; daha yavaş, ölçülen kazanç yalnızca dergi deneme kümesinde |
 | Sedilli çıktı | `--clean-text --cedilla`: yalnızca sedilli harfleri tanıyan programlar ve yazı tipleri için `ș ț` yerine `ş ţ` yaz |
 | Çalışan başlıklar | `--drop-running-heads`: `--ocr` ile, sayfaların en az yarısında yinelenen ilk/son satırlar (rakamlar yok sayılır, en az dört sayfa: çalışan başlıklar, alt bilgiler, sayfa numaraları) .txt/.docx metninin dışında bırakılır ve stderr'de listelenir |

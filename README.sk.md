@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Qırımtatarca](README.crh.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Esperanto](README.eo.md) · [Hrvatski](README.hr.md) · [Հայերեն](README.hy.md) · [Latina](README.la.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Romani](README.rmy.md) · [Русский](README.ru.md) · [Русиньскый](README.rue.md) · **Slovenčina** · [Shqip](README.sq.md) · [Српски](README.sr.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [ייִדיש](README.yi.md)
 
-Verzia: 0.3.0 · Posledná aktualizácia: 2026-12-20
+Verzia: 0.3.1 · Posledná aktualizácia: 2026-12-26
 
 Videonávody od Alexandru Dumbravă (ASFAN): [podrobná prípadová štúdia, 54 min](https://drive.proton.me/urls/TY10AYCB1G#lis9oybHW8I7) · [videonávod 2](https://drive.proton.me/urls/VRZCCZSMTW#dxmgAsJqIMtL) (Proton Drive).
 
@@ -159,7 +159,8 @@ Zostavenie **bez zabudovaného modelu rozpoznávača** (napríklad kým je jeho 
 | Zóny obrázkov | Vždy ponechané ako farebný obrázok vo výstupe mixed / hybrid, pre fotografie, ktoré detektor minie. Kreslia sa myšou v GUI (zaškrtnite *Draw zones*, vyberte *Picture*; modré; Undo / Redo zdieľané so zónami na vymazanie; ukladá sa pre každý list v projekte `.lgr` ako `picture =`): sledujú sa cez otočenie, rozdelenie strany a vyrovnanie sklonu, takže zostanú na obrázku. Nesledujú sa cez korekciu perspektívy (potom sa zahodia) ani vyrovnanie zakrivenia (poloha približná). Vodiace čiary vyrovnania zakrivenia sa pri korekcii perspektívy tiež zahodia a ťah sa prijme ako vodidlo, len keď prechádza aspoň 30 % šírky strany. Zadané písmom: `--picture-zone X,Y,W,H` (mm vyrovnanej strany, opakovateľné), pole v GUI, `picture_zones=` |
 | Porovnanie textov | `--compare-text A B` vypíše CER / WER; s `--diff-html FILE.html` aj stranu s rozdielmi slovo po slove (vydania, OCR oproti opravenému textu) |
 | Vektorové obrysy | `--vectorize DIR` zapíše každú spracovanú stranu ako obrysovú kresbu SVG (ozdoby, technické výkresy; lomené čiary, IoU 0.99 so stranou na jednom testovacom výkrese) |
-| Uzavretý režim | `--offline` / `LEGATOROCR_OFFLINE=1`: odmieta žiadosti o časovú pečiatku, `--install-modules` a `--scan-escl` (nie je to firewall) |
+| Uzavretý režim | `--offline` / `LEGATOROCR_OFFLINE=1`: odmieta žiadosti o časovú pečiatku, `--install-modules`, `--check-update` a `--scan-escl` (nie je to firewall) |
+| Kontrola novej verzie | `--check-update` sa spýta `api.github.com` (uvidí vašu IP adresu), či existuje novšie vydanie, vypíše odpoveď a skončí; nič sa nesťahuje ani neinštaluje a deje sa to len na vaše požiadanie. V okne: **Help → Check for a new version** (pokročilý režim). Vyžaduje `curl`; s `--offline` sa odmietne. |
 | Presné OCR | `--accurate`: každý riadok sa číta trikrát (posunutý o 1 px hore a dole) a spriemeruje sa; pomalšie, namerané zlepšenie len na testovacej sade časopisu |
 | Výstup s cedilou | `--clean-text --cedilla`: zapíše `ş ţ` namiesto `ș ț` pre programy a písma, ktoré poznajú len písmená s cedilou |
 | Bežiace hlavičky | `--drop-running-heads`: s `--ocr` sa prvé/posledné riadky opakujúce sa aspoň na polovici strán (číslice sa ignorujú, minimum štyri strany: bežiace hlavičky, päty, čísla strán) vynechajú z textu .txt/.docx a vypíšu sa na stderr |

@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · **Français** · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Qırımtatarca](README.crh.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Esperanto](README.eo.md) · [Hrvatski](README.hr.md) · [Հայերեն](README.hy.md) · [Latina](README.la.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Romani](README.rmy.md) · [Русский](README.ru.md) · [Русиньскый](README.rue.md) · [Slovenčina](README.sk.md) · [Shqip](README.sq.md) · [Српски](README.sr.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [ייִדיש](README.yi.md)
 
-Version : 0.3.0 · Dernière mise à jour : 2026-12-20
+Version : 0.3.1 · Dernière mise à jour : 2026-12-26
 
 Tutoriels vidéo d’Alexandru Dumbravă (ASFAN) : [étude de cas détaillée, 54 min](https://drive.proton.me/urls/TY10AYCB1G#lis9oybHW8I7) · [tutoriel vidéo 2](https://drive.proton.me/urls/VRZCCZSMTW#dxmgAsJqIMtL) (Proton Drive).
 
@@ -158,7 +158,8 @@ Une compilation **sans le modèle de reconnaissance intégré** (par exemple tan
 | Zones d’image | Toujours conservées comme image en couleur dans la sortie mixed / hybrid, pour les photos que le détecteur manque. Tracées à la souris dans l’interface (cochez *Tracer des zones*, choisissez *Image* ; bleu ; Annuler / Rétablir partagés avec les zones à effacer ; enregistrées par feuille dans le projet `.lgr` sous `picture =`) : elles suivent la rotation, le découpage de page et le redressement, et restent donc sur l’image. Non suivies à travers la correction de perspective (elles sont alors abandonnées) ni la correction de courbure (position approximative). Les guides de correction de courbure sont de même abandonnés quand la correction de perspective est appliquée, et un trait n’est accepté comme guide que s’il couvre au moins 30 % de la largeur de la page. En saisie : `--picture-zone X,Y,W,H` (mm de la page redressée, répétable), champ de l’interface, `picture_zones=` |
 | Comparer des textes | `--compare-text A B` affiche le CER / WER ; avec `--diff-html FILE.html` aussi une page de différences mot à mot (éditions, OCR contre un texte corrigé) |
 | Contours vectoriels | `--vectorize DIR` écrit chaque page traitée en dessin de contours SVG (ornements, dessins techniques ; polylignes, IoU 0,99 avec la page sur un dessin d’essai) |
-| Mode scellé | `--offline` / `LEGATOROCR_OFFLINE=1` : refuse les demandes d’horodatage et `--install-modules` (ce n’est pas un pare-feu) |
+| Mode scellé | `--offline` / `LEGATOROCR_OFFLINE=1` : refuse les demandes d’horodatage, `--install-modules` et `--check-update` (ce n’est pas un pare-feu) |
+| Recherche d’une nouvelle version | `--check-update` demande à `api.github.com` (qui voit votre adresse IP) s’il existe une version plus récente, affiche la réponse et s’arrête ; rien n’est téléchargé ni installé, et seulement à votre demande. Dans la fenêtre : **Aide → Rechercher une nouvelle version** (Mode avancé). Nécessite `curl` ; refusé avec `--offline`. |
 | OCR précis | `--accurate` : chaque ligne lue trois fois (décalée de 1 px vers le haut et vers le bas) et moyennée ; plus lent, gain mesuré seulement sur le jeu de test de magazine |
 | Sortie à cédille | `--clean-text --cedilla` : écrit `ş ţ` au lieu de `ș ț` pour les programmes et polices qui ne connaissent que les lettres à cédille |
 | Titres courants | `--drop-running-heads` : avec `--ocr`, les premières/dernières lignes qui se répètent sur au moins la moitié des pages (chiffres ignorés, quatre pages minimum : titres courants, pieds de page, numéros de page) sont exclues du texte .txt/.docx et listées sur stderr |

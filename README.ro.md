@@ -2,7 +2,7 @@
 
 [English](README.md) · **Română** · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Qırımtatarca](README.crh.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Esperanto](README.eo.md) · [Hrvatski](README.hr.md) · [Հայերեն](README.hy.md) · [Latina](README.la.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Romani](README.rmy.md) · [Русский](README.ru.md) · [Русиньскый](README.rue.md) · [Slovenčina](README.sk.md) · [Shqip](README.sq.md) · [Српски](README.sr.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [ייִדיש](README.yi.md)
 
-Versiune: 0.3.0 · Ultima actualizare: 2026-12-20
+Versiune: 0.3.1 · Ultima actualizare: 2026-12-26
 
 Tutoriale video de Alexandru Dumbravă (ASFAN): [studiu de caz detaliat, 54 min](https://drive.proton.me/urls/TY10AYCB1G#lis9oybHW8I7) · [tutorial video 2](https://drive.proton.me/urls/VRZCCZSMTW#dxmgAsJqIMtL) (Proton Drive).
 
@@ -168,7 +168,8 @@ O compilare **fără modelul de recunoaștere inclus în program** (de exemplu c
 | Zone de imagine | Păstrate întotdeauna ca imagine color în ieșirea mixed / hybrid, pentru fotografiile pe care detectorul le ratează. Desenate cu mouse-ul în GUI (bifați *Draw zones*, alegeți *Picture*; albastru; Undo / Redo comune cu zonele de ștergere; salvate pe foaie în proiectul `.lgr` ca `picture =`): sunt urmărite prin rotire, împărțirea paginii și îndreptare, deci rămân pe imagine. Nu sunt urmărite prin corecția de perspectivă (atunci sunt abandonate) sau prin dewarp (poziție aproximativă). Ghidajele de dewarp sunt la fel abandonate când se aplică corecția de perspectivă, iar un traseu este acceptat ca ghidaj doar dacă traversează cel puțin 30 % din lățimea paginii. Tastat: `--picture-zone X,Y,W,H` (mm ai paginii îndreptate, se poate repeta), câmp în GUI, `picture_zones=` |
 | Compararea textelor | `--compare-text A B` afișează CER / WER; cu `--diff-html FILE.html` și o pagină de diferențe cuvânt cu cuvânt (ediții, OCR față de un text corectat) |
 | Contururi vectoriale | `--vectorize DIR` scrie fiecare pagină prelucrată ca desen de contur SVG (ornamente, desene tehnice; poligonale, IoU 0,99 cu pagina pe un desen de test) |
-| Mod sigilat | `--offline` / `LEGATOROCR_OFFLINE=1`: refuză cererile de marcă temporală și `--install-modules` (nu este un firewall) |
+| Mod sigilat | `--offline` / `LEGATOROCR_OFFLINE=1`: refuză cererile de marcă temporală, `--install-modules` și `--check-update` (nu este un firewall) |
+| Căutare versiune nouă | `--check-update` întreabă `api.github.com` (care vede adresa ta IP) dacă există o versiune mai nouă, afișează răspunsul și iese; nu descarcă și nu instalează nimic și se face doar la cererea ta. În fereastră: **Ajutor → Caută versiune nouă** (Mod avansat). Are nevoie de `curl`; refuzat cu `--offline`. |
 | OCR precis | `--accurate`: fiecare linie citită de trei ori (deplasată cu 1 px în sus și în jos) și mediată; mai lent, câștig măsurat doar pe setul de test cu revista |
 | Ieșire cu sedilă | `--clean-text --cedilla`: scrie `ş ţ` în loc de `ș ț` pentru programe și fonturi care cunosc doar literele cu sedilă |
 | Anteturi curente | `--drop-running-heads`: cu `--ocr`, primele/ultimele linii care se repetă pe cel puțin jumătate dintre pagini (cifrele ignorate, minimum patru pagini: anteturi, subsoluri, numere de pagină) sunt omise din textul .txt/.docx și listate pe stderr |

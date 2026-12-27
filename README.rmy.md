@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Qırımtatarca](README.crh.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Esperanto](README.eo.md) · [Hrvatski](README.hr.md) · [Հայերեն](README.hy.md) · [Latina](README.la.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · **Romani** · [Русский](README.ru.md) · [Русиньскый](README.rue.md) · [Slovenčina](README.sk.md) · [Shqip](README.sq.md) · [Српски](README.sr.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [ייִדיש](README.yi.md)
 
-Versia: 0.3.0 · Ultimo aktualizacia: 2026-12-20
+Versia: 0.3.1 · Ultimo aktualizacia: 2026-12-26
 
 Video sikavimata katar Alexandru Dumbravă (ASFAN): [lungo studio le kazosko, 54 min](https://drive.proton.me/urls/TY10AYCB1G#lis9oybHW8I7) · [video sikavimos 2](https://drive.proton.me/urls/VRZCCZSMTW#dxmgAsJqIMtL) (Proton Drive).
 
@@ -158,7 +158,8 @@ Jek build **bi o andre-kerdo recunoașteritoroski model** (p.sh. kana leskiri li
 | Picture zones | Sa kerdi ristil sar jek rangeskero fotografia ande mixed / hybrid rezultato, vash e fotografiji so o detektoro xalavel. Ankistardi le mausosa ando GUI (ciaplis *Draw zones*, alos *Picture*; nilaj; Undo / Redo ciile le erase zonenca; ramo pe lil ando `.lgr` proiecto sar `picture =`): ciidon pe rotirisaripe, ciindimos le paginengo thaj deskew, vaći ristin pe i fotografia. Ni ciidon pe perspective kontrola (pașe si ciinde avri) jafe dewarping (than paș). E dewarp guide si vi ciinde avri kana si thodi perspective kontrola, thaj jek ciindipe si lino sar guide numa kana ciidel pe cikodi 30 % le pagina phariba. Ramo: `--picture-zone X,Y,W,H` (mm le deskewed paginaqo, šaj te del but drom), GUI than, `picture_zones=` |
 | Compare texts | `--compare-text A B` printil CER / WER; le `--diff-html FILE.html` vi jek lavesko-pa-lav diferența pagina (edicii, OCR pe jek dreptardo lekhipe) |
 | Vector outlines | `--vectorize DIR` ramol sako procesimi pagina sar jek SVG konturo ankistripe (ornamenti, tehnike ankistripa; poliline, IoU 0,99 le paginasa pe jek test ankistripe) |
-| Sealed mode | `--offline` / `LEGATOROCR_OFFLINE=1`: refuzil vremeski marka rodimata, `--install-modules` thaj `--scan-escl` (ni si firewall) |
+| Sealed mode | `--offline` / `LEGATOROCR_OFFLINE=1`: refuzil vremeski marka rodimata, `--install-modules`, `--check-update` thaj `--scan-escl` (ni si firewall) |
+| Rodipe neve versiako | `--check-update` pučhel o `api.github.com` (savo dikhel ti IP adresa) či si neveder versia, sikavel o dipe thaj agorisarel; khanči na lel pe thaj na instalisarel pe, thaj kadaja kerel pe feri kana tu mangesa. Ande fereastra: **Help → Check for a new version** (o avansome modo). Trubul `curl`; le `--offline`-sa na kerel pe. |
 | Accurate OCR | `--accurate`: sako rindo si citimo trin drom (ciambimo 1 px opral thaj tele) thaj ciimbo miyo; buteder lungo, merdo lašo numa pe i revistengi test lista |
 | Cedilla output | `--clean-text --cedilla`: ramol `ş ţ` ande than le `ș ț` vash programe thaj fonturi so prindjaren numa e cedilla litere |
 | Running heads | `--drop-running-heads`: le `--ocr`, e angluna/palutne rindura so ristin pe sa le paș le paginenge (cifre ni si dine, štar pagini sar cikodi: running heads, footeri, pagini numeri) si mekle avri katar o .txt/.docx lekhipe thaj si ramime pe stderr |

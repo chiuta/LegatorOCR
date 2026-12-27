@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · **Español** · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Qırımtatarca](README.crh.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Esperanto](README.eo.md) · [Hrvatski](README.hr.md) · [Հայերեն](README.hy.md) · [Latina](README.la.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Romani](README.rmy.md) · [Русский](README.ru.md) · [Русиньскый](README.rue.md) · [Slovenčina](README.sk.md) · [Shqip](README.sq.md) · [Српски](README.sr.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [ייִדיש](README.yi.md)
 
-Versión: 0.3.0 · Última actualización: 2026-12-20
+Versión: 0.3.1 · Última actualización: 2026-12-26
 
 Tutoriales en vídeo de Alexandru Dumbravă (ASFAN): [estudio de caso detallado, 54 min](https://drive.proton.me/urls/TY10AYCB1G#lis9oybHW8I7) · [tutorial en vídeo 2](https://drive.proton.me/urls/VRZCCZSMTW#dxmgAsJqIMtL) (Proton Drive).
 
@@ -157,7 +157,8 @@ Una compilación **sin el modelo reconocedor integrado** (por ejemplo mientras s
 | Zonas de imagen | Se conservan siempre como imagen en color en la salida mixed / hybrid, para fotos que el detector no encuentra. Se dibujan con el ratón en la GUI (marque *Draw zones*, elija *Picture*; azul; Undo / Redo compartidos con las zonas de borrado; se guardan por hoja en el proyecto `.lgr` como `picture =`): se siguen a través de la rotación, la división de página y el enderezado, de modo que permanecen sobre la imagen. No se siguen a través de la corrección de perspectiva (entonces se descartan) ni de la corrección de curvatura (posición aproximada). Las guías de dewarp también se descartan cuando se aplica la corrección de perspectiva, y un trazo solo se acepta como guía cuando recorre al menos el 30 % del ancho de la página. Por teclado: `--picture-zone X,Y,W,H` (mm de la página enderezada, repetible), campo de la GUI, `picture_zones=` |
 | Comparar textos | `--compare-text A B` imprime CER / WER; con `--diff-html FILE.html` también una página de diferencias palabra por palabra (ediciones, OCR frente a un texto corregido) |
 | Contornos vectoriales | `--vectorize DIR` escribe cada página procesada como un dibujo de contornos SVG (ornamentos, dibujos técnicos; polilíneas, IoU 0.99 con la página en un dibujo de prueba) |
-| Modo sellado | `--offline` / `LEGATOROCR_OFFLINE=1`: rechaza las peticiones de sello de tiempo y `--install-modules` (no es un cortafuegos) |
+| Modo sellado | `--offline` / `LEGATOROCR_OFFLINE=1`: rechaza las peticiones de sello de tiempo, `--install-modules` y `--check-update` (no es un cortafuegos) |
+| Buscar versión nueva | `--check-update` pregunta a `api.github.com` (que ve tu dirección IP) si hay una versión más reciente, muestra la respuesta y termina; no descarga ni instala nada, y solo ocurre cuando lo pides. En la ventana: **Ayuda → Buscar una versión nueva** (Modo avanzado). Necesita `curl`; se rechaza con `--offline`. |
 | OCR preciso | `--accurate`: cada línea se lee tres veces (desplazada 1 px arriba y abajo) y se promedia; más lento, con ganancia medida solo en el conjunto de prueba de la revista |
 | Salida con cedilla | `--clean-text --cedilla`: escribe `ş ţ` en lugar de `ș ț` para programas y fuentes que solo conocen las letras con cedilla |
 | Cabeceras corrientes | `--drop-running-heads`: con `--ocr`, las primeras/últimas líneas que se repiten en al menos la mitad de las páginas (se ignoran los dígitos, mínimo cuatro páginas: cabeceras, pies, números de página) se dejan fuera del texto .txt/.docx y se listan en stderr |

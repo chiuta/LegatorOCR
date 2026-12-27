@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Qırımtatarca](README.crh.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Esperanto](README.eo.md) · [Hrvatski](README.hr.md) · [Հայերեն](README.hy.md) · **Latina** · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Romani](README.rmy.md) · [Русский](README.ru.md) · [Русиньскый](README.rue.md) · [Slovenčina](README.sk.md) · [Shqip](README.sq.md) · [Српски](README.sr.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [ייִדיש](README.yi.md)
 
-Versio: 0.3.0 · Ultima renovatio: 2026-12-20
+Versio: 0.3.1 · Ultima renovatio: 2026-12-26
 
 Tutoria in video ab Alexandru Dumbravă (ASFAN): [casus accurate descriptus, 54 min](https://drive.proton.me/urls/TY10AYCB1G#lis9oybHW8I7) · [tutorium in video alterum](https://drive.proton.me/urls/VRZCCZSMTW#dxmgAsJqIMtL) (Proton Drive).
 
@@ -156,7 +156,8 @@ Aedificatio **sine modelo recognitoris compilato** (exempli gratia dum licentia 
 | Zonae imaginum | In exitu mixed / hybrid semper ut imago colorata servatae, pro photographiis quas detector praetermittit. In GUI mure pictae (*Draw zones* signa, *Picture* elige; caeruleum; Undo / Redo cum zonis delendis communia; per schedam in projecto `.lgr` ut `picture =` servatae): per rotationem, scissionem paginae et rectificationem inclinationis sequuntur, itaque in imagine manent. Per correctionem perspectivae non sequuntur (tunc omittuntur) neque per dewarp (positio approximata). Lineae ducentes dewarp similiter omittuntur cum correctio perspectivae applicatur, et tractus tantum ut linea ducens accipitur cum saltem 30 % latitudinis paginae transit. Typatae: `--picture-zone X,Y,W,H` (mm paginae rectificatae, repetibile), campus GUI, `picture_zones=` |
 | Comparatio textuum | `--compare-text A B` CER / WER imprimit; cum `--diff-html FILE.html` etiam paginam differentiae verbum per verbum (editiones, OCR contra textum correctum) |
 | Lineamenta vectorialia | `--vectorize DIR` quamque paginam elaboratam ut lineamentum SVG scribit (ornamenta, delineationes technicae; polylineae, IoU 0.99 cum pagina in una delineatione probationis) |
-| Modus obsignatus | `--offline` / `LEGATOROCR_OFFLINE=1`: petitiones notae temporis, `--install-modules` et `--scan-escl` recusat (non est murus igneus) |
+| Modus obsignatus | `--offline` / `LEGATOROCR_OFFLINE=1`: petitiones notae temporis, `--install-modules`, `--check-update` et `--scan-escl` recusat (non est murus igneus) |
+| Nova versio quaeritur | `--check-update` `api.github.com` interrogat (quod inscriptionem IP tuam videt) num editio recentior exstet, responsum scribit et finitur; nihil depromitur neque instituitur, idque tantum cum rogas. In fenestra: **Help → Check for a new version** (modus provectus). `curl` requirit; cum `--offline` recusatur. |
 | OCR accuratum | `--accurate`: quaeque linea ter lecta (1 px sursum et deorsum mota) et media facta; tardius, lucrum mensum solum in serie probationis ephemeridum |
 | Exitus cum cedilla | `--clean-text --cedilla`: `ş ţ` pro `ș ț` scribit pro programmatis et litterarum formis quae solum litteras cum cedilla norunt |
 | Capita currentia | `--drop-running-heads`: cum `--ocr`, primae/ultimae lineae quae in saltem dimidia parte paginarum repetuntur (cifris neglectis, minimum quattuor paginae: capita currentia, pedes, numeri paginarum) e textu .txt/.docx omittuntur et in stderr enumerantur |

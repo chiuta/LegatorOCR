@@ -102,6 +102,7 @@ pub mod tei;
 pub mod textcheck;
 pub mod textdiff;
 pub mod tsa;
+pub mod update;
 pub mod vectorize;
 pub mod verifier;
 pub mod verifypack;
