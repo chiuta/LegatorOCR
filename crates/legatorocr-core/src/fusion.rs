@@ -49,7 +49,7 @@ fn msd(a: &GrayImage, b: &GrayImage, dx: i32, dy: i32, step: u32) -> Option<f64>
         }
         y += step as i32;
     }
-    (n > 0).then(|| s / n as f64)
+    (n > 0).then_some(s / n as f64)
 }
 
 /// Shift (dx, dy) such that frame `b` moved by it matches `a`, and the residual error.

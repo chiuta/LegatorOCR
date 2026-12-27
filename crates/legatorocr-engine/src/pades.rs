@@ -423,7 +423,7 @@ mod tests {
         // the streams hold the DER as given
         assert!(after
             .windows(5)
-            .any(|w| w == der(2).as_slice().get(..5).unwrap()));
+            .any(|w| w == der(2).get(..5).unwrap()));
     }
 
     #[test]

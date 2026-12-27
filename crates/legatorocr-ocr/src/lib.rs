@@ -1268,7 +1268,7 @@ pub fn paragraph_boxes(words: &[Word]) -> Vec<ParagraphBox> {
                  out: &mut Vec<ParagraphBox>| {
         if let Some((mut p, sum, n, ls)) = c {
             p.text = ls.join("\n");
-            p.mean_conf = (n > 0).then(|| (sum / n as f64) as f32);
+            p.mean_conf = (n > 0).then_some((sum / n as f64) as f32);
             if !p.text.trim().is_empty() {
                 out.push(p);
             }

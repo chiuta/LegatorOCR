@@ -2540,7 +2540,7 @@ mod tests {
                 }
             }
         }
-        (n > 0).then(|| red as f32 / n as f32)
+        (n > 0).then_some(red as f32 / n as f32)
     }
 
     #[test]

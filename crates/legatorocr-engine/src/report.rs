@@ -81,12 +81,10 @@ pub fn html(pages: &[ReportPage]) -> (String, usize) {
     let sizes: Vec<Option<(f32, f32)>> = pages
         .iter()
         .map(|p| {
-            (!p.blank && p.dpi > 0).then(|| {
-                (
-                    p.w as f32 * 25.4 / p.dpi as f32,
-                    p.h as f32 * 25.4 / p.dpi as f32,
-                )
-            })
+            (!p.blank && p.dpi > 0).then_some((
+                p.w as f32 * 25.4 / p.dpi as f32,
+                p.h as f32 * 25.4 / p.dpi as f32,
+            ))
         })
         .collect();
     let outliers = crate::outlier_indices(&sizes);
