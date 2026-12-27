@@ -125,8 +125,17 @@ pub extern "C" fn lgr_out_len() -> usize {
 mod tests {
     use super::*;
 
+    /// The module keeps one output buffer (see the top of the file: calls are not thread-safe),
+    /// while the test harness runs tests in parallel: every test that processes a page takes this.
+    static CALLS: Mutex<()> = Mutex::new(());
+
+    fn one_at_a_time() -> std::sync::MutexGuard<'static, ()> {
+        CALLS.lock().unwrap_or_else(|e| e.into_inner())
+    }
+
     #[test]
     fn process_a_png_and_read_the_result_back() {
+        let _calls = one_at_a_time();
         let mut img = image::GrayImage::from_pixel(300, 400, image::Luma([240]));
         for y in 100..110 {
             for x in 40..260 {
@@ -151,6 +160,7 @@ mod tests {
 
     #[test]
     fn null_empty_and_absurd_requests_are_refused_not_fatal() {
+        let _calls = one_at_a_time();
         unsafe {
             assert_eq!(lgr_process(std::ptr::null(), 10, 2, 300), -1);
             assert_eq!(lgr_sharpness(std::ptr::null(), 10), -1);
@@ -170,6 +180,7 @@ mod tests {
 
     #[test]
     fn hostile_dpi_and_tiny_pictures_do_not_panic() {
+        let _calls = one_at_a_time();
         for (w, h) in [(1u32, 1u32), (2, 700), (700, 2)] {
             let img = image::DynamicImage::ImageLuma8(image::GrayImage::from_pixel(
                 w,
